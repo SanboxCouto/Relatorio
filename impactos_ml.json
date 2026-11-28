@@ -9541,6 +9541,20 @@
   ],
   "octadesk_envio_produto": [
     {
+      "numero": "99918656",
+      "pedido": "701-2029432-2371467",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-2029432-2371467 - Samuel barbosa",
+      "titulo": "Samuel barbosa",
+      "data_criacao": "28/11/2026",
+      "ultima_atualizacao": "28/11/2026",
+      "data_solicitacao": "",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "0"
+    },
+    {
       "numero": "99918648",
       "pedido": "LU-1583770110458191",
       "grupo": "Envio de Produto",
