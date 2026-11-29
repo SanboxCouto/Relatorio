@@ -9280,6 +9280,20 @@
   ],
   "octadesk_sac": [
     {
+      "numero": "99918658",
+      "pedido": "702-5755034-9116218",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-5755034-9116218 | Simone Ferreira Alves",
+      "titulo": "Simone Ferreira Alves",
+      "data_criacao": "29/11/2026",
+      "ultima_atualizacao": "29/11/2026",
+      "data_solicitacao": "",
+      "transportadora": "Brasil Web",
+      "rastreio": "219392"
+    },
+    {
       "numero": "99918653",
       "pedido": "2611112RVCR4K9",
       "grupo": "Atendimento SAC",
