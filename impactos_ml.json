@@ -8018,6 +8018,20 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918659",
+      "pedido": "261107KUYJXR1Q",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261107KUYJXR1Q - Sandy da Fonseca Bento.",
+      "titulo": "Sandy da Fonseca Bento.",
+      "data_criacao": "29/11/2026",
+      "ultima_atualizacao": "29/11/2026",
+      "data_solicitacao": "29/11/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "214733"
+    },
+    {
       "numero": "99918654",
       "pedido": "701-7065284-6981001",
       "grupo": "Solicitação de Devolução",
@@ -9230,7 +9244,7 @@
       "assunto_completo": "702-6130310-7500220-Nilcimara Santos",
       "titulo": "Nilcimara Santos",
       "data_criacao": "02/10/2026",
-      "ultima_atualizacao": "18/11/2026",
+      "ultima_atualizacao": "29/11/2026",
       "data_solicitacao": "02/10/2026",
       "transportadora": "Trilog",
       "rastreio": "210011"
