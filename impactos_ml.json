@@ -8286,6 +8286,20 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918688",
+      "pedido": "701-2054211-0785058",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-2054211-0785058 - Isabela Bittencourt",
+      "titulo": "Isabela Bittencourt",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "223691"
+    },
+    {
       "numero": "99918687",
       "pedido": "52746857701",
       "grupo": "Solicitação de Devolução",
@@ -8998,20 +9012,6 @@
       "data_solicitacao": "24/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "0"
-    },
-    {
-      "numero": "99918588",
-      "pedido": "702-0124148-6632224",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-0124148-6632224-Aline Araújo Alves",
-      "titulo": "Aline Araújo Alves",
-      "data_criacao": "24/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "25/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "AP798579736BR /dev: 220262"
     },
     {
       "numero": "99918586",
@@ -9828,20 +9828,6 @@
       "rastreio": "218747"
     },
     {
-      "numero": "99918537",
-      "pedido": "",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "",
-      "marketplace": "OUTROS",
-      "assunto_completo": "🔔 Reclamações não respondidas! Veja seu extrato semanal",
-      "titulo": "🔔 Reclamações não respondidas! Veja seu extrato semanal",
-      "data_criacao": "23/11/2026",
-      "ultima_atualizacao": "23/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "",
-      "rastreio": ""
-    },
-    {
       "numero": "99918536",
       "pedido": "701-9814661-5257848",
       "grupo": "Atendimento SAC",
@@ -10020,7 +10006,7 @@
       "assunto_completo": "2000019598055678 | Elizandra Bononi",
       "titulo": "Elizandra Bononi",
       "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "26/11/2026",
+      "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "",
       "transportadora": "Correios",
       "rastreio": "AP802664282BR"
@@ -10034,7 +10020,7 @@
       "assunto_completo": "2000019543310114 | Vania Maria Duarte Goncalves",
       "titulo": "Vania Maria Duarte Goncalves",
       "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "26/11/2026",
+      "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "",
       "transportadora": "Correios",
       "rastreio": "AP802664013BR"
