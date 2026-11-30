@@ -559,6 +559,41 @@
         "taxa_resposta_shopee": "98,02%",
         "nota_shopee": "4,88%"
       }
+    },
+    {
+      "data": "30/11/2026",
+      "valores": {
+        "reclamacoes_ml": 0.98,
+        "mediacoes_ml": 0.32,
+        "vendas_canceladas_ml": 0.28,
+        "envios_incorretos_ml": 0.07,
+        "pedidos_problema_amz": 0.79,
+        "problemas_envios_amz": 0.13,
+        "agilidade_magalu": 98.7,
+        "cancelamentos_magalu": 3.5,
+        "avaliacao_magalu": 4.4,
+        "reclamacoes_via": 4.5,
+        "cancelamentos_via": 3.8,
+        "nao_cumprimento_shopee": 3.82,
+        "taxa_resposta_shopee": 97.99,
+        "nota_shopee": 4.88
+      },
+      "raw": {
+        "reclamacoes_ml": "0,98%",
+        "mediacoes_ml": "0,32%",
+        "vendas_canceladas_ml": "0,28%",
+        "envios_incorretos_ml": "0,07%",
+        "pedidos_problema_amz": "0,79%",
+        "problemas_envios_amz": "0,13%",
+        "agilidade_magalu": "98,70%",
+        "cancelamentos_magalu": "3,50%",
+        "avaliacao_magalu": "4,4",
+        "reclamacoes_via": "4,50%",
+        "cancelamentos_via": "3,80%",
+        "nao_cumprimento_shopee": "3,82%",
+        "taxa_resposta_shopee": "97,99%",
+        "nota_shopee": "4,88%"
+      }
     }
   ],
   "ml": [
