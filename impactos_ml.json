@@ -8053,6 +8053,104 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918675",
+      "pedido": "701-1485273-6757868",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-1485273-6757868 - William Tominaga",
+      "titulo": "William Tominaga",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "220550"
+    },
+    {
+      "numero": "99918672",
+      "pedido": "261118MMUFRBHC",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261118MMUFRBHC - Cleisson Limeira Lopes",
+      "titulo": "Cleisson Limeira Lopes",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "4798753998"
+    },
+    {
+      "numero": "99918671",
+      "pedido": "2000015683508869",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000015683508869 | Angela Maria Candida da Costa",
+      "titulo": "Angela Maria Candida da Costa",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "27/11/2026",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918670",
+      "pedido": "702-3236204-5947416",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-3236204-5947416 - Jean",
+      "titulo": "Jean",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "",
+      "transportadora": "Brasil Web",
+      "rastreio": "221602"
+    },
+    {
+      "numero": "99918669",
+      "pedido": "2000019579343520",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019579343520 | Clayton Savio Gontijo da Cruz",
+      "titulo": "Clayton Savio Gontijo da Cruz",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918667",
+      "pedido": "2000019695347484",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019695347484 | Laercio de Souza Velloso",
+      "titulo": "Laercio de Souza Velloso",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918663",
+      "pedido": "527888721",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Casas Bahia/Via Varejo",
+      "marketplace": "VIA",
+      "assunto_completo": "527888721 - SERGIO ALVES DA SILVA",
+      "titulo": "SERGIO ALVES DA SILVA",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "221835"
+    },
+    {
       "numero": "99918661",
       "pedido": "702-1984114-6522660",
       "grupo": "Solicitação de Devolução",
@@ -8257,7 +8355,7 @@
       "assunto_completo": "2611135SGXGEBA - Jessica Denise Vieira Leal",
       "titulo": "Jessica Denise Vieira Leal",
       "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "27/11/2026",
+      "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "27/11/2026",
       "transportadora": "Tecmar",
       "rastreio": "220868"
@@ -8387,20 +8485,6 @@
       "data_solicitacao": "26/11/2026",
       "transportadora": "Correios",
       "rastreio": "4795603935"
-    },
-    {
-      "numero": "99918616",
-      "pedido": "2000019493361876",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019493361876 |  Leonardo Lamb",
-      "titulo": "Leonardo Lamb",
-      "data_criacao": "26/11/2026",
-      "ultima_atualizacao": "26/11/2026",
-      "data_solicitacao": "26/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
     },
     {
       "numero": "99918613",
@@ -9005,20 +9089,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918504",
-      "pedido": "2000019291270114",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019291270114 | ASSOCIACAO DAS TESTEMUNHAS CRISTAS DE JEOVA",
-      "titulo": "ASSOCIACAO DAS TESTEMUNHAS CRISTAS DE JEOVA",
-      "data_criacao": "18/11/2026",
-      "ultima_atualizacao": "23/11/2026",
-      "data_solicitacao": "18/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
-    },
-    {
       "numero": "99918501",
       "pedido": "701-9568103-4881820",
       "grupo": "Solicitação de Devolução",
@@ -9117,20 +9187,6 @@
       "rastreio": "217857"
     },
     {
-      "numero": "99918484",
-      "pedido": "2000019184235958",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019184235958 | Gabriel Santos de Souza",
-      "titulo": "Gabriel Santos de Souza",
-      "data_criacao": "17/11/2026",
-      "ultima_atualizacao": "23/11/2026",
-      "data_solicitacao": "15/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
-    },
-    {
       "numero": "99918481",
       "pedido": "LU-1581870109336025",
       "grupo": "Solicitação de Devolução",
@@ -9209,7 +9265,7 @@
       "assunto_completo": "702-5852585-1638661--Maria Grana",
       "titulo": "Maria Grana",
       "data_criacao": "12/11/2026",
-      "ultima_atualizacao": "18/11/2026",
+      "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "12/11/2026",
       "transportadora": "Brasil Web",
       "rastreio": "216561"
@@ -9265,8 +9321,8 @@
       "assunto_completo": "702-6130310-7500220-Nilcimara Santos",
       "titulo": "Nilcimara Santos",
       "data_criacao": "02/10/2026",
-      "ultima_atualizacao": "29/11/2026",
-      "data_solicitacao": "02/10/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "30/11/2026",
       "transportadora": "Trilog",
       "rastreio": "210011"
     },
@@ -9300,6 +9356,20 @@
     }
   ],
   "octadesk_sac": [
+    {
+      "numero": "99918668",
+      "pedido": "702-2210586-7456222",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-2210586-7456222 - Vinícius Matos",
+      "titulo": "Vinícius Matos",
+      "data_criacao": "30/11/2026",
+      "ultima_atualizacao": "30/11/2026",
+      "data_solicitacao": "",
+      "transportadora": "Brasil Web",
+      "rastreio": "0"
+    },
     {
       "numero": "99918662",
       "pedido": "701-6499613-3821016",
@@ -9621,20 +9691,6 @@
       "data_solicitacao": "21/10/2026",
       "transportadora": "Brasil Web",
       "rastreio": "212380"
-    },
-    {
-      "numero": "99916336",
-      "pedido": "51202087601",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Casas Bahia/Via Varejo",
-      "marketplace": "VIA",
-      "assunto_completo": "51202087601-2 Zenaide Dias Dos Santos",
-      "titulo": "2 Zenaide Dias Dos Santos",
-      "data_criacao": "10/06/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Tecmar",
-      "rastreio": "184512"
     }
   ],
   "octadesk_envio_produto": [
@@ -9807,34 +9863,6 @@
       "rastreio": "AP765975337BR"
     },
     {
-      "numero": "99918454",
-      "pedido": "2000019353657838",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019353657838 | Jeani Catia Uebel",
-      "titulo": "Jeani Catia Uebel",
-      "data_criacao": "13/11/2026",
-      "ultima_atualizacao": "26/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Mercado Envios",
-      "rastreio": "AP765974739BR"
-    },
-    {
-      "numero": "99918450",
-      "pedido": "2000018992148110",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000018992148110 | Roginey Barbosa da Cunha",
-      "titulo": "Roginey Barbosa da Cunha",
-      "data_criacao": "13/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Mercado Envios",
-      "rastreio": "217638"
-    },
-    {
       "numero": "99918408",
       "pedido": "2000015840261923",
       "grupo": "Envio de Produto",
@@ -9843,7 +9871,7 @@
       "assunto_completo": "2000015840261923 |  Maria Andressa Marconcini",
       "titulo": "Maria Andressa Marconcini",
       "data_criacao": "10/11/2026",
-      "ultima_atualizacao": "25/11/2026",
+      "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "",
       "transportadora": "Mercado Envios",
       "rastreio": "AP727199615BR"
