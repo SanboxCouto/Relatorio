@@ -8321,6 +8321,20 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918697",
+      "pedido": "701-3865171-2796202",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Magalu",
+      "marketplace": "MAGAZINE LUIZA",
+      "assunto_completo": "701-3865171-2796202 - Rosineide dos Santos",
+      "titulo": "Rosineide dos Santos",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "01/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "224078"
+    },
+    {
       "numero": "99918696",
       "pedido": "2000019805800654",
       "grupo": "Solicitação de Devolução",
@@ -8767,20 +8781,6 @@
       "data_solicitacao": "",
       "transportadora": "Correios",
       "rastreio": "4796685267"
-    },
-    {
-      "numero": "99918646",
-      "pedido": "701-2188353-7590628",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-2188353-7590628 | Renata Ingrid Rocha Souza",
-      "titulo": "Renata Ingrid Rocha Souza",
-      "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "27/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "221011"
     },
     {
       "numero": "99918645",
@@ -9561,7 +9561,7 @@
       "assunto_completo": "2000019432956654 | Maria Das Gracas Goncalves de Oliveira",
       "titulo": "Maria Das Gracas Goncalves de Oliveira",
       "data_criacao": "17/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "01/12/2026",
       "data_solicitacao": "17/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "217859"
@@ -9736,6 +9736,20 @@
     }
   ],
   "octadesk_sac": [
+    {
+      "numero": "99918698",
+      "pedido": "701-1647277-3247413",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-1647277-3247413 - Bianca Soares",
+      "titulo": "Bianca Soares",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "218708"
+    },
     {
       "numero": "99918678",
       "pedido": "701-3406883-7998602",
