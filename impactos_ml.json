@@ -8321,6 +8321,20 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918702",
+      "pedido": "702-0592994-1785860",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-0592994-1785860 - João Bastos",
+      "titulo": "João Bastos",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "01/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "216238"
+    },
+    {
       "numero": "99918697",
       "pedido": "701-3865171-2796202",
       "grupo": "Solicitação de Devolução",
@@ -8333,20 +8347,6 @@
       "data_solicitacao": "01/12/2026",
       "transportadora": "Brasil Web",
       "rastreio": "224078"
-    },
-    {
-      "numero": "99918696",
-      "pedido": "2000019805800654",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019805800654 | Liliane Cristina Campos Nascimento",
-      "titulo": "Liliane Cristina Campos Nascimento",
-      "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "30/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
     },
     {
       "numero": "99918695",
@@ -9029,7 +9029,7 @@
       "assunto_completo": "702-1099565-4864260 - Marcinio de Carvalho Junior",
       "titulo": "Marcinio de Carvalho Junior",
       "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "25/11/2026",
+      "ultima_atualizacao": "01/12/2026",
       "data_solicitacao": "25/11/2026",
       "transportadora": "Brasil Web",
       "rastreio": "220266"
@@ -9145,6 +9145,20 @@
       "data_solicitacao": "25/11/2026",
       "transportadora": "Trilog",
       "rastreio": "220146"
+    },
+    {
+      "numero": "99918596",
+      "pedido": "702-4719712-6685050",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-4719712-6685050 - Jadir Nogueira de Barros",
+      "titulo": "Jadir Nogueira de Barros",
+      "data_criacao": "25/11/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Rio Express",
+      "rastreio": "215820"
     },
     {
       "numero": "99918593",
@@ -9737,6 +9751,20 @@
   ],
   "octadesk_sac": [
     {
+      "numero": "99918700",
+      "pedido": "2611149KVD85MQ",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "2611149KVD85MQ - Claudia Fernanda Moscope",
+      "titulo": "Claudia Fernanda Moscope",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Alfa Transportes",
+      "rastreio": ""
+    },
+    {
       "numero": "99918698",
       "pedido": "701-1647277-3247413",
       "grupo": "Atendimento SAC",
@@ -9801,24 +9829,10 @@
       "assunto_completo": "701-6499613-3821016 - Charles Almeida Magalhães",
       "titulo": "Charles Almeida Magalhães",
       "data_criacao": "29/11/2026",
-      "ultima_atualizacao": "29/11/2026",
+      "ultima_atualizacao": "01/12/2026",
       "data_solicitacao": "",
       "transportadora": "Alfa Transportes",
       "rastreio": "219505"
-    },
-    {
-      "numero": "99918658",
-      "pedido": "702-5755034-9116218",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-5755034-9116218 | Simone Ferreira Alves",
-      "titulo": "Simone Ferreira Alves",
-      "data_criacao": "29/11/2026",
-      "ultima_atualizacao": "29/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Brasil Web",
-      "rastreio": "219392"
     },
     {
       "numero": "99918653",
@@ -9835,20 +9849,6 @@
       "rastreio": ""
     },
     {
-      "numero": "99918651",
-      "pedido": "702-7745238-0374605",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-7745238-0374605 - rafael Costa Pereira",
-      "titulo": "rafael Costa Pereira",
-      "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Total Express",
-      "rastreio": "218691"
-    },
-    {
       "numero": "99918644",
       "pedido": "701-7232411-3918623",
       "grupo": "Atendimento SAC",
@@ -9857,24 +9857,10 @@
       "assunto_completo": "701-7232411-3918623 | Carlos Eduardo Miranda do Nascimento",
       "titulo": "Carlos Eduardo Miranda do Nascimento",
       "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "28/11/2026",
+      "ultima_atualizacao": "01/12/2026",
       "data_solicitacao": "27/11/2026",
       "transportadora": "Rio Express",
       "rastreio": "219856"
-    },
-    {
-      "numero": "99918633",
-      "pedido": "702-8567703-4324217",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-8567703-4324217 - Eliane Nascimento",
-      "titulo": "Eliane Nascimento",
-      "data_criacao": "26/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Total Express",
-      "rastreio": "214471 /  AE148987682BR / TXAQ622215259tx"
     },
     {
       "numero": "99918627",
@@ -9903,20 +9889,6 @@
       "data_solicitacao": "",
       "transportadora": "Total Express",
       "rastreio": "214969"
-    },
-    {
-      "numero": "99918596",
-      "pedido": "702-4719712-6685050",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-4719712-6685050 - Jadir Nogueira de Barros",
-      "titulo": "Jadir Nogueira de Barros",
-      "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Rio Express",
-      "rastreio": "215820"
     },
     {
       "numero": "99918583",
@@ -9989,20 +9961,6 @@
       "rastreio": "218747"
     },
     {
-      "numero": "99918536",
-      "pedido": "701-9814661-5257848",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-9814661-5257848 - Posto Shopping Park Ltda",
-      "titulo": "Posto Shopping Park Ltda",
-      "data_criacao": "22/11/2026",
-      "ultima_atualizacao": "23/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "",
-      "rastreio": ""
-    },
-    {
       "numero": "99918500",
       "pedido": "702-6954753-7849859",
       "grupo": "Atendimento SAC",
@@ -10015,20 +9973,6 @@
       "data_solicitacao": "17/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "0"
-    },
-    {
-      "numero": "99918470",
-      "pedido": "701-8723880-6988248",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-8723880-6988248 - larissa ramos",
-      "titulo": "larissa ramos",
-      "data_criacao": "16/11/2026",
-      "ultima_atualizacao": "24/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Rio Express",
-      "rastreio": "215106"
     },
     {
       "numero": "99918426",
@@ -10053,7 +9997,7 @@
       "assunto_completo": "702-0023637-4622622-vitor",
       "titulo": "vitor",
       "data_criacao": "10/11/2026",
-      "ultima_atualizacao": "24/11/2026",
+      "ultima_atualizacao": "01/12/2026",
       "data_solicitacao": "10/11/2026",
       "transportadora": "Rio Express",
       "rastreio": "217642"
@@ -10088,6 +10032,20 @@
     }
   ],
   "octadesk_envio_produto": [
+    {
+      "numero": "99918701",
+      "pedido": "701-7286195-7251459",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-7286195-7251459-Felipe",
+      "titulo": "Felipe",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "01/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "0"
+    },
     {
       "numero": "99918639",
       "pedido": "2000019713509550",
@@ -10145,20 +10103,6 @@
       "rastreio": "AP798579563BR"
     },
     {
-      "numero": "99918538",
-      "pedido": "702-4996392-6874618",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-4996392-6874618-Alexandre- Avaria no transporte",
-      "titulo": "Avaria no transporte",
-      "data_criacao": "23/11/2026",
-      "ultima_atualizacao": "24/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "219815 troca"
-    },
-    {
       "numero": "99918531",
       "pedido": "2611016S4BBQDA",
       "grupo": "Envio de Produto",
@@ -10171,20 +10115,6 @@
       "data_solicitacao": "",
       "transportadora": "Correios",
       "rastreio": "AP798579360BR"
-    },
-    {
-      "numero": "99918467",
-      "pedido": "702-2276764-3470621",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-2276764-3470621-RONALDO",
-      "titulo": "RONALDO",
-      "data_criacao": "16/11/2026",
-      "ultima_atualizacao": "24/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Rio Express",
-      "rastreio": "AP765975337BR"
     },
     {
       "numero": "99918408",
