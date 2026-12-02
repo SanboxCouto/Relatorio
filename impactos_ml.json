@@ -8406,6 +8406,62 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918718",
+      "pedido": "702-0821277-9129011",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-0821277-9129011 | matheus eustáquio dutra",
+      "titulo": "matheus eustáquio dutra",
+      "data_criacao": "02/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "02/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "224348"
+    },
+    {
+      "numero": "99918717",
+      "pedido": "701-0916026-2401828",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-0916026-2401828 - Carina cassemiro",
+      "titulo": "Carina cassemiro",
+      "data_criacao": "02/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "02/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "224347"
+    },
+    {
+      "numero": "99918716",
+      "pedido": "261121TYW1FQRX",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261121TYW1FQRX - Luciano Natalino Xavier",
+      "titulo": "Luciano Natalino Xavier",
+      "data_criacao": "02/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "02/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "224346"
+    },
+    {
+      "numero": "99918715",
+      "pedido": "702-2527025-2686625",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-2527025-2686625 | Sueli Sueiro",
+      "titulo": "Sueli Sueiro",
+      "data_criacao": "02/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "02/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "224345"
+    },
+    {
       "numero": "99918712",
       "pedido": "1588570112923389",
       "grupo": "Solicitação de Devolução",
@@ -8672,20 +8728,6 @@
       "rastreio": "223250"
     },
     {
-      "numero": "99918682",
-      "pedido": "LU-1584770110875821",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Magalu",
-      "marketplace": "MAGAZINE LUIZA",
-      "assunto_completo": "LU-1584770110875821 - Quézia da Silva Oliveira",
-      "titulo": "Quézia da Silva Oliveira",
-      "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "30/11/2026",
-      "transportadora": "Total Express",
-      "rastreio": "214853"
-    },
-    {
       "numero": "99918681",
       "pedido": "701-1980888-2630645",
       "grupo": "Solicitação de Devolução",
@@ -8880,20 +8922,6 @@
       "data_solicitacao": "27/11/2026",
       "transportadora": "Brasil Web",
       "rastreio": "221273"
-    },
-    {
-      "numero": "99918649",
-      "pedido": "702-9234136-7981007",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-9234136-7981007 - Allan Silva Santa Rosa",
-      "titulo": "Allan Silva Santa Rosa",
-      "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "27/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "218094"
     },
     {
       "numero": "99918647",
@@ -9162,20 +9190,6 @@
       "rastreio": "220266"
     },
     {
-      "numero": "99918611",
-      "pedido": "702-3433570-7442617",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-3433570-7442617- Adriel lanziloti",
-      "titulo": "Adriel lanziloti",
-      "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "25/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "220265"
-    },
-    {
       "numero": "99918607",
       "pedido": "701-2133087-9852207",
       "grupo": "Solicitação de Devolução",
@@ -9296,7 +9310,7 @@
       "assunto_completo": "701-8440920-3503447 Sandra Mara Pinheiro",
       "titulo": "3503447 Sandra Mara Pinheiro",
       "data_criacao": "24/11/2026",
-      "ultima_atualizacao": "24/11/2026",
+      "ultima_atualizacao": "02/12/2026",
       "data_solicitacao": "24/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "0"
@@ -9414,20 +9428,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918566",
-      "pedido": "701-0834732-5061824",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-0834732-5061824-Valeria Oliveira",
-      "titulo": "Valeria Oliveira",
-      "data_criacao": "23/11/2026",
-      "ultima_atualizacao": "23/11/2026",
-      "data_solicitacao": "23/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "0"
-    },
-    {
       "numero": "99918563",
       "pedido": "261110V44VWVRF",
       "grupo": "Solicitação de Devolução",
@@ -9538,20 +9538,6 @@
       "data_solicitacao": "19/11/2026",
       "transportadora": "Rio Express",
       "rastreio": "214439"
-    },
-    {
-      "numero": "99918529",
-      "pedido": "701-7357994-4012263",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-7357994-4012263-Jan Ribeiro Matos",
-      "titulo": "Jan Ribeiro Matos",
-      "data_criacao": "19/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "19/11/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "218601"
     },
     {
       "numero": "99918524",
@@ -10058,9 +10044,37 @@
       "data_solicitacao": "",
       "transportadora": "Total Express",
       "rastreio": "212995"
+    },
+    {
+      "numero": "99917785",
+      "pedido": "701-4784383-2637032",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4784383-2637032- Damille Santana",
+      "titulo": "Damille Santana",
+      "data_criacao": "23/09/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "23/09/2026",
+      "transportadora": "Trilog",
+      "rastreio": "207707"
     }
   ],
   "octadesk_envio_produto": [
+    {
+      "numero": "99918714",
+      "pedido": "260225K3GTPBW1",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "260225K3GTPBW1 - Jonathan Felix Souza Martins",
+      "titulo": "Jonathan Felix Souza Martins",
+      "data_criacao": "02/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Correios",
+      "rastreio": ""
+    },
     {
       "numero": "99918701",
       "pedido": "701-7286195-7251459",
@@ -10102,20 +10116,6 @@
       "data_solicitacao": "",
       "transportadora": "Correios",
       "rastreio": "AP802664282BR"
-    },
-    {
-      "numero": "99918599",
-      "pedido": "261108PYNDJY3K",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "261108PYNDJY3K - Carlos Wagner R Pereira",
-      "titulo": "Carlos Wagner R Pereira",
-      "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Rio Express",
-      "rastreio": "AP798579890BR"
     },
     {
       "numero": "99918587",
