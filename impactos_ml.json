@@ -8686,20 +8686,6 @@
       "rastreio": "223507"
     },
     {
-      "numero": "99918686",
-      "pedido": "701-7761786-4980264",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-7761786-4980264 - Renan Morais Sodré",
-      "titulo": "Renan Morais Sodré",
-      "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "30/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "223421"
-    },
-    {
       "numero": "99918685",
       "pedido": "LU-1587970112667876",
       "grupo": "Solicitação de Devolução",
@@ -8833,20 +8819,6 @@
       "marketplace": "MERCADO LIVRE",
       "assunto_completo": "2000019579343520 | Clayton Savio Gontijo da Cruz",
       "titulo": "Clayton Savio Gontijo da Cruz",
-      "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "30/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
-    },
-    {
-      "numero": "99918667",
-      "pedido": "2000019695347484",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019695347484 | Laercio de Souza Velloso",
-      "titulo": "Laercio de Souza Velloso",
       "data_criacao": "30/11/2026",
       "ultima_atualizacao": "30/11/2026",
       "data_solicitacao": "30/11/2026",
@@ -9218,20 +9190,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918605",
-      "pedido": "2000019133584574",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019133584574 | Aleksander Mohammed Parkuts Gasparin",
-      "titulo": "Aleksander Mohammed Parkuts Gasparin",
-      "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "25/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
-    },
-    {
       "numero": "99918600",
       "pedido": "702-4996133-0239428",
       "grupo": "Solicitação de Devolução",
@@ -9300,20 +9258,6 @@
       "data_solicitacao": "24/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "219906"
-    },
-    {
-      "numero": "99918590",
-      "pedido": "701-8440920-3503447",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-8440920-3503447 Sandra Mara Pinheiro",
-      "titulo": "3503447 Sandra Mara Pinheiro",
-      "data_criacao": "24/11/2026",
-      "ultima_atualizacao": "02/12/2026",
-      "data_solicitacao": "24/11/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "0"
     },
     {
       "numero": "99918586",
@@ -9510,20 +9454,6 @@
       "data_solicitacao": "23/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "219436"
-    },
-    {
-      "numero": "99918539",
-      "pedido": "2000016086026897",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000016086026897 | Marlene de Fatima Oliveira",
-      "titulo": "Marlene de Fatima Oliveira",
-      "data_criacao": "23/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "23/11/2026",
-      "transportadora": "Mercado Envios",
-      "rastreio": "0"
     },
     {
       "numero": "99918535",
@@ -9878,20 +9808,6 @@
       "rastreio": ""
     },
     {
-      "numero": "99918700",
-      "pedido": "2611149KVD85MQ",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "2611149KVD85MQ - Claudia Fernanda Moscope",
-      "titulo": "Claudia Fernanda Moscope",
-      "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Alfa Transportes",
-      "rastreio": ""
-    },
-    {
       "numero": "99918698",
       "pedido": "701-1647277-3247413",
       "grupo": "Atendimento SAC",
@@ -10032,20 +9948,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918365",
-      "pedido": "261026N58CTQ7D",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "261026N58CTQ7D - Fabiana Tavares de Oliveira",
-      "titulo": "Fabiana Tavares de Oliveira",
-      "data_criacao": "06/11/2026",
-      "ultima_atualizacao": "24/11/2026",
-      "data_solicitacao": "",
-      "transportadora": "Total Express",
-      "rastreio": "212995"
-    },
-    {
       "numero": "99917785",
       "pedido": "701-4784383-2637032",
       "grupo": "Atendimento SAC",
@@ -10088,6 +9990,20 @@
       "data_solicitacao": "",
       "transportadora": "Alfa Transportes",
       "rastreio": "AP834446641BR"
+    },
+    {
+      "numero": "99918700",
+      "pedido": "2611149KVD85MQ",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "2611149KVD85MQ - Claudia Fernanda Moscope",
+      "titulo": "Claudia Fernanda Moscope",
+      "data_criacao": "01/12/2026",
+      "ultima_atualizacao": "02/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Alfa Transportes",
+      "rastreio": ""
     },
     {
       "numero": "99918639",
