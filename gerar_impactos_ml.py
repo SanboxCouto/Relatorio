@@ -1160,6 +1160,17 @@ def processar_notion_trats_atrasos():
           "NOVA PREV",
           "NOVA PREV.",
       ],
+      excluir_substrings=["DESCUMPRIDA"],
+  )
+  col_nova_previsao_descumprida = encontrar_coluna_exata(
+      df,
+      [
+          "NOVA PREVISAO DESCUMPRIDA",
+          "NOVA PREVISÃO DESCUMPRIDA",
+          "NOVA_PREVISAO_DESCUMPRIDA",
+          "PREVISAO DESCUMPRIDA",
+          "PREVISÃO DESCUMPRIDA",
+      ],
   )
 
   registros = []
@@ -1178,6 +1189,11 @@ def processar_notion_trats_atrasos():
     )
     nova_previsao_val = (
         normalizar_data_br(row[col_nova_previsao]) if col_nova_previsao else ""
+    )
+    nova_previsao_descumprida_val = (
+        limpar_texto(row[col_nova_previsao_descumprida])
+        if col_nova_previsao_descumprida
+        else ""
     )
 
     is_atraso = status_norm in ["ATRASO", "ATRASADO"]
@@ -1227,6 +1243,7 @@ def processar_notion_trats_atrasos():
         "previsao_trans": previsao_trans_val,
         "previsao_mkt": previsao_mkt_val,
         "nova_previsao": nova_previsao_val,
+        "nova_previsao_descumprida": nova_previsao_descumprida_val,
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
     })
