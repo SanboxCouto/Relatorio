@@ -174,6 +174,13 @@
     .transp-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .transp-stat-pill { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
     .transp-stat-pill strong { background: #2563eb; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: 0.74rem; }
+    .transp-stat-pill.clickable { cursor: pointer; transition: all 0.15s ease; user-select: none; }
+    .transp-stat-pill.clickable:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .transp-stat-pill.clickable.active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35); }
+    .transp-stat-pill.clickable.active strong { background: #ffffff; color: #1d4ed8; }
+    .transp-external-link { color: #1d4ed8; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color 0.15s; }
+    .transp-external-link:hover { color: #1e40af; text-decoration: underline; }
+    .mp-pct-sub { font-size: 0.9rem; font-weight: 700; opacity: 0.82; margin-left: 4px; }
 
     /* RANKING PILLS */
     .ranking-container { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -1781,10 +1788,11 @@
       <table id="tabela-atrasos">
         <thead>
           <tr>
-            <th style="width:18%">N° Pedido</th>
+            <th style="width:20%">N° Pedido</th>
             <th style="width:13%">NF</th>
-            <th style="width:18%">Transportadora</th>
-            <th style="width:36%">Descrição</th>
+            <th style="width:22%">Transportadora</th>
+            <th style="width:15%">Previsão Trans.</th>
+            <th style="width:15%">Previsão MKT.</th>
             <th style="width:15%">Data do Status</th>
           </tr>
         </thead>
@@ -2347,12 +2355,18 @@
         else if (mp === 'MAGAZINE LUIZA') countMagalu++;
       });
 
-      document.getElementById(ids.total).innerText = list.length;
-      document.getElementById(ids.ml).innerText = countML;
-      document.getElementById(ids.amz).innerText = countAMZ;
-      document.getElementById(ids.shopee).innerText = countShopee;
-      document.getElementById(ids.via).innerText = countVIA;
-      document.getElementById(ids.magalu).innerText = countMagalu;
+      const totalOcta = list.length;
+      const fmtOctaValWithPct = (qtd) => {
+        const pct = totalOcta > 0 ? ((qtd / totalOcta) * 100).toFixed(1).replace('.', ',') : '0,0';
+        return `${qtd} <span class="mp-pct-sub">(${pct}%)</span>`;
+      };
+
+      document.getElementById(ids.total).innerText = totalOcta;
+      document.getElementById(ids.ml).innerHTML = fmtOctaValWithPct(countML);
+      document.getElementById(ids.amz).innerHTML = fmtOctaValWithPct(countAMZ);
+      document.getElementById(ids.shopee).innerHTML = fmtOctaValWithPct(countShopee);
+      document.getElementById(ids.via).innerHTML = fmtOctaValWithPct(countVIA);
+      document.getElementById(ids.magalu).innerHTML = fmtOctaValWithPct(countMagalu);
 
       document.getElementById(ids.tabMl).innerText = countML;
       document.getElementById(ids.tabAmz).innerText = countAMZ;
@@ -4549,6 +4563,42 @@
 
 
     // ================= RENDERIZADOR OCORRÊNCIAS DE ENTREGAS -> ATRASOS =================
+    const TRANSPORTADORA_PORTAL_URLS = [
+      { keys: ['ALFA TRANSPORTES', 'ALFA'], url: 'https://areadocliente.alfatransportes.com.br/' },
+      { keys: ['ATUAL CARGAS', 'ATUAL'], url: 'https://cliente.atualcargas.com.br/inicio' },
+      { keys: ['TECMAR'], url: 'https://smonet.tecmartransportes.com.br/smonet/#/notas-fiscais' },
+      { keys: ['TOTAL EXPRESS', 'TOTAL'], url: 'https://totalconecta.totalexpress.com.br/' },
+      { keys: ['RIO EXPRESS CARGAS', 'RIO EXPRESS'], url: 'https://cliente.rioexpresscargas.com.br/buscar-nfs' },
+      { keys: ['BRASIL WEB STANDARD', 'BRASIL WEB', 'BRASILWEB'], url: 'https://cliente.brasilweb.log.br/dashboard' },
+      { keys: ['TRILOG EXPRESS', 'TRILOG'], url: 'https://cliente.trilogccmexpress.com.br/dashboard' }
+    ];
+
+    function getTransportadoraPortalUrl(transpName) {
+      const norm = normalizeText(transpName);
+      if (!norm || norm === '-' || norm === 'NAO INFORMADA') return null;
+      for (const entry of TRANSPORTADORA_PORTAL_URLS) {
+        if (entry.keys.some(k => norm === k || norm.includes(k))) {
+          return entry.url;
+        }
+      }
+      return null;
+    }
+
+    function getAtrasoDiasBadgeInfo(previsaoTransStr) {
+      const ts = parseDateToTimestamp(previsaoTransStr);
+      if (!ts) return { days: null, status: 'NORMAL', label: '' };
+      const todayTs = getTodayTimestamp();
+      const diffDays = Math.floor((todayTs - ts) / 86400000);
+      if (diffDays <= 0) return { days: diffDays, status: 'NORMAL', label: '' };
+      if (diffDays > 30) {
+        return { days: diffDays, status: 'ATRASADO', label: `Atrasado (${diffDays}d)` };
+      }
+      if (diffDays > 15) {
+        return { days: diffDays, status: 'ALARMANTE', label: `Alarmante (${diffDays}d)` };
+      }
+      return { days: diffDays, status: 'ATRASO_LEVE', label: `Atrasado (${diffDays}d)` };
+    }
+
     function getValidAtrasosRecords() {
       return (rawDataNotionTratsAtrasos || []).filter(r => {
         const statusNorm = normalizeText(r.status || r.status_raw || '');
@@ -4566,17 +4616,23 @@
 
     function renderAllAtrasos() {
       const allAtrasos = getValidAtrasosRecords();
+      const totalGeral = allAtrasos.length;
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.innerText = val;
       };
+      const setHtml = (id, html) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      };
 
-      setTxt('atrasos-total-geral', allAtrasos.length);
-      setTxt('atrasos-aba-total-ref', allAtrasos.length);
+      setTxt('atrasos-total-geral', totalGeral);
+      setTxt('atrasos-aba-total-ref', totalGeral);
 
       ['ml', 'amz', 'shopee', 'magalu', 'via'].forEach(key => {
         const count = getAtrasosByMarketplaceKey(key).length;
-        setTxt(`atrasos-mp-${key}`, count);
+        const pct = totalGeral > 0 ? ((count / totalGeral) * 100).toFixed(1).replace('.', ',') : '0,0';
+        setHtml(`atrasos-mp-${key}`, `${count} <span class="mp-pct-sub">(${pct}%)</span>`);
         setTxt(`count-tab-atrasos-${key}`, count);
       });
 
@@ -4591,6 +4647,26 @@
       }
       if (btnElem) btnElem.classList.add('active');
       renderAtrasosPage(mpKey);
+    }
+
+    function toggleAtrasosTranspPillFilter(transpValue) {
+      const transpSelect = document.getElementById('filter-transp-atrasos');
+      if (!transpSelect) return;
+      if (transpSelect.value === transpValue) {
+        transpSelect.value = 'TODAS';
+      } else {
+        transpSelect.value = transpValue;
+      }
+      renderAtrasosTable();
+    }
+
+    function updateAtrasosTranspPillsActiveState() {
+      const transpWrap = document.getElementById('atrasos-transp-breakdown');
+      if (!transpWrap) return;
+      const activeVal = document.getElementById('filter-transp-atrasos')?.value || 'TODAS';
+      transpWrap.querySelectorAll('.transp-stat-pill[data-transp]').forEach(pill => {
+        pill.classList.toggle('active', pill.getAttribute('data-transp') === activeVal);
+      });
     }
 
     function renderAtrasosPage(mpKey = activeAtrasosMp) {
@@ -4613,18 +4689,6 @@
         transpCounts[tName] = (transpCounts[tName] || 0) + 1;
       });
 
-      const transpWrap = document.getElementById('atrasos-transp-breakdown');
-      if (transpWrap) {
-        const entries = Object.entries(transpCounts).sort((a, b) => b[1] - a[1]);
-        if (entries.length > 0) {
-          transpWrap.innerHTML = entries
-            .map(([t, qtd]) => `<span class="transp-stat-pill">${t} <strong>${qtd}</strong></span>`)
-            .join('');
-        } else {
-          transpWrap.innerHTML = '<span class="no-comments">Sem atrasos nesta aba</span>';
-        }
-      }
-
       const transpSelect = document.getElementById('filter-transp-atrasos');
       if (transpSelect) {
         const currentVal = transpSelect.value || 'TODAS';
@@ -4632,8 +4696,26 @@
         Array.from(transpSet).sort().forEach(t => {
           transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${t}</option>`;
         });
-        if (Array.from(transpSet).includes(currentVal)) {
-          transpSelect.value = currentVal;
+        if (transpCounts['NÃO INFORMADA']) {
+          transpSelect.innerHTML += '<option value="__NAO_INFORMADA__">NÃO INFORMADA</option>';
+        }
+        const validOptions = new Set(Array.from(transpSelect.options).map(o => o.value));
+        transpSelect.value = validOptions.has(currentVal) ? currentVal : 'TODAS';
+      }
+
+      const transpWrap = document.getElementById('atrasos-transp-breakdown');
+      if (transpWrap) {
+        const entries = Object.entries(transpCounts).sort((a, b) => b[1] - a[1]);
+        if (entries.length > 0) {
+          transpWrap.innerHTML = entries
+            .map(([t, qtd]) => {
+              const filterKey = t === 'NÃO INFORMADA' ? '__NAO_INFORMADA__' : t;
+              const safeAttr = escapeHtmlAttr(filterKey);
+              return `<span class="transp-stat-pill clickable" data-transp="${safeAttr}" onclick="toggleAtrasosTranspPillFilter('${safeAttr}')" title="Clique para filtrar por ${escapeHtmlAttr(t)}">${t} <strong>${qtd}</strong></span>`;
+            })
+            .join('');
+        } else {
+          transpWrap.innerHTML = '<span class="no-comments">Sem atrasos nesta aba</span>';
         }
       }
 
@@ -4641,6 +4723,7 @@
     }
 
     function renderAtrasosTable() {
+      updateAtrasosTranspPillsActiveState();
       const tbody = document.querySelector('#tabela-atrasos tbody');
       if (!tbody) return;
       tbody.innerHTML = '';
@@ -4651,7 +4734,9 @@
 
       let list = getAtrasosByMarketplaceKey(mpKey);
 
-      if (transpFilter !== 'TODAS') {
+      if (transpFilter === '__NAO_INFORMADA__') {
+        list = list.filter(r => !cleanVal(r.transportadora));
+      } else if (transpFilter !== 'TODAS') {
         list = list.filter(r => cleanVal(r.transportadora) === transpFilter);
       }
 
@@ -4660,17 +4745,21 @@
           const pedido = normalizeText(r.pedido);
           const nf = normalizeText(r.nf);
           const transp = normalizeText(r.transportadora);
+          const prevTrans = normalizeText(r.previsao_trans);
+          const prevMkt = normalizeText(r.previsao_mkt);
           return (
             pedido.includes(searchVal) ||
             nf.includes(searchVal) ||
-            transp.includes(searchVal)
+            transp.includes(searchVal) ||
+            prevTrans.includes(searchVal) ||
+            prevMkt.includes(searchVal)
           );
         });
       }
 
       list.sort((a, b) => {
-        const tA = parseDateToTimestamp(a.data_status);
-        const tB = parseDateToTimestamp(b.data_status);
+        const tA = parseDateToTimestamp(a.previsao_trans);
+        const tB = parseDateToTimestamp(b.previsao_trans);
         if (tA === null && tB === null) return 0;
         if (tA === null) return 1;
         if (tB === null) return -1;
@@ -4678,7 +4767,7 @@
       });
 
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido atrasado encontrado com os filtros aplicados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido atrasado encontrado com os filtros aplicados.</td></tr>';
         return;
       }
 
@@ -4686,8 +4775,9 @@
         const pedido = cleanVal(r.pedido) || '-';
         const nf = cleanVal(r.nf) || '-';
         const transportadora = cleanVal(r.transportadora) || '-';
-        const descricao = cleanVal(r.descricao) || '-';
-        const dataStatus = cleanVal(r.data_status) || '-';
+        const previsaoTrans = formatDisplayDate(cleanVal(r.previsao_trans)) || '-';
+        const previsaoMkt = formatDisplayDate(cleanVal(r.previsao_mkt)) || '-';
+        const dataStatus = formatDisplayDate(cleanVal(r.data_status)) || '-';
         const safePedidoAttr = escapeHtmlAttr(pedido);
         const safeNfAttr = escapeHtmlAttr(nf);
 
@@ -4712,12 +4802,31 @@
           ? `<span class="badge-count nf-copy-badge" title="Clique para copiar a NF ${safeNfAttr}" onclick="copyNFToClipboard('${safeNfAttr}', this)">${nf}</span>`
           : '-';
 
-        tbody.innerHTML += `<tr>
+        const portalUrl = getTransportadoraPortalUrl(transportadora);
+        const transportadoraHtml = portalUrl
+          ? `<a href="${portalUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir portal da transportadora ${escapeHtmlAttr(transportadora)}">${transportadora} ↗</a>`
+          : transportadora;
+
+        const ageInfo = getAtrasoDiasBadgeInfo(r.previsao_trans);
+        let rowClass = '';
+        let prazoBadgeHtml = '';
+        if (ageInfo.status === 'ATRASADO') {
+          rowClass = 'row-atrasado';
+          prazoBadgeHtml = `<div><span class="status-prazo-badge status-prazo-atrasado">🔴 ${ageInfo.label}</span></div>`;
+        } else if (ageInfo.status === 'ALARMANTE') {
+          rowClass = 'row-alarmante';
+          prazoBadgeHtml = `<div><span class="status-prazo-badge status-prazo-alarmante">🟡 ${ageInfo.label}</span></div>`;
+        } else if (ageInfo.status === 'ATRASO_LEVE') {
+          prazoBadgeHtml = `<div><span class="status-prazo-badge status-prazo-alarmante">⏱️ ${ageInfo.label}</span></div>`;
+        }
+
+        tbody.innerHTML += `<tr class="${rowClass}">
           <td>${pedidoCellHtml}</td>
           <td>${nfHtml}</td>
-          <td>${transportadora}</td>
-          <td>${descricao}</td>
-          <td><strong>${dataStatus}</strong></td>
+          <td>${transportadoraHtml}</td>
+          <td><strong>${previsaoTrans}</strong>${prazoBadgeHtml}</td>
+          <td>${previsaoMkt}</td>
+          <td>${dataStatus}</td>
         </tr>`;
       });
     }
