@@ -996,6 +996,15 @@ def processar_tratativas_clientes():
           "DATA ATUALIZACAO",
       ],
   )
+  col_id_email = encontrar_coluna_exata(
+      df,
+      [
+          "ID EMAIL",
+          "ID E-MAIL",
+          "ID_EMAIL",
+          "ID_E_MAIL",
+      ],
+  )
 
   registros = []
   for _, row in df.iterrows():
@@ -1011,6 +1020,7 @@ def processar_tratativas_clientes():
     data_mudanca_val = (
         limpar_texto(row[col_data_mudanca]) if col_data_mudanca else ""
     )
+    id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
 
     if not pedido_val and not comprador_val and not descricao_val:
       continue
@@ -1029,6 +1039,7 @@ def processar_tratativas_clientes():
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
         "data_mudanca": data_mudanca_val,
+        "id_email": id_email_val,
     })
 
   return registros
@@ -1172,6 +1183,15 @@ def processar_notion_trats_atrasos():
           "PREVISÃO DESCUMPRIDA",
       ],
   )
+  col_id_email = encontrar_coluna_exata(
+      df,
+      [
+          "ID EMAIL",
+          "ID E-MAIL",
+          "ID_EMAIL",
+          "ID_E_MAIL",
+      ],
+  )
 
   registros = []
   for _, row in df.iterrows():
@@ -1195,6 +1215,7 @@ def processar_notion_trats_atrasos():
         if col_nova_previsao_descumprida
         else ""
     )
+    id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
 
     is_atraso = status_norm in ["ATRASO", "ATRASADO"]
     is_entregue_atraso = (status_norm == "ENTREGUE") and (
@@ -1244,6 +1265,7 @@ def processar_notion_trats_atrasos():
         "previsao_mkt": previsao_mkt_val,
         "nova_previsao": nova_previsao_val,
         "nova_previsao_descumprida": nova_previsao_descumprida_val,
+        "id_email": id_email_val,
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
     })
