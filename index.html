@@ -199,6 +199,33 @@
       color: #15803d;
       border: 1px solid #86efac;
     }
+        .id-email-bell-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin-left: 5px;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+      box-shadow: 0 1px 2px rgba(245, 158, 11, 0.25);
+      flex-shrink: 0;
+    }
+    .id-email-bell-btn:hover {
+      background: #fde68a;
+      border-color: #d97706;
+      transform: scale(1.1);
+    }
+    .id-email-bell-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
     .descumprida-alert-badge {
       display: inline-flex;
       align-items: center;
@@ -3480,6 +3507,7 @@
       const colPrevisaoMkt = findColIdx(headers, ['PREVISAO MKT.', 'PREVISAO MKT', 'PREVISAO MARKETPLACE', 'PREVISAO DO MARKETPLACE', 'PREVISAO ENTREGA MARKETPLACE', 'PREV. MKT.', 'PREV MKT']);
       const colNovaPrevisao = findColIdx(headers, ['NOVA PREVISAO', 'NOVA PREVISÃO', 'NOVA_PREVISAO', 'NOVA PREV', 'NOVA PREV.'], ['DESCUMPRIDA']);
       const colNovaPrevisaoDescumprida = findColIdx(headers, ['NOVA PREVISAO DESCUMPRIDA', 'NOVA PREVISÃO DESCUMPRIDA', 'NOVA_PREVISAO_DESCUMPRIDA', 'PREVISAO DESCUMPRIDA', 'PREVISÃO DESCUMPRIDA']);
+      const colIdEmail = findColIdx(headers, ['ID EMAIL', 'ID E-MAIL', 'ID_EMAIL', 'ID_E_MAIL']);
 
       const tratativas = [];
       const atrasos = [];
@@ -3494,6 +3522,7 @@
         const mpRaw = cellText(row, colMarketplace);
         const mpPadrao = mapMarketplaceLiveJS(mpRaw);
         const dataMudancaVal = cellText(row, colDataMudanca);
+        const idEmailVal = cellText(row, colIdEmail);
 
         if (pedidoVal || compradorVal || descricaoVal) {
           tratativas.push({
@@ -3506,7 +3535,8 @@
             acao: mapAcaoTratativasLiveJS(acaoRaw),
             marketplace_raw: mpRaw,
             marketplace: mpPadrao,
-            data_mudanca: dataMudancaVal
+            data_mudanca: dataMudancaVal,
+            id_email: idEmailVal
           });
         }
 
@@ -3542,6 +3572,7 @@
             previsao_mkt: prevMktVal,
             nova_previsao: novaPrevVal,
             nova_previsao_descumprida: novaPrevDescVal,
+            id_email: idEmailVal,
             marketplace_raw: mpRaw,
             marketplace: mpPadrao
           });
@@ -5596,6 +5627,58 @@
       return 'OUTROS';
     }
 
+    function isIdEmailRespondido(item) {
+      if (!item) return false;
+      return normalizeText(item.id_email) === 'RESPONDIDO';
+    }
+
+    function getIdEmailBellHtml(item) {
+      if (!isIdEmailRespondido(item)) return '';
+      const ped = cleanVal(item.pedido);
+      const nf = cleanVal(item.nf);
+      if (!ped && !nf) return '';
+      return `<button type="button" class="id-email-bell-btn" title="E-mail respondido! Clique para remover a notificação e apagar o valor da Coluna ID Email na planilha." onclick="event.stopPropagation(); clearIdEmailRespondido('${escapeHtmlAttr(ped)}', '${escapeHtmlAttr(nf)}', this)">🔔</button>`;
+    }
+
+    async function clearIdEmailRespondido(pedidoId, nfVal, btnEl) {
+      const cleanPed = cleanVal(pedidoId);
+      const cleanNf = cleanVal(nfVal);
+      if (!cleanPed && !cleanNf) return;
+
+      if (btnEl) {
+        btnEl.disabled = true;
+      }
+
+      const matchItem = (r) =>
+        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
+        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf);
+
+      (rawDataTratativas || []).forEach(r => {
+        if (matchItem(r)) r.id_email = '';
+      });
+      (rawDataNotionTratsAtrasos || []).forEach(r => {
+        if (matchItem(r)) r.id_email = '';
+      });
+
+      renderTratativasTable();
+      renderAtrasosTable();
+
+      try {
+        await fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            limpar_id_email: true,
+            pedido: cleanPed,
+            nf: cleanNf
+          })
+        });
+      } catch (err) {
+        console.error('Erro ao limpar Coluna ID Email:', err);
+      }
+    }
+
     function getTratativasPedidoLinkHtml(mpKey, pedidoId) {
       const cleanId = cleanVal(pedidoId);
       if (!cleanId) return '<span style="color:#94a3b8;">-</span>';
@@ -5913,7 +5996,7 @@
           : '';
 
         tbody.innerHTML += `<tr>
-          <td>${pedidoHtml}</td>
+          <td><div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">${pedidoHtml}${getIdEmailBellHtml(item)}</div></td>
           <td><strong>${escapeHtmlText(cleanVal(item.comprador) || '-')}</strong></td>
           <td>${escapeHtmlText(cleanVal(item.transportadora) || '-')}</td>
           <td>${nfHtml}</td>
@@ -6512,7 +6595,7 @@
         }
 
         tbody.innerHTML += `<tr>
-          <td><div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">${pedidoHtml}${descumpridaAlertHtml}</div></td>
+          <td><div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">${pedidoHtml}${descumpridaAlertHtml}${getIdEmailBellHtml(item)}</div></td>
           <td>${nfHtml}</td>
           <td>${transpLinkHtml}</td>
           <td>${prevTransCellHtml}</td>
