@@ -13,6 +13,7 @@ URL_CSV_VIA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmq
 URL_CSV_NOTAS_PAGE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1342007728&single=true&output=csv"
 URL_CSV_OCTADESK = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkQ9fL3ZJl5crZCKc_yrwkm4enTZbZD-eydm6s-NFgvzFDm0qEVAHsELLiQUwku12F39QBo-b7FCx0/pub?gid=0&single=true&output=csv"
 URL_CSV_TRATATIVAS_CLIENTES = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1225893524&single=true&output=csv"
+URL_CSV_NOTION_TRATS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1225893524&single=true&output=csv"
 
 MARCAS_CADASTRADAS = [
     "Imbera",
@@ -972,8 +973,15 @@ def processar_tratativas_clientes():
       ],
   )
   col_acao = encontrar_coluna_exata(
-      df, ["ACAO", "AÇÃO", "STATUS", "ETAPA", "SITUACAO", "SITUAÇÃO"]
+      df,
+      ["ACAO", "AÇÃO", "ETAPA"],
   )
+  if not col_acao:
+    col_acao = encontrar_coluna_exata(
+        df,
+        ["ACAO", "AÇÃO", "STATUS", "ETAPA", "SITUACAO", "SITUAÇÃO"],
+        excluir_substrings=["DATA"],
+    )
   col_marketplace = encontrar_coluna_exata(
       df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
   )
@@ -1026,6 +1034,112 @@ def processar_tratativas_clientes():
   return registros
 
 
+def processar_notion_trats_atrasos():
+  df = parse_csv_dinamico(
+      URL_CSV_NOTION_TRATS,
+      ["PEDIDO", "TRANSPORTADORA", "MARKETPLACE", "STATUS"],
+      default_header_idx=0,
+  )
+  print("COLUNAS NOTION_TRATS (ATRASOS):", list(df.columns))
+
+  col_pedido = encontrar_coluna_exata(
+      df,
+      [
+          "N° PEDIDO",
+          "Nº PEDIDO",
+          "NO PEDIDO",
+          "N PEDIDO",
+          "NUMERO DO PEDIDO",
+          "ID DO PEDIDO",
+          "PEDIDO",
+      ],
+  )
+  col_nf = encontrar_coluna_exata(
+      df,
+      [
+          "NF",
+          "NOTA FISCAL",
+          "N° NF",
+          "Nº NF",
+          "NUMERO NF",
+          "NUMERO DA NF",
+      ],
+  )
+  col_transportadora = encontrar_coluna_exata(
+      df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
+  )
+  col_descricao = encontrar_coluna_exata(
+      df,
+      [
+          "DESCRICAO",
+          "DESCRIÇÃO",
+          "PROBLEMA",
+          "OCORRENCIA",
+          "OCORRÊNCIA",
+          "OBSERVACAO",
+          "OBSERVAÇÃO",
+      ],
+  )
+  col_status = encontrar_coluna_exata(
+      df,
+      ["STATUS", "SITUACAO", "SITUAÇÃO"],
+      excluir_substrings=["DATA"],
+  )
+  col_data_status = encontrar_coluna_exata(
+      df,
+      [
+          "DATA DO STATUS",
+          "DATA STATUS",
+          "DATA_DO_STATUS",
+          "DATA_STATUS",
+          "DATA DE MUDANCA",
+          "DATA DE MUDANÇA",
+          "ULTIMA ATUALIZACAO",
+      ],
+  )
+  col_marketplace = encontrar_coluna_exata(
+      df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
+  )
+
+  registros = []
+  for _, row in df.iterrows():
+    status_raw = limpar_texto(row[col_status]) if col_status else ""
+    status_norm = remover_acentos(status_raw)
+
+    if status_norm not in ["ATRASO", "ATRASADO"]:
+      continue
+
+    pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
+    nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
+    transp_val = (
+        limpar_texto(row[col_transportadora]) if col_transportadora else ""
+    )
+    descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
+    data_status_val = (
+        limpar_texto(row[col_data_status]) if col_data_status else ""
+    )
+    mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
+
+    if not pedido_val and not nf_val and not descricao_val:
+      continue
+
+    mp_padrao = mapear_marketplace_tratativas(mp_raw)
+
+    registros.append({
+        "pedido": pedido_val,
+        "nf": nf_val,
+        "transportadora": transp_val,
+        "descricao": descricao_val,
+        "status_raw": status_raw,
+        "status": status_norm,
+        "data_status": data_status_val,
+        "marketplace_raw": mp_raw,
+        "marketplace": mp_padrao,
+    })
+
+  return registros
+
+
 if __name__ == "__main__":
   notas_page_data = processar_notas_page()
   ml_data = processar_ml()
@@ -1034,6 +1148,7 @@ if __name__ == "__main__":
   via_data = processar_via()
   octadesk_dev_data, octadesk_sac_data, octadesk_envio_data = processar_octadesk()
   tratativas_clientes_data = processar_tratativas_clientes()
+  notion_trats_atrasos_data = processar_notion_trats_atrasos()
 
   output = {
       "notas_page": notas_page_data,
@@ -1045,6 +1160,7 @@ if __name__ == "__main__":
       "octadesk_sac": octadesk_sac_data,
       "octadesk_envio_produto": octadesk_envio_data,
       "tratativas_clientes": tratativas_clientes_data,
+      "notion_trats_atrasos": notion_trats_atrasos_data,
   }
 
   with open("impactos_ml.json", "w", encoding="utf-8") as f:
@@ -1056,5 +1172,6 @@ if __name__ == "__main__":
       f" {len(via_data)} VIA | {len(octadesk_dev_data)} OctaDesk Devolução |"
       f" {len(octadesk_sac_data)} OctaDesk SAC | {len(octadesk_envio_data)}"
       " OctaDesk Envio de Produto |"
-      f" {len(tratativas_clientes_data)} Tratativas Clientes"
+      f" {len(tratativas_clientes_data)} Tratativas Clientes |"
+      f" {len(notion_trats_atrasos_data)} Atrasos Notion_Trats"
   )
