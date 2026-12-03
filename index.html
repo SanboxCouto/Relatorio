@@ -167,6 +167,39 @@
       box-shadow: 0 1px 2px rgba(29, 78, 216, 0.12);
     }
 
+    /* BADGES DE DIAS ATRASADOS / FALTANTES NAS PREVISÕES (ATRASOS) */
+    .previsao-cell-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+    }
+    .prev-days-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .prev-days-atrasado {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .prev-days-hoje {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .prev-days-faltam {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
     /* STATUS DE PRAZO OCTADESK */
     tr.row-atrasado { background-color: #fef2f2; }
     tr.row-atrasado:hover { background-color: #fee2e2; }
@@ -5150,10 +5183,21 @@
     }
 
     const TRANSPORTADORA_TRACKING_URLS = {
+      'ALFA TRANSPORTE': 'https://areadocliente.alfatransportes.com.br/',
+      'ALFA TRANSPORTES': 'https://areadocliente.alfatransportes.com.br/',
+      'ALFA': 'https://areadocliente.alfatransportes.com.br/',
+      'TRILOG EXPRESS': 'https://cliente.trilogccmexpress.com.br/dashboard',
+      'TRILOG': 'https://cliente.trilogccmexpress.com.br/dashboard',
+      'TOTAL EXPRESS': 'https://totalconecta.totalexpress.com.br/',
+      'TOTAL': 'https://totalconecta.totalexpress.com.br/',
+      'BRASIL WEB STANDARD': 'https://cliente.brasilweb.log.br/inicio',
+      'BRASIL WEB': 'https://cliente.brasilweb.log.br/inicio',
+      'TECMAR': 'https://smonet.tecmartransportes.com.br/smonet/#/notas-fiscais',
+      'ATUAL CARGAS': 'https://cliente.atualcargas.com.br/inicio',
+      'RIO EXPRESS CARGAS': 'https://cliente.rioexpresscargas.com.br/dashboard',
+      'RIO EXPRESS': 'https://cliente.rioexpresscargas.com.br/dashboard',
       'CORREIOS': 'https://rastreamento.correios.com.br/app/index.php',
       'JADLOG': 'https://www.jadlog.com.br/siteInstitucional/tracking.jad',
-      'TOTAL EXPRESS': 'https://tracking.totalexpress.com.br/',
-      'TOTAL': 'https://tracking.totalexpress.com.br/',
       'LOGGI': 'https://www.loggi.com/rastreador/',
       'SEQUOIA': 'https://www.sequoialog.com.br/rastreamento',
       'BRASPRESS': 'https://www.braspress.com/rastreie-sua-encomenda/',
@@ -5179,7 +5223,7 @@
       'DIALOGO': 'https://www.dialogologistica.com.br/rastreamento',
       'DIÁLOGO': 'https://www.dialogologistica.com.br/rastreamento',
       'GFL': 'https://www.gfl.com.br/rastreamento',
-      'TEX': 'https://tracking.totalexpress.com.br/'
+      'TEX': 'https://totalconecta.totalexpress.com.br/'
     };
 
     function getTransportadoraLinkHtml(transpName) {
@@ -5430,10 +5474,44 @@
         });
       }
 
+      // Ordenar pela Previsão do Marketplace (Coluna Previsão MKT.) em ordem cronológica (mais antiga/atrasada primeiro)
+      filtered.sort((a, b) => {
+        const tA = parseDateToTimestamp(a.previsao_mkt);
+        const tB = parseDateToTimestamp(b.previsao_mkt);
+        if (tA === null && tB === null) return 0;
+        if (tA === null) return 1;
+        if (tB === null) return -1;
+        return tA - tB;
+      });
+
       if (!filtered.length) {
         tbody.innerHTML = `<tr><td colspan="${colSpanCount}" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado nesta subaba para ${ATRASOS_MP_DISPLAY[activeAtrasosMp]}.</td></tr>`;
         return;
       }
+
+      const todayTs = getTodayTimestamp();
+      const isFinalizadosTab = activeAtrasosSubTab === 'FINALIZADOS';
+
+      const formatPrevisaoComDias = (rawDateVal) => {
+        const cleanDate = cleanVal(rawDateVal);
+        if (!cleanDate) return '<span style="color:#94a3b8;">-</span>';
+        const formatted = formatDisplayDate(cleanDate);
+        const ts = parseDateToTimestamp(cleanDate);
+        if (ts === null || isFinalizadosTab) {
+          return `<strong>${escapeHtmlText(formatted)}</strong>`;
+        }
+        const diffDays = Math.round((ts - todayTs) / 86400000);
+        let badgeHtml = '';
+        if (diffDays < 0) {
+          const diasAtraso = Math.abs(diffDays);
+          badgeHtml = `<span class="prev-days-badge prev-days-atrasado">${diasAtraso} ${diasAtraso === 1 ? 'dia atrasado' : 'dias atrasados'}</span>`;
+        } else if (diffDays === 0) {
+          badgeHtml = `<span class="prev-days-badge prev-days-hoje">Vence hoje</span>`;
+        } else {
+          badgeHtml = `<span class="prev-days-badge prev-days-faltam">${diffDays === 1 ? 'Falta 1 dia' : `Faltam ${diffDays} dias`}</span>`;
+        }
+        return `<div class="previsao-cell-stack"><strong>${escapeHtmlText(formatted)}</strong>${badgeHtml}</div>`;
+      };
 
       filtered.forEach(item => {
         const pedidoId = cleanVal(item.pedido);
@@ -5445,8 +5523,8 @@
           : '<span style="color:#94a3b8;">-</span>';
 
         const transpLinkHtml = getTransportadoraLinkHtml(item.transportadora);
-        const prevTransStr = cleanVal(item.previsao_trans) ? formatDisplayDate(item.previsao_trans) : '-';
-        const prevMktStr = cleanVal(item.previsao_mkt) ? formatDisplayDate(item.previsao_mkt) : '-';
+        const prevTransCellHtml = formatPrevisaoComDias(item.previsao_trans);
+        const prevMktCellHtml = formatPrevisaoComDias(item.previsao_mkt);
         const novaPrevStr = cleanVal(item.nova_previsao) ? formatDisplayDate(item.nova_previsao) : 'Não informada';
         const dataStatusStr = cleanVal(item.data_status) ? formatDisplayDate(item.data_status) : '-';
 
@@ -5458,8 +5536,8 @@
           <td>${pedidoHtml}</td>
           <td>${nfHtml}</td>
           <td>${transpLinkHtml}</td>
-          <td><strong>${escapeHtmlText(prevTransStr)}</strong></td>
-          <td><strong>${escapeHtmlText(prevMktStr)}</strong></td>
+          <td>${prevTransCellHtml}</td>
+          <td>${prevMktCellHtml}</td>
           ${novaPrevisaoTdHtml}
           <td>${escapeHtmlText(dataStatusStr)}</td>
         </tr>`;
