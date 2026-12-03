@@ -164,9 +164,13 @@
     .ticket-title-link:hover { color: var(--primary); text-decoration: underline; }
     .octa-title-cell { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* INDICADORES POR ABA OCTADESK */
+    /* INDICADORES POR ABA OCTADESK & ATRASOS */
     .tab-indicators-grid { display: grid; grid-template-columns: 180px 180px 1fr; gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 900px) { .tab-indicators-grid { grid-template-columns: 1fr; } }
+    .atrasos-indicators-grid { display: grid; grid-template-columns: 200px 220px 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 900px) {
+      .tab-indicators-grid { grid-template-columns: 1fr; }
+      .atrasos-indicators-grid { grid-template-columns: 1fr; }
+    }
     .transp-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .transp-stat-pill { background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
     .transp-stat-pill strong { background: #2563eb; color: #fff; padding: 1px 6px; border-radius: 4px; font-size: 0.74rem; }
@@ -514,6 +518,10 @@
       <a class="menu-item" data-page="page-contato-endereco" onclick="navigatePage('page-contato-endereco', this)" title="Contato ou Endereço">
         <span class="menu-item-icon">📍</span>
         <span class="menu-item-text">Contato ou Endereço</span>
+      </a>
+      <a class="menu-item" data-page="page-atrasos" onclick="navigatePage('page-atrasos', this)" title="Atrasos">
+        <span class="menu-item-icon">⏱️</span>
+        <span class="menu-item-text">Atrasos</span>
       </a>
     </div>
   </aside>
@@ -1683,6 +1691,107 @@
       </table>
     </section>
 
+    <!-- PÁGINA OCORRÊNCIAS DE ENTREGAS: ATRASOS -->
+    <section id="page-atrasos" class="page-section">
+      <div class="header-bar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <h1>Ocorrências de Entregas &mdash; Atrasos</h1>
+        </div>
+      </div>
+
+      <!-- CARDS DE QUANTIDADE TOTAL E POR MARKETPLACE -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <h3>Total Pedidos Atrasados</h3>
+          <div class="val val-danger" id="atrasos-total-geral">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Mercado Livre</h3>
+          <div class="val val-warning" id="atrasos-mp-ml">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Amazon</h3>
+          <div class="val val-info" id="atrasos-mp-amz">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Shopee</h3>
+          <div class="val val-danger" id="atrasos-mp-shopee">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Magazine Luiza</h3>
+          <div class="val val-success" id="atrasos-mp-magalu">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>VIA</h3>
+          <div class="val" id="atrasos-mp-via" style="color: var(--primary);">0</div>
+        </div>
+      </div>
+
+      <!-- ABAS DOS 5 MARKETPLACES -->
+      <div class="nav-tabs" id="atrasos-mp-tabs">
+        <button class="tab-btn active" onclick="switchTabAtrasosMp('ml', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png" class="mp-logo-img" alt="ML">
+          <span>Mercado Livre (<span id="count-tab-atrasos-ml">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabAtrasosMp('amz', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="mp-logo-img" alt="Amazon">
+          <span>Amazon (<span id="count-tab-atrasos-amz">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabAtrasosMp('shopee', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" class="mp-logo-img" alt="Shopee">
+          <span>Shopee (<span id="count-tab-atrasos-shopee">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabAtrasosMp('magalu', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png" class="mp-logo-img" alt="Magazine Luiza">
+          <span>Magazine Luiza (<span id="count-tab-atrasos-magalu">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabAtrasosMp('via', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg" class="mp-logo-img" alt="VIA">
+          <span>VIA (<span id="count-tab-atrasos-via">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- QUANTIDADE NA ABA & QUANTIDADE POR TRANSPORTADORA -->
+      <div class="atrasos-indicators-grid">
+        <div class="metric-card">
+          <h3 id="atrasos-aba-card-label">Atrasados (Mercado Livre)</h3>
+          <div class="val val-danger" id="atrasos-aba-count">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Total Geral Atrasados</h3>
+          <div class="val val-dark" id="atrasos-aba-total-ref">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Quantidade por Transportadora</h3>
+          <div id="atrasos-transp-breakdown" class="transp-pills-wrap">-</div>
+        </div>
+      </div>
+
+      <!-- BARRA DE PESQUISA (N° PEDIDO, NF OU TRANSPORTADORA) -->
+      <div class="table-toolbar">
+        <div class="search-box-wrapper">
+          <span class="search-icon-inside">🔍</span>
+          <input type="text" id="search-atrasos" class="search-input" placeholder="Pesquisar por N° Pedido, NF ou Transportadora..." oninput="renderAtrasosTable()">
+        </div>
+        <select id="filter-transp-atrasos" class="select-filter" onchange="renderAtrasosTable()">
+          <option value="TODAS">Todas as Transportadoras</option>
+        </select>
+      </div>
+
+      <table id="tabela-atrasos">
+        <thead>
+          <tr>
+            <th style="width:18%">N° Pedido</th>
+            <th style="width:13%">NF</th>
+            <th style="width:18%">Transportadora</th>
+            <th style="width:36%">Descrição</th>
+            <th style="width:15%">Data do Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
   </main>
 
   <script>
@@ -1843,8 +1952,10 @@
 
     let rawNotasPage = [], rawDataML = [], rawDataAMZ = [], rawDataAvalAMZ = [], rawDataVIA = [], rawDataOctadeskDev = [], rawDataOctadeskSac = [], rawDataOctadeskEnvio = [];
     let rawDataTratativas = [];
+    let rawDataNotionTratsAtrasos = [];
     let activeTratativasMp = 'ml';
     let activeTratativasSubTab = 'PRIMEIRO CONTATO';
+    let activeAtrasosMp = 'ml';
     const TRATATIVAS_MP_MAP = {
       ml: 'MERCADO LIVRE',
       amz: 'AMAZON',
@@ -1858,6 +1969,13 @@
       via: 'VIA',
       shopee: 'Shopee',
       magalu: 'Magazine'
+    };
+    const ATRASOS_MP_DISPLAY = {
+      ml: 'Mercado Livre',
+      amz: 'Amazon',
+      shopee: 'Shopee',
+      magalu: 'Magazine Luiza',
+      via: 'VIA'
     };
     let activeOctaDevTab = 'MERCADO LIVRE';
     let activeWendellTab = 'MERCADO LIVRE';
@@ -2640,6 +2758,7 @@
       rawDataOctadeskSac = data.octadesk_sac || [];
       rawDataOctadeskEnvio = data.octadesk_envio_produto || [];
       rawDataTratativas = data.tratativas_clientes || [];
+      rawDataNotionTratsAtrasos = data.notion_trats_atrasos || [];
       
       populateMarcaFilterOptions('filter-marca-skus-ml', rawDataML);
       populateMarcaFilterOptions('filter-marca-skus-amz', rawDataAMZ);
@@ -2661,6 +2780,7 @@
       renderOctaEnvio();
       renderAgenteWendellDashboard();
       renderAllTratativasClientes();
+      renderAllAtrasos();
       
       const initialLink = document.querySelector('.menu-item[data-page="page-reputacao-geral"]');
       navigatePage('page-reputacao-geral', initialLink);
@@ -4428,58 +4548,292 @@
     }
 
 
-    // ================= AGENTES -> WENDELL COUTO =================
-    function getOctaTicketUniqueKey(item) {
-      if (!item) return '';
-      const num = cleanVal(item.numero);
-      if (num) return `NUM_${num}`;
-      const ped = getPedidoId(item);
-      const grp = normalizeText(item.grupo);
-      if (ped) return `PED_${ped}_${grp}`;
-      return '';
+    // ================= RENDERIZADOR OCORRÊNCIAS DE ENTREGAS -> ATRASOS =================
+    function getValidAtrasosRecords() {
+      return (rawDataNotionTratsAtrasos || []).filter(r => {
+        const statusNorm = normalizeText(r.status || r.status_raw || '');
+        return statusNorm === 'ATRASO' || statusNorm === 'ATRASADO';
+      });
     }
 
-    function getAllOctadeskItems() {
-      return [
+    function getAtrasosByMarketplaceKey(mpKey) {
+      const targetMp = TRATATIVAS_MP_MAP[mpKey];
+      return getValidAtrasosRecords().filter(r => {
+        const mp = normalizeMarketplaceTratativa(r.marketplace || r.marketplace_raw || '');
+        return mp === targetMp;
+      });
+    }
+
+    function renderAllAtrasos() {
+      const allAtrasos = getValidAtrasosRecords();
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      };
+
+      setTxt('atrasos-total-geral', allAtrasos.length);
+      setTxt('atrasos-aba-total-ref', allAtrasos.length);
+
+      ['ml', 'amz', 'shopee', 'magalu', 'via'].forEach(key => {
+        const count = getAtrasosByMarketplaceKey(key).length;
+        setTxt(`atrasos-mp-${key}`, count);
+        setTxt(`count-tab-atrasos-${key}`, count);
+      });
+
+      renderAtrasosPage(activeAtrasosMp);
+    }
+
+    function switchTabAtrasosMp(mpKey, btnElem) {
+      activeAtrasosMp = mpKey;
+      const tabsContainer = document.getElementById('atrasos-mp-tabs');
+      if (tabsContainer) {
+        tabsContainer.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      }
+      if (btnElem) btnElem.classList.add('active');
+      renderAtrasosPage(mpKey);
+    }
+
+    function renderAtrasosPage(mpKey = activeAtrasosMp) {
+      activeAtrasosMp = mpKey;
+      const mpList = getAtrasosByMarketplaceKey(mpKey);
+      const mpLabel = ATRASOS_MP_DISPLAY[mpKey] || mpKey;
+
+      const labelEl = document.getElementById('atrasos-aba-card-label');
+      if (labelEl) labelEl.innerText = `Atrasados (${mpLabel})`;
+
+      const countEl = document.getElementById('atrasos-aba-count');
+      if (countEl) countEl.innerText = mpList.length;
+
+      const transpCounts = {};
+      const transpSet = new Set();
+      mpList.forEach(r => {
+        const tRaw = cleanVal(r.transportadora);
+        if (tRaw) transpSet.add(tRaw);
+        const tName = tRaw || 'NÃO INFORMADA';
+        transpCounts[tName] = (transpCounts[tName] || 0) + 1;
+      });
+
+      const transpWrap = document.getElementById('atrasos-transp-breakdown');
+      if (transpWrap) {
+        const entries = Object.entries(transpCounts).sort((a, b) => b[1] - a[1]);
+        if (entries.length > 0) {
+          transpWrap.innerHTML = entries
+            .map(([t, qtd]) => `<span class="transp-stat-pill">${t} <strong>${qtd}</strong></span>`)
+            .join('');
+        } else {
+          transpWrap.innerHTML = '<span class="no-comments">Sem atrasos nesta aba</span>';
+        }
+      }
+
+      const transpSelect = document.getElementById('filter-transp-atrasos');
+      if (transpSelect) {
+        const currentVal = transpSelect.value || 'TODAS';
+        transpSelect.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
+        Array.from(transpSet).sort().forEach(t => {
+          transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${t}</option>`;
+        });
+        if (Array.from(transpSet).includes(currentVal)) {
+          transpSelect.value = currentVal;
+        }
+      }
+
+      renderAtrasosTable();
+    }
+
+    function renderAtrasosTable() {
+      const tbody = document.querySelector('#tabela-atrasos tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const mpKey = activeAtrasosMp || 'ml';
+      const searchVal = normalizeText(document.getElementById('search-atrasos')?.value || '');
+      const transpFilter = document.getElementById('filter-transp-atrasos')?.value || 'TODAS';
+
+      let list = getAtrasosByMarketplaceKey(mpKey);
+
+      if (transpFilter !== 'TODAS') {
+        list = list.filter(r => cleanVal(r.transportadora) === transpFilter);
+      }
+
+      if (searchVal) {
+        list = list.filter(r => {
+          const pedido = normalizeText(r.pedido);
+          const nf = normalizeText(r.nf);
+          const transp = normalizeText(r.transportadora);
+          return (
+            pedido.includes(searchVal) ||
+            nf.includes(searchVal) ||
+            transp.includes(searchVal)
+          );
+        });
+      }
+
+      list.sort((a, b) => {
+        const tA = parseDateToTimestamp(a.data_status);
+        const tB = parseDateToTimestamp(b.data_status);
+        if (tA === null && tB === null) return 0;
+        if (tA === null) return 1;
+        if (tB === null) return -1;
+        return tA - tB;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido atrasado encontrado com os filtros aplicados.</td></tr>';
+        return;
+      }
+
+      list.forEach(r => {
+        const pedido = cleanVal(r.pedido) || '-';
+        const nf = cleanVal(r.nf) || '-';
+        const transportadora = cleanVal(r.transportadora) || '-';
+        const descricao = cleanVal(r.descricao) || '-';
+        const dataStatus = cleanVal(r.data_status) || '-';
+        const safePedidoAttr = escapeHtmlAttr(pedido);
+        const safeNfAttr = escapeHtmlAttr(nf);
+
+        let pedidoCellHtml = `<strong>${pedido}</strong>`;
+        if (pedido !== '-') {
+          if (mpKey === 'ml') {
+            const linkML = `https://vendedores.mercadolivre.com.br/vendas/${encodeURIComponent(pedido)}/detalhe`;
+            pedidoCellHtml = `<a href="${linkML}" target="_blank" class="order-link-box" title="Abrir pedido ${safePedidoAttr} no Mercado Livre"><img src="${ML_LOGO_URL}" class="ml-logo-img" alt="ML"><span>${pedido}</span></a>`;
+          } else if (mpKey === 'amz') {
+            const linkAMZ = `https://sellercentral.amazon.com/orders-v3/order/${encodeURIComponent(pedido)}`;
+            pedidoCellHtml = `<a href="${linkAMZ}" target="_blank" class="order-link-box" title="Abrir pedido ${safePedidoAttr} na Amazon"><img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" alt="Amazon"><span>${pedido}</span></a>`;
+          } else if (mpKey === 'shopee') {
+            pedidoCellHtml = `<span class="order-link-box" title="Pedido Shopee: ${safePedidoAttr}"><img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee"><span>${pedido}</span></span>`;
+          } else if (mpKey === 'magalu') {
+            pedidoCellHtml = `<span class="order-link-box" title="Pedido Magazine Luiza: ${safePedidoAttr}"><img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine Luiza"><span>${pedido}</span></span>`;
+          } else if (mpKey === 'via') {
+            pedidoCellHtml = `<span class="order-link-box" title="Pedido VIA: ${safePedidoAttr}"><img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA"><span>${pedido}</span></span>`;
+          }
+        }
+
+        const nfHtml = nf !== '-'
+          ? `<span class="badge-count nf-copy-badge" title="Clique para copiar a NF ${safeNfAttr}" onclick="copyNFToClipboard('${safeNfAttr}', this)">${nf}</span>`
+          : '-';
+
+        tbody.innerHTML += `<tr>
+          <td>${pedidoCellHtml}</td>
+          <td>${nfHtml}</td>
+          <td>${transportadora}</td>
+          <td>${descricao}</td>
+          <td><strong>${dataStatus}</strong></td>
+        </tr>`;
+      });
+    }
+
+
+    // ================= RENDERIZADOR AGENTES -> WENDELL COUTO =================
+    function getAllOctadeskTickets() {
+      const merged = [];
+      const seen = new Set();
+      [
         ...(rawDataOctadeskDev || []),
         ...(rawDataOctadeskSac || []),
         ...(rawDataOctadeskEnvio || [])
-      ];
+      ].forEach(item => {
+        const key = getOctaTicketUniqueKey(item);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          merged.push(item);
+        }
+      });
+      return merged;
+    }
+
+    function getOctaTicketUniqueKey(item) {
+      if (!item) return '';
+      const num = cleanVal(item.numero);
+      const ped = getPedidoId(item);
+      const grp = normalizeText(item.grupo || '');
+      if (num) return `NUM_${num}`;
+      if (ped) return `PED_${ped}_${grp}`;
+      const tit = normalizeText(item.assunto_completo || item.titulo || '');
+      return tit ? `TIT_${tit}_${grp}` : '';
+    }
+
+    function getWendellPrivateNoteKey(ticketKey) {
+      return `__WENDELL_NOTE__${ticketKey}`;
+    }
+
+    function getWendellTicketNote(ticketKey) {
+      if (!ticketKey) return '';
+      return sharedNotesMap[getWendellPrivateNoteKey(ticketKey)] || '';
+    }
+
+    async function saveWendellTicketNote(ticketKey, noteText, statusElemId) {
+      if (!ticketKey) return;
+      const storageKey = getWendellPrivateNoteKey(ticketKey);
+      sharedNotesMap[storageKey] = noteText;
+
+      const newBadgeEl = document.getElementById(`wendell-new-${ticketKey}`);
+      if (newBadgeEl) {
+        newBadgeEl.style.display = String(noteText || '').trim().length > 0 ? 'none' : 'inline-flex';
+      }
+
+      const statusEl = document.getElementById(statusElemId);
+      if (statusEl) {
+        statusEl.className = 'note-status saving';
+        statusEl.innerText = 'Salvando...';
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pedido: storageKey, nota: noteText })
+        });
+
+        if (statusEl) {
+          statusEl.className = 'note-status saved';
+          statusEl.innerText = '✓ Salvo';
+          setTimeout(() => { if (statusEl) statusEl.innerText = ''; }, 2500);
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'note-status error';
+          statusEl.innerText = 'Erro ao salvar.';
+        }
+      }
     }
 
     function loadWendellStateFromStorageAndNotes() {
-      const merged = new Set();
+      const validKeys = new Set(getAllOctadeskTickets().map(getOctaTicketUniqueKey).filter(Boolean));
+      const combined = new Set();
+
       try {
         const localRaw = localStorage.getItem(WENDELL_LOCAL_TICKETS_KEY);
         if (localRaw) {
           const arr = JSON.parse(localRaw);
-          if (Array.isArray(arr)) arr.forEach(k => { if (k) merged.add(String(k)); });
+          if (Array.isArray(arr)) {
+            arr.forEach(k => { if (validKeys.has(k)) combined.add(k); });
+          }
         }
       } catch (e) {}
 
-      if (sharedNotesMap && sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID]) {
+      if (sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID]) {
         try {
-          const remoteArr = JSON.parse(sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID]);
-          if (Array.isArray(remoteArr)) {
-            remoteArr.forEach(k => { if (k) merged.add(String(k)); });
+          const arrShared = JSON.parse(sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID]);
+          if (Array.isArray(arrShared)) {
+            arrShared.forEach(k => { if (validKeys.has(k)) combined.add(k); });
           }
         } catch (e) {}
       }
 
-      wendellAssignedKeys = merged;
+      wendellAssignedKeys = combined;
       try {
         localStorage.setItem(WENDELL_LOCAL_TICKETS_KEY, JSON.stringify(Array.from(wendellAssignedKeys)));
       } catch (e) {}
 
-      if (sharedNotesMap && sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID]) {
-        const remotePwd = String(sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID]).trim();
-        if (remotePwd && !localStorage.getItem(WENDELL_PWD_STORAGE_KEY)) {
-          try { localStorage.setItem(WENDELL_PWD_STORAGE_KEY, remotePwd); } catch (e) {}
-        }
+      if (sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] && !localStorage.getItem(WENDELL_PWD_STORAGE_KEY)) {
+        try {
+          localStorage.setItem(WENDELL_PWD_STORAGE_KEY, sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID]);
+        } catch (e) {}
       }
     }
 
-    async function persistWendellTicketsList() {
+    async function persistWendellAssignedTickets() {
       const arr = Array.from(wendellAssignedKeys);
       const serialized = JSON.stringify(arr);
       try {
@@ -4501,62 +4855,65 @@
       if (!ticketKey) return;
       if (!wendellAssignedKeys.has(ticketKey)) {
         wendellAssignedKeys.add(ticketKey);
-        persistWendellTicketsList();
+        persistWendellAssignedTickets();
       }
       if (btnElem) {
         btnElem.classList.add('sent');
-        btnElem.title = 'Enviado para Wendell Couto';
         btnElem.innerText = '👤✓';
+        btnElem.title = 'Já enviado para Wendell Couto';
       }
       renderAgenteWendellDashboard();
     }
 
-    function resolveTicketWendell(ticketKey) {
+    function resolveWendellTicket(ticketKey) {
       if (!ticketKey) return;
       wendellAssignedKeys.delete(ticketKey);
-      persistWendellTicketsList();
+      persistWendellAssignedTickets();
+
       renderAgenteWendellDashboard();
       renderOctaDevTable();
       renderOctaSacTable();
       renderOctaEnvioTable();
     }
 
-    function getConfiguredWendellPassword() {
-      const localPwd = localStorage.getItem(WENDELL_PWD_STORAGE_KEY);
-      if (localPwd && localPwd.trim() !== '') return localPwd.trim();
-      const remotePwd = sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID];
-      if (remotePwd && String(remotePwd).trim() !== '') return String(remotePwd).trim();
-      return '';
+    function isWendellUnlocked() {
+      const savedPwd = localStorage.getItem(WENDELL_PWD_STORAGE_KEY) || sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] || '';
+      if (!savedPwd) return false;
+      return sessionStorage.getItem(WENDELL_SESSION_UNLOCK_KEY) === 'true';
+    }
+
+    function lockAgenteWendell() {
+      sessionStorage.removeItem(WENDELL_SESSION_UNLOCK_KEY);
+      checkAndRenderAgenteWendell();
     }
 
     function checkAndRenderAgenteWendell() {
       const lockScreen = document.getElementById('wendell-lock-screen');
-      const contentDiv = document.getElementById('wendell-protected-content');
-      if (!lockScreen || !contentDiv) return;
+      const protectedContent = document.getElementById('wendell-protected-content');
+      if (!lockScreen || !protectedContent) return;
 
-      const configuredPwd = getConfiguredWendellPassword();
-      const isUnlocked = sessionStorage.getItem(WENDELL_SESSION_UNLOCK_KEY) === 'true';
+      const savedPwd = localStorage.getItem(WENDELL_PWD_STORAGE_KEY) || sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] || '';
 
-      if (configuredPwd && isUnlocked) {
+      if (isWendellUnlocked()) {
         lockScreen.style.display = 'none';
-        contentDiv.style.display = 'block';
+        protectedContent.style.display = 'block';
         renderAgenteWendellDashboard();
         return;
       }
 
-      contentDiv.style.display = 'none';
+      protectedContent.style.display = 'none';
       lockScreen.style.display = 'flex';
 
-      if (!configuredPwd) {
+      if (!savedPwd) {
         lockScreen.innerHTML = `
           <div class="agent-lock-card">
             <div class="agent-lock-icon">🔐</div>
             <h2>Configurar Senha &mdash; Wendell Couto</h2>
-            <p>Primeiro acesso na SubPage <strong>Agentes</strong>. Defina uma senha para proteger e liberar o acesso.</p>
-            <input type="password" id="wendell-new-pwd" class="agent-lock-input" placeholder="Criar nova senha" onkeydown="if(event.key==='Enter') setupWendellPassword()">
-            <input type="password" id="wendell-confirm-pwd" class="agent-lock-input" placeholder="Confirmar senha" onkeydown="if(event.key==='Enter') setupWendellPassword()">
-            <button type="button" class="agent-lock-btn" onclick="setupWendellPassword()">Salvar Senha e Acessar</button>
-            <div id="wendell-lock-error" class="agent-lock-error"></div>
+            <p>Este é o seu primeiro acesso à página exclusiva do agente. Crie uma senha para proteger e sincronizar seu acesso.</p>
+            <input type="password" id="wendell-new-pwd" class="agent-lock-input" placeholder="Crie sua senha (mín. 4 caracteres)" onkeydown="if(event.key==='Enter') setupWendellPassword()">
+            <input type="password" id="wendell-confirm-pwd" class="agent-lock-input" placeholder="Confirme sua senha" onkeydown="if(event.key==='Enter') setupWendellPassword()">
+            <button type="button" class="agent-lock-btn" onclick="setupWendellPassword()">Salvar Senha e Entrar</button>
+            <div id="wendell-lock-err" class="agent-lock-error"></div>
           </div>
         `;
       } else {
@@ -4564,10 +4921,10 @@
           <div class="agent-lock-card">
             <div class="agent-lock-icon">🔒</div>
             <h2>Acesso Restrito &mdash; Wendell Couto</h2>
-            <p>Informe a senha cadastrada na SubPage <strong>Agentes</strong> para visualizar os pedidos atribuídos.</p>
+            <p>Digite sua senha para visualizar e gerenciar os tickets atribuídos a você.</p>
             <input type="password" id="wendell-login-pwd" class="agent-lock-input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') verifyWendellPassword()">
-            <button type="button" class="agent-lock-btn" onclick="verifyWendellPassword()">Acessar</button>
-            <div id="wendell-lock-error" class="agent-lock-error"></div>
+            <button type="button" class="agent-lock-btn" onclick="verifyWendellPassword()">Desbloquear Página</button>
+            <div id="wendell-lock-err" class="agent-lock-error"></div>
           </div>
         `;
       }
@@ -4576,10 +4933,10 @@
     async function setupWendellPassword() {
       const p1 = (document.getElementById('wendell-new-pwd')?.value || '').trim();
       const p2 = (document.getElementById('wendell-confirm-pwd')?.value || '').trim();
-      const errEl = document.getElementById('wendell-lock-error');
+      const errEl = document.getElementById('wendell-lock-err');
 
-      if (!p1) {
-        if (errEl) errEl.innerText = 'Informe uma senha válida.';
+      if (p1.length < 4) {
+        if (errEl) errEl.innerText = 'A senha deve ter pelo menos 4 caracteres.';
         return;
       }
       if (p1 !== p2) {
@@ -4594,7 +4951,7 @@
 
       sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] = p1;
       try {
-        fetch(APPS_SCRIPT_URL, {
+        await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -4607,24 +4964,18 @@
 
     function verifyWendellPassword() {
       const typed = (document.getElementById('wendell-login-pwd')?.value || '').trim();
-      const configuredPwd = getConfiguredWendellPassword();
-      const errEl = document.getElementById('wendell-lock-error');
+      const savedPwd = localStorage.getItem(WENDELL_PWD_STORAGE_KEY) || sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] || '';
+      const errEl = document.getElementById('wendell-lock-err');
 
-      if (typed && typed === configuredPwd) {
+      if (typed && typed === savedPwd) {
         try {
+          localStorage.setItem(WENDELL_PWD_STORAGE_KEY, savedPwd);
           sessionStorage.setItem(WENDELL_SESSION_UNLOCK_KEY, 'true');
         } catch (e) {}
         checkAndRenderAgenteWendell();
       } else {
         if (errEl) errEl.innerText = 'Senha incorreta. Tente novamente.';
       }
-    }
-
-    function lockAgenteWendell() {
-      try {
-        sessionStorage.removeItem(WENDELL_SESSION_UNLOCK_KEY);
-      } catch (e) {}
-      checkAndRenderAgenteWendell();
     }
 
     function switchTabWendell(mpKey, btn) {
@@ -4634,22 +4985,12 @@
       renderWendellTable();
     }
 
-    function getWendellAssignedItems() {
-      const all = getAllOctadeskItems();
-      const seen = new Set();
-      const result = [];
-      all.forEach(item => {
-        const key = getOctaTicketUniqueKey(item);
-        if (key && wendellAssignedKeys.has(key) && !seen.has(key)) {
-          seen.add(key);
-          result.push(item);
-        }
-      });
-      return result;
+    function getWendellAssignedTickets() {
+      return getAllOctadeskTickets().filter(item => wendellAssignedKeys.has(getOctaTicketUniqueKey(item)));
     }
 
     function renderAgenteWendellDashboard() {
-      const assignedList = getWendellAssignedItems();
+      const assignedList = getWendellAssignedTickets();
 
       renderOctaGroupSummary(assignedList, {
         total: 'wendell-total',
@@ -4667,7 +5008,7 @@
 
       const grupoSelect = document.getElementById('filter-grupo-wendell');
       if (grupoSelect) {
-        const prevVal = grupoSelect.value || 'TODOS';
+        const currentVal = grupoSelect.value || 'TODOS';
         const gruposSet = new Set();
         assignedList.forEach(item => {
           const g = cleanVal(item.grupo);
@@ -4677,27 +5018,12 @@
         Array.from(gruposSet).sort().forEach(g => {
           grupoSelect.innerHTML += `<option value="${escapeHtmlAttr(g)}">${g}</option>`;
         });
-        if (Array.from(gruposSet).includes(prevVal)) {
-          grupoSelect.value = prevVal;
+        if (Array.from(gruposSet).includes(currentVal)) {
+          grupoSelect.value = currentVal;
         }
       }
 
       renderWendellTable();
-    }
-
-    function getWendellItemDateField(item) {
-      const grpNorm = normalizeText(item.grupo);
-      if (grpNorm.includes('SOLICITACAO DE DEVOLUCAO') && cleanVal(item.data_solicitacao)) {
-        return 'data_solicitacao';
-      }
-      return 'data_criacao';
-    }
-
-    function toggleWendellNewBadge(badgeId, noteText) {
-      const badgeEl = document.getElementById(badgeId);
-      if (!badgeEl) return;
-      const hasNote = Boolean(noteText && String(noteText).trim().length > 0);
-      badgeEl.style.display = hasNote ? 'none' : 'inline-flex';
     }
 
     function renderWendellTable() {
@@ -4705,16 +5031,16 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const assignedList = getWendellAssignedItems();
-      const tabItems = assignedList.filter(item => resolveOctaMarketplace(item) === activeWendellTab);
+      const allAssigned = getWendellAssignedTickets();
+      const tabItems = allAssigned.filter(item => resolveOctaMarketplace(item) === activeWendellTab);
 
       let countAtrasados = 0;
       let countAlarmantes = 0;
       const transpCounts = {};
 
       tabItems.forEach(item => {
-        const dField = getWendellItemDateField(item);
-        const ageInfo = getOctaSolicitacaoAgeInfo(item[dField]);
+        const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
+        const ageInfo = getOctaSolicitacaoAgeInfo(refDate);
         if (ageInfo.status === 'ATRASADO') countAtrasados++;
         else if (ageInfo.status === 'ALARMANTE') countAlarmantes++;
 
@@ -4735,13 +5061,13 @@
             .map(([t, qtd]) => `<span class="transp-stat-pill">${t} <strong>${qtd}</strong></span>`)
             .join('');
         } else {
-          elTranspWrap.innerHTML = '<span class="no-comments">Sem dados nesta aba</span>';
+          elTranspWrap.innerHTML = '<span class="no-comments">Sem tickets nesta aba</span>';
         }
       }
 
       const query = normalizeText(document.getElementById('search-wendell')?.value || '');
-      const statusPrazoFilter = document.getElementById('filter-status-prazo-wendell')?.value || 'TODOS';
       const grupoFilter = document.getElementById('filter-grupo-wendell')?.value || 'TODOS';
+      const prazoFilter = document.getElementById('filter-status-prazo-wendell')?.value || 'TODOS';
 
       let filtered = [...tabItems];
 
@@ -4749,39 +5075,41 @@
         filtered = filtered.filter(item => cleanVal(item.grupo) === grupoFilter);
       }
 
-      if (statusPrazoFilter !== 'TODOS') {
+      if (prazoFilter !== 'TODOS') {
         filtered = filtered.filter(item => {
-          const dField = getWendellItemDateField(item);
-          return getOctaSolicitacaoAgeInfo(item[dField]).status === statusPrazoFilter;
+          const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
+          return getOctaSolicitacaoAgeInfo(refDate).status === prazoFilter;
         });
       }
 
       if (query) {
         filtered = filtered.filter(item => {
           const ticketKey = getOctaTicketUniqueKey(item);
-          const notaSalva = getOrderNote(`WENDELL_NOTA_${ticketKey}`);
+          const savedNote = getWendellTicketNote(ticketKey);
           const nomeExibido = extractCustomerNameFromAssunto(item.assunto_raw || item.assunto_completo || item.titulo);
           const allText = [
             nomeExibido,
             item.assunto_raw,
             item.assunto_completo,
             item.numero,
-            getPedidoId(item),
             item.grupo,
+            getPedidoId(item),
             item.data_criacao,
             item.ultima_atualizacao,
             item.data_solicitacao,
             item.transportadora,
             item.rastreio,
-            notaSalva
+            savedNote
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
       }
 
       filtered.sort((a, b) => {
-        const tA = parseDateToTimestamp(a[getWendellItemDateField(a)]);
-        const tB = parseDateToTimestamp(b[getWendellItemDateField(b)]);
+        const dA = cleanVal(a.data_solicitacao) ? a.data_solicitacao : a.data_criacao;
+        const dB = cleanVal(b.data_solicitacao) ? b.data_solicitacao : b.data_criacao;
+        const tA = parseDateToTimestamp(dA);
+        const tB = parseDateToTimestamp(dB);
         if (tA === null && tB === null) return 0;
         if (tA === null) return 1;
         if (tB === null) return -1;
@@ -4789,18 +5117,19 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8;">Nenhum pedido atribuído a Wendell Couto para ${activeWendellTab}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#94a3b8;">Nenhum ticket atribuído a Wendell Couto em ${activeWendellTab}.</td></tr>`;
         return;
       }
 
       filtered.forEach((item, idx) => {
+        const ticketKey = getOctaTicketUniqueKey(item);
+        const safeTicketKey = escapeHtmlAttr(ticketKey);
         const numTicket = cleanVal(item.numero);
         const pedidoId = getPedidoId(item);
         const assuntoOrig = item.assunto_raw || item.assunto_completo || '';
         const tituloExibido = extractCustomerNameFromAssunto(assuntoOrig || item.titulo) || '-';
         const tooltipAssunto = assuntoOrig && assuntoOrig !== tituloExibido ? ` (${assuntoOrig})` : '';
-        const ticketKey = getOctaTicketUniqueKey(item);
-        const safeTicketKeyAttr = escapeHtmlAttr(ticketKey);
+        const grupoLabel = cleanVal(item.grupo) || '-';
 
         const titleHtml = numTicket
           ? `<a href="https://app.octadesk.com/ticket/edit/${encodeURIComponent(numTicket)}" target="_blank" class="ticket-title-link" title="Abrir ticket #${numTicket} no OctaDesk${tooltipAssunto}">${tituloExibido}</a>`
@@ -4824,27 +5153,27 @@
               </a>`;
           } else if (activeWendellTab === 'SHOPEE') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido Shopee: ${pedidoId}">
+              <span class="order-link-box" title="Pedido Shopee: ${pedidoId}">
                 <img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee">
                 <span>${pedidoId}</span>
               </span>`;
           } else if (activeWendellTab === 'VIA') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido VIA (Casas Bahia): ${pedidoId}">
+              <span class="order-link-box" title="Pedido VIA: ${pedidoId}">
                 <img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA">
                 <span>${pedidoId}</span>
               </span>`;
           } else if (activeWendellTab === 'MAGAZINE LUIZA') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido Magazine Luiza: ${pedidoId}">
+              <span class="order-link-box" title="Pedido Magazine Luiza: ${pedidoId}">
                 <img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine Luiza">
                 <span>${pedidoId}</span>
               </span>`;
           }
         }
 
-        const dField = getWendellItemDateField(item);
-        const ageInfo = getOctaSolicitacaoAgeInfo(item[dField]);
+        const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
+        const ageInfo = getOctaSolicitacaoAgeInfo(refDate);
         let rowClass = '';
         let prazoBadgeHtml = '';
         if (ageInfo.status === 'ATRASADO') {
@@ -4855,28 +5184,26 @@
           prazoBadgeHtml = `<div><span class="status-prazo-badge status-prazo-alarmante">🟡 ${ageInfo.label}</span></div>`;
         }
 
-        const dataCriacaoCellHtml = dField === 'data_criacao'
+        const hasSolicitacao = Boolean(cleanVal(item.data_solicitacao));
+        const criacaoHtml = !hasSolicitacao
           ? `<strong>${item.data_criacao || '-'}</strong>${prazoBadgeHtml}`
           : `${item.data_criacao || '-'}`;
+        const solicitacaoHtml = hasSolicitacao
+          ? `<strong>${item.data_solicitacao}</strong>${prazoBadgeHtml}`
+          : '-';
 
-        const dataSolicitacaoCellHtml = dField === 'data_solicitacao'
-          ? `<strong>${item.data_solicitacao || '-'}</strong>${prazoBadgeHtml}`
-          : `${item.data_solicitacao || '-'}`;
-
-        const grupoVal = cleanVal(item.grupo) || '-';
-        const noteStorageId = `WENDELL_NOTA_${ticketKey}`;
-        const savedNote = getOrderNote(noteStorageId);
-        const hasWendellNote = Boolean(savedNote && savedNote.trim().length > 0);
-        const noteStatusId = `note-status-wendell-${idx}`;
-        const newBadgeId = `wendell-new-badge-${idx}`;
-
-        const newBadgeHtml = `<span id="${newBadgeId}" class="wendell-new-badge" style="${hasWendellNote ? 'display:none;' : ''}" title="Novo pedido enviado para Wendell (sem nota)">NEW</span>`;
-
-        const rastreioVal = cleanVal(item.rastreio) || '-';
+        const rastreioVal = cleanVal(item.rastreio);
         const safeRastreioAttr = escapeHtmlAttr(rastreioVal);
-        const rastreioHtml = rastreioVal !== '-'
+        const rastreioHtml = rastreioVal
           ? `<span class="badge-count nf-copy-badge rastreio-copy-badge" title="Clique para copiar o rastreio ${safeRastreioAttr}" onclick="copyNFToClipboard('${safeRastreioAttr}', this)">${rastreioVal}</span>`
           : '-';
+
+        const savedNote = getWendellTicketNote(ticketKey);
+        const hasNote = String(savedNote || '').trim().length > 0;
+        const newBadgeHtml = hasNote
+          ? ''
+          : `<span id="wendell-new-${safeTicketKey}" class="wendell-new-badge" title="Ticket novo sem nota">new</span>`;
+        const statusNoteId = `wendell-note-status-${idx}`;
 
         tbody.innerHTML += `<tr class="${rowClass}">
           <td>
@@ -4888,25 +5215,24 @@
               <div>${titleHtml}</div>
             </div>
           </td>
-          <td><span class="grupo-pill-badge">${grupoVal}</span></td>
-          <td style="white-space:nowrap;">${dataCriacaoCellHtml}</td>
-          <td style="white-space:nowrap;">${item.ultima_atualizacao || '-'}</td>
-          <td style="white-space:nowrap;">${dataSolicitacaoCellHtml}</td>
+          <td><span class="grupo-pill-badge">${grupoLabel}</span></td>
+          <td>${criacaoHtml}</td>
+          <td>${item.ultima_atualizacao || '-'}</td>
+          <td>${solicitacaoHtml}</td>
           <td>${item.transportadora || '-'}</td>
           <td>${rastreioHtml}</td>
           <td>
             <div class="note-box-wrapper">
-              <textarea class="note-textarea" placeholder="Nota exclusiva Wendell..." oninput="toggleWendellNewBadge('${newBadgeId}', this.value)" onchange="toggleWendellNewBadge('${newBadgeId}', this.value); saveOrderNote('${escapeHtmlAttr(noteStorageId)}', this.value, '${noteStatusId}')">${savedNote}</textarea>
-              <span id="${noteStatusId}" class="note-status"></span>
+              <textarea class="note-textarea" placeholder="Nota exclusiva de Wendell..." onchange="saveWendellTicketNote('${safeTicketKey}', this.value, '${statusNoteId}')">${savedNote}</textarea>
+              <span id="${statusNoteId}" class="note-status"></span>
             </div>
           </td>
           <td>
-            <button type="button" class="btn-resolvido-agente" title="Marcar como resolvido e remover desta página" onclick="resolveTicketWendell('${safeTicketKeyAttr}')">✓ Resolvido</button>
+            <button type="button" class="btn-resolvido-agente" title="Marcar como resolvido e remover da página" onclick="resolveWendellTicket('${safeTicketKey}')">✓ Resolvido</button>
           </td>
         </tr>`;
       });
     }
-
   </script>
 </body>
 </html>
