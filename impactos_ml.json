@@ -8621,6 +8621,34 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918737",
+      "pedido": "2000019891683666",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019891683666 | Leila Nocchi",
+      "titulo": "Leila Nocchi",
+      "data_criacao": "03/12/2026",
+      "ultima_atualizacao": "03/12/2026",
+      "data_solicitacao": "03/12/2026",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918735",
+      "pedido": "2000019416025442",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019416025442 | Luana Paiva Lopes Braz de Almeida",
+      "titulo": "Luana Paiva Lopes Braz de Almeida",
+      "data_criacao": "03/12/2026",
+      "ultima_atualizacao": "03/12/2026",
+      "data_solicitacao": "03/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "0"
+    },
+    {
       "numero": "99918734",
       "pedido": "701-2798595-9061804",
       "grupo": "Solicitação de Devolução",
@@ -8895,7 +8923,7 @@
       "assunto_completo": "702-2841420-2941068 | Nilzete Ferreira Lira",
       "titulo": "Nilzete Ferreira Lira",
       "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "03/12/2026",
       "data_solicitacao": "01/12/2026",
       "transportadora": "Brasil Web",
       "rastreio": "217734"
@@ -9553,7 +9581,7 @@
       "assunto_completo": "702-1579176-1701064 - Noe viera Diniz junior",
       "titulo": "Noe viera Diniz junior",
       "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "25/11/2026",
+      "ultima_atualizacao": "03/12/2026",
       "data_solicitacao": "25/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "220147"
@@ -10107,20 +10135,6 @@
       "rastreio": ""
     },
     {
-      "numero": "99918698",
-      "pedido": "701-1647277-3247413",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-1647277-3247413 - Bianca Soares",
-      "titulo": "Bianca Soares",
-      "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "218708"
-    },
-    {
       "numero": "99918676",
       "pedido": "261109SKDR7X7J",
       "grupo": "Atendimento SAC",
@@ -10245,20 +10259,6 @@
       "data_solicitacao": "",
       "transportadora": "Total Express",
       "rastreio": "212995"
-    },
-    {
-      "numero": "99917719",
-      "pedido": "701-8434502-3144233",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-8434502-3144233 - Lisandro Ribeiro",
-      "titulo": "Lisandro Ribeiro",
-      "data_criacao": "18/09/2026",
-      "ultima_atualizacao": "03/12/2026",
-      "data_solicitacao": "11/11/2026",
-      "transportadora": "Trilog",
-      "rastreio": "216113(DEV) - 2168029(reenvio)"
     }
   ],
   "octadesk_envio_produto": [
@@ -12158,8 +12158,8 @@
       "transportadora": "Total",
       "nf": "217242",
       "descricao": "",
-      "acao_raw": "",
-      "acao": "OUTROS",
+      "acao_raw": "Nova Previsão",
+      "acao": "Nova Previsão",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON",
       "data_mudanca": ""
@@ -13681,13 +13681,13 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "",
-      "acao": "",
-      "data_acao": "",
+      "acao_raw": "Nova Previsão",
+      "acao": "NOVA PREVISAO",
+      "data_acao": "03/12/2026 16:26",
       "data_status": "03/12/2026",
       "previsao_trans": "02/12/2026",
       "previsao_mkt": "01/12/2026",
-      "nova_previsao": "",
+      "nova_previsao": "02/12/2026",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     }
