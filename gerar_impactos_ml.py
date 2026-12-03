@@ -1101,6 +1101,17 @@ def processar_notion_trats_atrasos():
       ["ACAO", "AÇÃO", "ETAPA"],
       excluir_substrings=["DATA"],
   )
+  col_data_acao = encontrar_coluna_exata(
+      df,
+      [
+          "DATA DA ACAO",
+          "DATA DA AÇÃO",
+          "DATA ACAO",
+          "DATA AÇÃO",
+          "DATA_DA_ACAO",
+          "DATA_ACAO",
+      ],
+  )
   col_data_status = encontrar_coluna_exata(
       df,
       [
@@ -1157,10 +1168,30 @@ def processar_notion_trats_atrasos():
     status_norm = remover_acentos(status_raw)
     acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
     acao_norm = mapear_acao_atraso(acao_raw)
+    data_acao_val = limpar_texto(row[col_data_acao]) if col_data_acao else ""
+
+    previsao_trans_val = (
+        normalizar_data_br(row[col_previsao_trans]) if col_previsao_trans else ""
+    )
+    previsao_mkt_val = (
+        normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
+    )
+    nova_previsao_val = (
+        normalizar_data_br(row[col_nova_previsao]) if col_nova_previsao else ""
+    )
 
     is_atraso = status_norm in ["ATRASO", "ATRASADO"]
     is_entregue_atraso = (status_norm == "ENTREGUE") and (
         acao_norm in ["ATRASO COBRADO", "NOVA PREVISAO"]
+        or bool(data_acao_val)
+        or (
+            not acao_raw
+            and (
+                bool(previsao_mkt_val)
+                or bool(previsao_trans_val)
+                or bool(nova_previsao_val)
+            )
+        )
     )
 
     if not is_atraso and not is_entregue_atraso:
@@ -1174,15 +1205,6 @@ def processar_notion_trats_atrasos():
     descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
     data_status_val = (
         limpar_texto(row[col_data_status]) if col_data_status else ""
-    )
-    previsao_trans_val = (
-        normalizar_data_br(row[col_previsao_trans]) if col_previsao_trans else ""
-    )
-    previsao_mkt_val = (
-        normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
-    )
-    nova_previsao_val = (
-        normalizar_data_br(row[col_nova_previsao]) if col_nova_previsao else ""
     )
     mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
 
@@ -1200,6 +1222,7 @@ def processar_notion_trats_atrasos():
         "status": status_norm,
         "acao_raw": acao_raw,
         "acao": acao_norm,
+        "data_acao": data_acao_val,
         "data_status": data_status_val,
         "previsao_trans": previsao_trans_val,
         "previsao_mkt": previsao_mkt_val,
