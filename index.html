@@ -517,6 +517,120 @@
     .trat-action-status.saved { color: #16a34a; }
     .trat-action-status.error { color: #dc2626; }
     .trat-data-mudanca { display: block; font-size: 0.69rem; color: #64748b; margin-top: 3px; }
+
+    /* BOTÕES E CAIXA DE NOVA PREVISÃO (PÁGINA ATRASOS) */
+    .atraso-action-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .btn-atraso-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-atraso-cobrar {
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #b45309;
+    }
+    .btn-atraso-cobrar:hover:not(:disabled) {
+      background: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(245, 158, 11, 0.28);
+    }
+    .btn-atraso-novaprev {
+      border: 1px solid #3b82f6;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .btn-atraso-novaprev:hover:not(:disabled) {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.28);
+    }
+    .btn-atraso-action:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .nova-prev-inline-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 4px;
+      width: 100%;
+      max-width: 210px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .nova-prev-inline-box.open {
+      display: flex;
+    }
+    .nova-prev-date-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+    }
+    .nova-prev-date-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .nova-prev-inline-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-confirm-novaprev {
+      flex: 1;
+      padding: 4px 8px;
+      border: none;
+      border-radius: 5px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-confirm-novaprev:hover {
+      background: #15803d;
+    }
+    .btn-cancel-novaprev {
+      padding: 4px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-cancel-novaprev:hover {
+      background: #f1f5f9;
+    }
+    .atraso-data-acao-label {
+      display: block;
+      font-size: 0.69rem;
+      color: #475569;
+      font-weight: 600;
+      line-height: 1.25;
+    }
   </style>
 </head>
 <body>
@@ -5159,23 +5273,159 @@
     }
 
     // ================= OCORRÊNCIAS DE ENTREGAS: ATRASOS =================
+    const ATRASOS_SCRIPT_URL = TRATATIVAS_SCRIPT_URL;
+
     function resolveAtrasoSubTab(item) {
       const statusNorm = normalizeText(item.status || item.status_raw || '');
       const acaoNorm = normalizeText(item.acao || item.acao_raw || '');
 
+      // Exceto quando Status esteja como Entregue -> vai para Finalizados
       if (statusNorm === 'ENTREGUE') {
         return 'FINALIZADOS';
       }
+      // Segue estritamente o que está escrito na Coluna Ação
       if (acaoNorm === 'ATRASO COBRADO' || acaoNorm.includes('ATRASO COBRADO')) {
         return 'ATRASOS_COBRADOS';
       }
       if (acaoNorm === 'NOVA PREVISAO' || acaoNorm.includes('NOVA PREVISAO')) {
         return 'COM_NOVA_PREVISAO';
       }
-      if (!acaoNorm) {
-        return 'NOVOS_ATRASOS';
-      }
       return 'NOVOS_ATRASOS';
+    }
+
+    function toggleNovaPrevisaoBox(boxId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const isOpen = box.classList.contains('open');
+      document.querySelectorAll('.nova-prev-inline-box.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) {
+        box.classList.add('open');
+        const input = box.querySelector('input');
+        if (input) input.focus();
+      }
+    }
+
+    function normalizeInputDateToBR(rawVal) {
+      const s = cleanVal(rawVal);
+      if (!s) return '';
+      // Se vier YYYY-MM-DD do input date
+      const mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      if (mIso) {
+        return `${mIso[3].padStart(2, '0')}/${mIso[2].padStart(2, '0')}/${mIso[1]}`;
+      }
+      // Se o usuário digitar DD/MM/AAAA ou DD/MM/AA ou DD/MM
+      const mBrFull = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (mBrFull) {
+        const ano = mBrFull[3].length === 2 ? '20' + mBrFull[3] : mBrFull[3];
+        return `${mBrFull[1].padStart(2, '0')}/${mBrFull[2].padStart(2, '0')}/${ano}`;
+      }
+      const mBrShort = s.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if (mBrShort) {
+        const anoAtual = new Date().getFullYear();
+        return `${mBrShort[1].padStart(2, '0')}/${mBrShort[2].padStart(2, '0')}/${anoAtual}`;
+      }
+      return '';
+    }
+
+    async function cobrarAtrasoPedido(pedidoId, nfVal, statusElemId) {
+      const cleanPed = cleanVal(pedidoId);
+      const cleanNf = cleanVal(nfVal);
+      if (!cleanPed && !cleanNf) return;
+
+      const dataAcaoAgora = formatTodayDateTimeBR();
+      const statusEl = document.getElementById(statusElemId);
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Atualizando na planilha...';
+      }
+
+      const item = (rawDataNotionTratsAtrasos || []).find(r =>
+        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
+        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
+      );
+      if (item) {
+        item.acao = 'ATRASO COBRADO';
+        item.acao_raw = 'Atraso Cobrado';
+        item.data_acao = dataAcaoAgora;
+      }
+
+      try {
+        await fetch(ATRASOS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            tipo: 'ATRASOS',
+            pedido: cleanPed,
+            nf: cleanNf,
+            acao: 'Atraso Cobrado',
+            data_acao: dataAcaoAgora
+          })
+        });
+        renderAllAtrasos();
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao salvar na planilha.';
+        }
+      }
+    }
+
+    async function confirmarNovaPrevisaoPedido(pedidoId, nfVal, inputId, statusElemId) {
+      const cleanPed = cleanVal(pedidoId);
+      const cleanNf = cleanVal(nfVal);
+      const inputEl = document.getElementById(inputId);
+      const statusEl = document.getElementById(statusElemId);
+      const rawDate = inputEl ? inputEl.value : '';
+      const novaPrevBR = normalizeInputDateToBR(rawDate);
+
+      if (!novaPrevBR) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Informe uma data válida (DD/MM/AAAA).';
+        }
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      const dataAcaoAgora = formatTodayDateTimeBR();
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Salvando Nova Previsão...';
+      }
+
+      const item = (rawDataNotionTratsAtrasos || []).find(r =>
+        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
+        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
+      );
+      if (item) {
+        item.acao = 'NOVA PREVISAO';
+        item.acao_raw = 'Nova Previsão';
+        item.nova_previsao = novaPrevBR;
+        item.data_acao = dataAcaoAgora;
+      }
+
+      try {
+        await fetch(ATRASOS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            tipo: 'ATRASOS',
+            pedido: cleanPed,
+            nf: cleanNf,
+            acao: 'Nova Previsão',
+            nova_previsao: novaPrevBR,
+            data_acao: dataAcaoAgora
+          })
+        });
+        renderAllAtrasos();
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao salvar Nova Previsão.';
+        }
+      }
     }
 
     function isAtrasoAtivo(item) {
@@ -5393,20 +5643,39 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
+      const isNovosAtrasosTab = activeAtrasosSubTab === 'NOVOS_ATRASOS';
+      const isAtrasosCobradosTab = activeAtrasosSubTab === 'ATRASOS_COBRADOS';
       const isNovaPrevisaoTab = activeAtrasosSubTab === 'COM_NOVA_PREVISAO';
-      const colSpanCount = isNovaPrevisaoTab ? 7 : 6;
+      const showAcaoColumn = isNovosAtrasosTab || isAtrasosCobradosTab || isNovaPrevisaoTab;
+
+      let colSpanCount = 6;
+      if (isNovaPrevisaoTab) colSpanCount = 8;
+      else if (showAcaoColumn) colSpanCount = 7;
 
       if (thead) {
         if (isNovaPrevisaoTab) {
           thead.innerHTML = `
             <tr>
-              <th style="width:17%">N° Pedido</th>
-              <th style="width:11%">NF</th>
-              <th style="width:19%">Transportadora</th>
+              <th style="width:15%">N° Pedido</th>
+              <th style="width:9%">NF</th>
+              <th style="width:16%">Transportadora</th>
+              <th style="width:12%">Previsão Trans.</th>
+              <th style="width:12%">Previsão MKT.</th>
+              <th style="width:13%" class="col-nova-prev-highlight">⭐ Nova Previsão</th>
+              <th style="width:10%">Data do Status</th>
+              <th style="width:13%">Ação / Data</th>
+            </tr>
+          `;
+        } else if (showAcaoColumn) {
+          thead.innerHTML = `
+            <tr>
+              <th style="width:16%">N° Pedido</th>
+              <th style="width:10%">NF</th>
+              <th style="width:18%">Transportadora</th>
               <th style="width:13%">Previsão Trans.</th>
               <th style="width:13%">Previsão MKT.</th>
-              <th style="width:15%" class="col-nova-prev-highlight">⭐ Nova Previsão</th>
-              <th style="width:12%">Data do Status</th>
+              <th style="width:11%">Data do Status</th>
+              <th style="width:19%">Ação</th>
             </tr>
           `;
         } else {
@@ -5513,7 +5782,7 @@
         return `<div class="previsao-cell-stack"><strong>${escapeHtmlText(formatted)}</strong>${badgeHtml}</div>`;
       };
 
-      filtered.forEach(item => {
+      filtered.forEach((item, idx) => {
         const pedidoId = cleanVal(item.pedido);
         const nfVal = cleanVal(item.nf);
         const pedidoHtml = getTratativasPedidoLinkHtml(activeAtrasosMp, pedidoId);
@@ -5527,10 +5796,61 @@
         const prevMktCellHtml = formatPrevisaoComDias(item.previsao_mkt);
         const novaPrevStr = cleanVal(item.nova_previsao) ? formatDisplayDate(item.nova_previsao) : 'Não informada';
         const dataStatusStr = cleanVal(item.data_status) ? formatDisplayDate(item.data_status) : '-';
+        const dataAcaoStr = cleanVal(item.data_acao);
 
         const novaPrevisaoTdHtml = isNovaPrevisaoTab
           ? `<td class="col-nova-prev-highlight"><span class="nova-previsao-pill">📅 ${escapeHtmlText(novaPrevStr)}</span></td>`
           : '';
+
+        let acaoTdHtml = '';
+        if (showAcaoColumn) {
+          const safePedAttr = escapeHtmlAttr(pedidoId);
+          const safeNfAttr = escapeHtmlAttr(nfVal);
+          const statusElemId = `atraso-acao-status-${activeAtrasosMp}-${idx}`;
+          const dataAcaoHtml = dataAcaoStr
+            ? `<span class="atraso-data-acao-label">🕒 ${escapeHtmlText(dataAcaoStr)}</span>`
+            : '';
+
+          if (isNovosAtrasosTab) {
+            acaoTdHtml = `
+              <td>
+                <div class="atraso-action-wrap">
+                  <button type="button" class="btn-atraso-action btn-atraso-cobrar" title="Marcar Ação como Atraso Cobrado" onclick="cobrarAtrasoPedido('${safePedAttr}', '${safeNfAttr}', '${statusElemId}')">📢 Atraso Cobrado</button>
+                  ${dataAcaoHtml}
+                  <span id="${statusElemId}" class="trat-action-status"></span>
+                </div>
+              </td>
+            `;
+          } else if (isAtrasosCobradosTab) {
+            const boxId = `nova-prev-box-${activeAtrasosMp}-${idx}`;
+            const inputId = `nova-prev-input-${activeAtrasosMp}-${idx}`;
+            acaoTdHtml = `
+              <td>
+                <div class="atraso-action-wrap">
+                  <button type="button" class="btn-atraso-action btn-atraso-novaprev" title="Informar Nova Previsão de entrega" onclick="toggleNovaPrevisaoBox('${boxId}')">📅 Adicionar Nova Previsão</button>
+                  <div id="${boxId}" class="nova-prev-inline-box">
+                    <input type="text" id="${inputId}" class="nova-prev-date-input" placeholder="DD/MM/AAAA" maxlength="10" onkeydown="if(event.key==='Enter') confirmarNovaPrevisaoPedido('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElemId}')">
+                    <div class="nova-prev-inline-btns">
+                      <button type="button" class="btn-confirm-novaprev" onclick="confirmarNovaPrevisaoPedido('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElemId}')">Confirmar</button>
+                      <button type="button" class="btn-cancel-novaprev" onclick="toggleNovaPrevisaoBox('${boxId}')">Cancelar</button>
+                    </div>
+                  </div>
+                  ${dataAcaoHtml}
+                  <span id="${statusElemId}" class="trat-action-status"></span>
+                </div>
+              </td>
+            `;
+          } else if (isNovaPrevisaoTab) {
+            acaoTdHtml = `
+              <td>
+                <div class="atraso-action-wrap">
+                  <span class="badge-count" style="background:#dbeafe; color:#1e40af;">Nova Previsão</span>
+                  ${dataAcaoHtml}
+                </div>
+              </td>
+            `;
+          }
+        }
 
         tbody.innerHTML += `<tr>
           <td>${pedidoHtml}</td>
@@ -5540,6 +5860,7 @@
           <td>${prevMktCellHtml}</td>
           ${novaPrevisaoTdHtml}
           <td>${escapeHtmlText(dataStatusStr)}</td>
+          ${acaoTdHtml}
         </tr>`;
       });
     }
