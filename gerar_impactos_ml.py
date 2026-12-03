@@ -1100,6 +1100,30 @@ def processar_notion_trats_atrasos():
   col_marketplace = encontrar_coluna_exata(
       df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
   )
+  col_previsao_trans = encontrar_coluna_exata(
+      df,
+      [
+          "PREVISAO TRANS.",
+          "PREVISAO TRANS",
+          "PREVISAO TRANSPORTADORA",
+          "PREVISAO DA TRANSPORTADORA",
+          "PREVISAO ENTREGA TRANSPORTADORA",
+          "PREV. TRANS.",
+          "PREV TRANS",
+      ],
+  )
+  col_previsao_mkt = encontrar_coluna_exata(
+      df,
+      [
+          "PREVISAO MKT.",
+          "PREVISAO MKT",
+          "PREVISAO MARKETPLACE",
+          "PREVISAO DO MARKETPLACE",
+          "PREVISAO ENTREGA MARKETPLACE",
+          "PREV. MKT.",
+          "PREV MKT",
+      ],
+  )
 
   registros = []
   for _, row in df.iterrows():
@@ -1118,6 +1142,12 @@ def processar_notion_trats_atrasos():
     data_status_val = (
         limpar_texto(row[col_data_status]) if col_data_status else ""
     )
+    previsao_trans_val = (
+        normalizar_data_br(row[col_previsao_trans]) if col_previsao_trans else ""
+    )
+    previsao_mkt_val = (
+        normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
+    )
     mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
 
     if not pedido_val and not nf_val and not descricao_val:
@@ -1133,6 +1163,8 @@ def processar_notion_trats_atrasos():
         "status_raw": status_raw,
         "status": status_norm,
         "data_status": data_status_val,
+        "previsao_trans": previsao_trans_val,
+        "previsao_mkt": previsao_mkt_val,
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
     })
