@@ -4758,7 +4758,9 @@
 
     function getWendellTicketNote(ticketKey) {
       if (!ticketKey) return '';
-      return sharedNotesMap[getWendellPrivateNoteKey(ticketKey)] || '';
+      const keyWithUnderscores = getWendellPrivateNoteKey(ticketKey);
+      const keyWithoutUnderscores = `WENDELL_NOTE_${ticketKey}`;
+      return sharedNotesMap[keyWithUnderscores] || sharedNotesMap[keyWithoutUnderscores] || '';
     }
 
     async function saveWendellTicketNote(ticketKey, noteText, statusElemId) {
