@@ -119,6 +119,12 @@
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
+    /* SUB-TABS (OCORRÊNCIAS DE ENTREGAS) */
+    .sub-nav-tabs { display: flex; gap: 6px; margin-bottom: 18px; background: #e2e8f0; padding: 5px; border-radius: 8px; flex-wrap: wrap; width: fit-content; }
+    .sub-tab-btn { padding: 7px 14px; border: none; background: transparent; color: #475569; font-size: 0.82rem; font-weight: 600; cursor: pointer; border-radius: 6px; transition: all 0.2s; }
+    .sub-tab-btn:hover { color: #0f172a; background: rgba(255,255,255,0.55); }
+    .sub-tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-weight: 700; }
+
     /* TOOLBAR & SEARCH */
     .table-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
     .search-box-wrapper { position: relative; width: 100%; max-width: 380px; }
@@ -504,26 +510,10 @@
         <span class="menu-item-text">Wendell Couto</span>
       </a>
 
-      <div class="menu-category">Tratativas Clientes</div>
-      <a class="menu-item" data-page="page-tratativas-ml" onclick="navigatePage('page-tratativas-ml', this)" title="Mercado Livre - Tratativas Clientes">
-        <span class="menu-item-icon"><img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png" class="mp-logo-img" alt="ML"></span>
-        <span class="menu-item-text">Mercado Livre</span>
-      </a>
-      <a class="menu-item" data-page="page-tratativas-amz" onclick="navigatePage('page-tratativas-amz', this)" title="Amazon - Tratativas Clientes">
-        <span class="menu-item-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="mp-logo-img" alt="Amazon"></span>
-        <span class="menu-item-text">Amazon</span>
-      </a>
-      <a class="menu-item" data-page="page-tratativas-via" onclick="navigatePage('page-tratativas-via', this)" title="VIA - Tratativas Clientes">
-        <span class="menu-item-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg" class="mp-logo-img" alt="VIA"></span>
-        <span class="menu-item-text">VIA</span>
-      </a>
-      <a class="menu-item" data-page="page-tratativas-shopee" onclick="navigatePage('page-tratativas-shopee', this)" title="Shopee - Tratativas Clientes">
-        <span class="menu-item-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" class="mp-logo-img" alt="Shopee"></span>
-        <span class="menu-item-text">Shopee</span>
-      </a>
-      <a class="menu-item" data-page="page-tratativas-magalu" onclick="navigatePage('page-tratativas-magalu', this)" title="Magazine Luiza - Tratativas Clientes">
-        <span class="menu-item-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png" class="mp-logo-img" alt="Magalu"></span>
-        <span class="menu-item-text">Magazine Luiza</span>
+      <div class="menu-category">Ocorrências de Entregas</div>
+      <a class="menu-item" data-page="page-contato-endereco" onclick="navigatePage('page-contato-endereco', this)" title="Contato ou Endereço">
+        <span class="menu-item-icon">📍</span>
+        <span class="menu-item-text">Contato ou Endereço</span>
       </a>
     </div>
   </aside>
@@ -1605,312 +1595,80 @@
       </div>
     </section>
 
-    <!-- PÁGINA TRATATIVAS CLIENTES: MERCADO LIVRE -->
-    <section id="page-tratativas-ml" class="page-section">
+    <!-- PÁGINA OCORRÊNCIAS DE ENTREGAS: CONTATO OU ENDEREÇO -->
+    <section id="page-contato-endereco" class="page-section">
       <div class="header-bar">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png" alt="Mercado Livre" style="height:26px; max-width:52px; object-fit:contain;">
-          <h1>Tratativas Clientes &mdash; Mercado Livre</h1>
+          <h1>Ocorrências de Entregas &mdash; Contato ou Endereço</h1>
         </div>
       </div>
 
       <div class="metrics-grid">
         <div class="metric-card">
-          <h3>Total (Mercado Livre)</h3>
-          <div class="val val-dark" id="trat-ml-total">0</div>
+          <h3 id="trat-card-total-label">Total (Mercado Livre)</h3>
+          <div class="val val-dark" id="trat-total">0</div>
         </div>
         <div class="metric-card">
           <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-ml-primeiro">0</div>
+          <div class="val val-warning" id="trat-primeiro">0</div>
         </div>
         <div class="metric-card">
           <h3>Contato SAC</h3>
-          <div class="val val-info" id="trat-ml-sac">0</div>
+          <div class="val val-info" id="trat-sac">0</div>
         </div>
         <div class="metric-card">
           <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-ml-transp" style="color: var(--primary);">0</div>
+          <div class="val" id="trat-transp" style="color: var(--primary);">0</div>
         </div>
         <div class="metric-card">
           <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-ml-finalizados">0</div>
+          <div class="val val-success" id="trat-finalizados">0</div>
         </div>
       </div>
 
-      <div class="nav-tabs" id="trat-ml-tabs">
-        <button class="tab-btn active" onclick="switchTabTratativas('ml', 'PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-tab-trat-ml-primeiro">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('ml', 'CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-tab-trat-ml-sac">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('ml', 'DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Enviado Transportadora (<span id="count-tab-trat-ml-transp">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('ml', 'FINALIZADO', this)">Finalizados (<span id="count-tab-trat-ml-finalizados">0</span>)</button>
+      <!-- ABAS PRINCIPAIS (MARKETPLACES) -->
+      <div class="nav-tabs" id="trat-mp-tabs">
+        <button class="tab-btn active" onclick="switchTabTratativasMp('ml', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png" class="mp-logo-img" alt="ML">
+          <span>Mercado Livre (<span id="count-mp-trat-ml">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabTratativasMp('amz', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="mp-logo-img" alt="Amazon">
+          <span>Amazon (<span id="count-mp-trat-amz">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabTratativasMp('via', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg" class="mp-logo-img" alt="VIA">
+          <span>VIA (<span id="count-mp-trat-via">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabTratativasMp('shopee', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" class="mp-logo-img" alt="Shopee">
+          <span>Shopee (<span id="count-mp-trat-shopee">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="switchTabTratativasMp('magalu', this)" style="display:inline-flex; align-items:center; gap:7px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png" class="mp-logo-img" alt="Magazine">
+          <span>Magazine (<span id="count-mp-trat-magalu">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- SUB-ABAS (ETAPAS DA TRATATIVA) -->
+      <div class="sub-nav-tabs" id="trat-sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchSubTabTratativas('PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-subtab-trat-primeiro">0</span>)</button>
+        <button class="sub-tab-btn" onclick="switchSubTabTratativas('CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-subtab-trat-sac">0</span>)</button>
+        <button class="sub-tab-btn" onclick="switchSubTabTratativas('DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Eviado Transportadora (<span id="count-subtab-trat-transp">0</span>)</button>
+        <button class="sub-tab-btn" onclick="switchSubTabTratativas('FINALIZADO', this)">Finalizados (<span id="count-subtab-trat-finalizados">0</span>)</button>
       </div>
 
       <div class="table-toolbar">
         <div class="search-box-wrapper">
           <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-ml" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable('ml')">
+          <input type="text" id="search-trat-unificado" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable()">
         </div>
-        <select id="filter-transp-trat-ml" class="select-filter" onchange="renderTratativasTable('ml')">
+        <select id="filter-transp-trat-unificado" class="select-filter" onchange="renderTratativasTable()">
           <option value="TODAS">Todas as Transportadoras</option>
         </select>
       </div>
 
-      <table id="tabela-trat-ml">
-        <thead>
-          <tr>
-            <th style="width:15%">Pedido</th>
-            <th style="width:17%">Comprador</th>
-            <th style="width:15%">Transportadora</th>
-            <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Problema</th>
-            <th style="width:15%">Ação Rápida</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <!-- PÁGINA TRATATIVAS CLIENTES: AMAZON -->
-    <section id="page-tratativas-amz" class="page-section">
-      <div class="header-bar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" style="height:26px; max-width:52px; object-fit:contain;">
-          <h1>Tratativas Clientes &mdash; Amazon</h1>
-        </div>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h3>Total (Amazon)</h3>
-          <div class="val val-dark" id="trat-amz-total">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-amz-primeiro">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Contato SAC</h3>
-          <div class="val val-info" id="trat-amz-sac">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-amz-transp" style="color: var(--primary);">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-amz-finalizados">0</div>
-        </div>
-      </div>
-
-      <div class="nav-tabs" id="trat-amz-tabs">
-        <button class="tab-btn active" onclick="switchTabTratativas('amz', 'PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-tab-trat-amz-primeiro">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('amz', 'CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-tab-trat-amz-sac">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('amz', 'DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Enviado Transportadora (<span id="count-tab-trat-amz-transp">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('amz', 'FINALIZADO', this)">Finalizados (<span id="count-tab-trat-amz-finalizados">0</span>)</button>
-      </div>
-
-      <div class="table-toolbar">
-        <div class="search-box-wrapper">
-          <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-amz" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable('amz')">
-        </div>
-        <select id="filter-transp-trat-amz" class="select-filter" onchange="renderTratativasTable('amz')">
-          <option value="TODAS">Todas as Transportadoras</option>
-        </select>
-      </div>
-
-      <table id="tabela-trat-amz">
-        <thead>
-          <tr>
-            <th style="width:15%">Pedido</th>
-            <th style="width:17%">Comprador</th>
-            <th style="width:15%">Transportadora</th>
-            <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Problema</th>
-            <th style="width:15%">Ação Rápida</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <!-- PÁGINA TRATATIVAS CLIENTES: VIA -->
-    <section id="page-tratativas-via" class="page-section">
-      <div class="header-bar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg" alt="VIA (Casas Bahia / Ponto)" style="height:26px; max-width:52px; object-fit:contain;">
-          <h1>Tratativas Clientes &mdash; VIA (Casas Bahia / Ponto)</h1>
-        </div>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h3>Total (VIA (Casas Bahia / Ponto))</h3>
-          <div class="val val-dark" id="trat-via-total">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-via-primeiro">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Contato SAC</h3>
-          <div class="val val-info" id="trat-via-sac">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-via-transp" style="color: var(--primary);">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-via-finalizados">0</div>
-        </div>
-      </div>
-
-      <div class="nav-tabs" id="trat-via-tabs">
-        <button class="tab-btn active" onclick="switchTabTratativas('via', 'PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-tab-trat-via-primeiro">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('via', 'CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-tab-trat-via-sac">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('via', 'DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Enviado Transportadora (<span id="count-tab-trat-via-transp">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('via', 'FINALIZADO', this)">Finalizados (<span id="count-tab-trat-via-finalizados">0</span>)</button>
-      </div>
-
-      <div class="table-toolbar">
-        <div class="search-box-wrapper">
-          <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-via" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable('via')">
-        </div>
-        <select id="filter-transp-trat-via" class="select-filter" onchange="renderTratativasTable('via')">
-          <option value="TODAS">Todas as Transportadoras</option>
-        </select>
-      </div>
-
-      <table id="tabela-trat-via">
-        <thead>
-          <tr>
-            <th style="width:15%">Pedido</th>
-            <th style="width:17%">Comprador</th>
-            <th style="width:15%">Transportadora</th>
-            <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Problema</th>
-            <th style="width:15%">Ação Rápida</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <!-- PÁGINA TRATATIVAS CLIENTES: SHOPEE -->
-    <section id="page-tratativas-shopee" class="page-section">
-      <div class="header-bar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" alt="Shopee" style="height:26px; max-width:52px; object-fit:contain;">
-          <h1>Tratativas Clientes &mdash; Shopee</h1>
-        </div>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h3>Total (Shopee)</h3>
-          <div class="val val-dark" id="trat-shopee-total">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-shopee-primeiro">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Contato SAC</h3>
-          <div class="val val-info" id="trat-shopee-sac">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-shopee-transp" style="color: var(--primary);">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-shopee-finalizados">0</div>
-        </div>
-      </div>
-
-      <div class="nav-tabs" id="trat-shopee-tabs">
-        <button class="tab-btn active" onclick="switchTabTratativas('shopee', 'PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-tab-trat-shopee-primeiro">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('shopee', 'CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-tab-trat-shopee-sac">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('shopee', 'DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Enviado Transportadora (<span id="count-tab-trat-shopee-transp">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('shopee', 'FINALIZADO', this)">Finalizados (<span id="count-tab-trat-shopee-finalizados">0</span>)</button>
-      </div>
-
-      <div class="table-toolbar">
-        <div class="search-box-wrapper">
-          <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-shopee" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable('shopee')">
-        </div>
-        <select id="filter-transp-trat-shopee" class="select-filter" onchange="renderTratativasTable('shopee')">
-          <option value="TODAS">Todas as Transportadoras</option>
-        </select>
-      </div>
-
-      <table id="tabela-trat-shopee">
-        <thead>
-          <tr>
-            <th style="width:15%">Pedido</th>
-            <th style="width:17%">Comprador</th>
-            <th style="width:15%">Transportadora</th>
-            <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Problema</th>
-            <th style="width:15%">Ação Rápida</th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </section>
-
-    <!-- PÁGINA TRATATIVAS CLIENTES: MAGAZINE LUIZA -->
-    <section id="page-tratativas-magalu" class="page-section">
-      <div class="header-bar">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png" alt="Magazine Luiza" style="height:26px; max-width:52px; object-fit:contain;">
-          <h1>Tratativas Clientes &mdash; Magazine Luiza</h1>
-        </div>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <h3>Total (Magazine Luiza)</h3>
-          <div class="val val-dark" id="trat-magalu-total">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-magalu-primeiro">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Contato SAC</h3>
-          <div class="val val-info" id="trat-magalu-sac">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-magalu-transp" style="color: var(--primary);">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-magalu-finalizados">0</div>
-        </div>
-      </div>
-
-      <div class="nav-tabs" id="trat-magalu-tabs">
-        <button class="tab-btn active" onclick="switchTabTratativas('magalu', 'PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-tab-trat-magalu-primeiro">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('magalu', 'CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-tab-trat-magalu-sac">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('magalu', 'DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Enviado Transportadora (<span id="count-tab-trat-magalu-transp">0</span>)</button>
-        <button class="tab-btn" onclick="switchTabTratativas('magalu', 'FINALIZADO', this)">Finalizados (<span id="count-tab-trat-magalu-finalizados">0</span>)</button>
-      </div>
-
-      <div class="table-toolbar">
-        <div class="search-box-wrapper">
-          <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-magalu" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable('magalu')">
-        </div>
-        <select id="filter-transp-trat-magalu" class="select-filter" onchange="renderTratativasTable('magalu')">
-          <option value="TODAS">Todas as Transportadoras</option>
-        </select>
-      </div>
-
-      <table id="tabela-trat-magalu">
+      <table id="tabela-trat-unificado">
         <thead>
           <tr>
             <th style="width:15%">Pedido</th>
@@ -2085,19 +1843,21 @@
 
     let rawNotasPage = [], rawDataML = [], rawDataAMZ = [], rawDataAvalAMZ = [], rawDataVIA = [], rawDataOctadeskDev = [], rawDataOctadeskSac = [], rawDataOctadeskEnvio = [];
     let rawDataTratativas = [];
-    const activeTratativasTabs = {
-      ml: 'PRIMEIRO CONTATO',
-      amz: 'PRIMEIRO CONTATO',
-      via: 'PRIMEIRO CONTATO',
-      shopee: 'PRIMEIRO CONTATO',
-      magalu: 'PRIMEIRO CONTATO'
-    };
+    let activeTratativasMp = 'ml';
+    let activeTratativasSubTab = 'PRIMEIRO CONTATO';
     const TRATATIVAS_MP_MAP = {
       ml: 'MERCADO LIVRE',
       amz: 'AMAZON',
       via: 'VIA',
       shopee: 'SHOPEE',
       magalu: 'MAGAZINE LUIZA'
+    };
+    const TRATATIVAS_MP_DISPLAY = {
+      ml: 'Mercado Livre',
+      amz: 'Amazon',
+      via: 'VIA',
+      shopee: 'Shopee',
+      magalu: 'Magazine'
     };
     let activeOctaDevTab = 'MERCADO LIVRE';
     let activeWendellTab = 'MERCADO LIVRE';
@@ -4361,7 +4121,7 @@
       });
     }
 
-    // ================= RENDERIZADOR TRATATIVAS CLIENTES =================
+    // ================= RENDERIZADOR OCORRÊNCIAS DE ENTREGAS (CONTATO OU ENDEREÇO) =================
     function normalizeMarketplaceTratativa(mpRaw) {
       const norm = normalizeText(mpRaw);
       if (!norm) return 'OUTROS';
@@ -4391,7 +4151,8 @@
       if (
         norm.includes('DADOS ENVIADOS PARA A TRANSPORTADORA') ||
         norm.includes('DADOS ENVIADOS PARA TRANSPORTADORA') ||
-        norm.includes('ENVIADO TRANSPORTADORA')
+        norm.includes('ENVIADO TRANSPORTADORA') ||
+        norm.includes('EVIADO TRANSPORTADORA')
       ) {
         return 'DADOS ENVIADOS PARA A TRANSPORTADORA';
       }
@@ -4408,36 +4169,63 @@
     }
 
     function renderAllTratativasClientes() {
-      ['ml', 'amz', 'via', 'shopee', 'magalu'].forEach(mpKey => {
-        renderTratativasPage(mpKey);
-      });
+      renderTratativasPage(activeTratativasMp);
     }
 
-    function renderTratativasPage(mpKey) {
-      const mpList = getTratativasByMarketplaceKey(mpKey);
+    function switchTabTratativasMp(mpKey, btnElem) {
+      activeTratativasMp = mpKey;
+      const mpTabsContainer = document.getElementById('trat-mp-tabs');
+      if (mpTabsContainer) {
+        mpTabsContainer.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      }
+      if (btnElem) btnElem.classList.add('active');
+      renderTratativasPage(mpKey);
+    }
 
-      const listPrimeiro = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'PRIMEIRO CONTATO');
-      const listSac = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'CONTATO FEITO PELO SAC');
-      const listTransp = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'DADOS ENVIADOS PARA A TRANSPORTADORA');
-      const listFinalizados = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'FINALIZADO');
+    function switchSubTabTratativas(acaoTab, btnElem) {
+      activeTratativasSubTab = acaoTab;
+      const subTabsContainer = document.getElementById('trat-sub-tabs');
+      if (subTabsContainer) {
+        subTabsContainer.querySelectorAll('.sub-tab-btn').forEach(btn => btn.classList.remove('active'));
+      }
+      if (btnElem) btnElem.classList.add('active');
+      renderTratativasTable();
+    }
+
+    function renderTratativasPage(mpKey = activeTratativasMp) {
+      activeTratativasMp = mpKey;
 
       const setTxt = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.innerText = val;
       };
 
-      setTxt(`trat-${mpKey}-total`, mpList.length);
-      setTxt(`trat-${mpKey}-primeiro`, listPrimeiro.length);
-      setTxt(`trat-${mpKey}-sac`, listSac.length);
-      setTxt(`trat-${mpKey}-transp`, listTransp.length);
-      setTxt(`trat-${mpKey}-finalizados`, listFinalizados.length);
+      // Atualiza contadores de todas as abas de Marketplace
+      ['ml', 'amz', 'via', 'shopee', 'magalu'].forEach(key => {
+        setTxt(`count-mp-trat-${key}`, getTratativasByMarketplaceKey(key).length);
+      });
 
-      setTxt(`count-tab-trat-${mpKey}-primeiro`, listPrimeiro.length);
-      setTxt(`count-tab-trat-${mpKey}-sac`, listSac.length);
-      setTxt(`count-tab-trat-${mpKey}-transp`, listTransp.length);
-      setTxt(`count-tab-trat-${mpKey}-finalizados`, listFinalizados.length);
+      const mpList = getTratativasByMarketplaceKey(mpKey);
+      const mpLabel = TRATATIVAS_MP_DISPLAY[mpKey] || mpKey;
+      setTxt('trat-card-total-label', `Total (${mpLabel})`);
 
-      const transpSelect = document.getElementById(`filter-transp-trat-${mpKey}`);
+      const listPrimeiro = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'PRIMEIRO CONTATO');
+      const listSac = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'CONTATO FEITO PELO SAC');
+      const listTransp = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'DADOS ENVIADOS PARA A TRANSPORTADORA');
+      const listFinalizados = mpList.filter(r => normalizeAcaoTratativa(r.acao || r.acao_raw) === 'FINALIZADO');
+
+      setTxt('trat-total', mpList.length);
+      setTxt('trat-primeiro', listPrimeiro.length);
+      setTxt('trat-sac', listSac.length);
+      setTxt('trat-transp', listTransp.length);
+      setTxt('trat-finalizados', listFinalizados.length);
+
+      setTxt('count-subtab-trat-primeiro', listPrimeiro.length);
+      setTxt('count-subtab-trat-sac', listSac.length);
+      setTxt('count-subtab-trat-transp', listTransp.length);
+      setTxt('count-subtab-trat-finalizados', listFinalizados.length);
+
+      const transpSelect = document.getElementById('filter-transp-trat-unificado');
       if (transpSelect) {
         const currentVal = transpSelect.value || 'TODAS';
         const transpSet = new Set();
@@ -4447,24 +4235,14 @@
         });
         transpSelect.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
         Array.from(transpSet).sort().forEach(t => {
-          transpSelect.innerHTML += `<option value="${t}">${t}</option>`;
+          transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${t}</option>`;
         });
         if (Array.from(transpSet).includes(currentVal)) {
           transpSelect.value = currentVal;
         }
       }
 
-      renderTratativasTable(mpKey);
-    }
-
-    function switchTabTratativas(mpKey, acaoTab, btnElem) {
-      activeTratativasTabs[mpKey] = acaoTab;
-      const tabsContainer = document.getElementById(`trat-${mpKey}-tabs`);
-      if (tabsContainer) {
-        tabsContainer.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      }
-      if (btnElem) btnElem.classList.add('active');
-      renderTratativasTable(mpKey);
+      renderTratativasTable();
     }
 
     function copyNFToClipboard(nfValue, badgeElem) {
@@ -4537,7 +4315,7 @@
         }
 
         setTimeout(() => {
-          renderTratativasPage(mpKey);
+          renderTratativasPage(activeTratativasMp);
         }, 450);
 
       } catch (err) {
@@ -4560,14 +4338,15 @@
         .replace(/>/g, '&gt;');
     }
 
-    function renderTratativasTable(mpKey) {
-      const tbody = document.querySelector(`#tabela-trat-${mpKey} tbody`);
+    function renderTratativasTable() {
+      const tbody = document.querySelector('#tabela-trat-unificado tbody');
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const activeAcao = activeTratativasTabs[mpKey] || 'PRIMEIRO CONTATO';
-      const searchVal = normalizeText(document.getElementById(`search-trat-${mpKey}`)?.value || '');
-      const transpFilter = document.getElementById(`filter-transp-trat-${mpKey}`)?.value || 'TODAS';
+      const mpKey = activeTratativasMp || 'ml';
+      const activeAcao = activeTratativasSubTab || 'PRIMEIRO CONTATO';
+      const searchVal = normalizeText(document.getElementById('search-trat-unificado')?.value || '');
+      const transpFilter = document.getElementById('filter-transp-trat-unificado')?.value || 'TODAS';
 
       let list = getTratativasByMarketplaceKey(mpKey).filter(
         r => normalizeAcaoTratativa(r.acao || r.acao_raw) === activeAcao
@@ -4595,7 +4374,7 @@
       }
 
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado nesta aba com os filtros aplicados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado nesta sub-aba com os filtros aplicados.</td></tr>';
         return;
       }
 
