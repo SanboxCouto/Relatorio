@@ -1034,6 +1034,17 @@ def processar_tratativas_clientes():
   return registros
 
 
+def mapear_acao_atraso(valor_acao):
+  norm = remover_acentos(valor_acao)
+  if not norm:
+    return ""
+  if "ATRASO COBRADO" in norm or "COBRADO" in norm:
+    return "ATRASO COBRADO"
+  if "NOVA PREVISAO" in norm:
+    return "NOVA PREVISAO"
+  return norm
+
+
 def processar_notion_trats_atrasos():
   df = parse_csv_dinamico(
       URL_CSV_NOTION_TRATS,
@@ -1085,6 +1096,11 @@ def processar_notion_trats_atrasos():
       ["STATUS", "SITUACAO", "SITUAÇÃO"],
       excluir_substrings=["DATA"],
   )
+  col_acao = encontrar_coluna_exata(
+      df,
+      ["ACAO", "AÇÃO", "ETAPA"],
+      excluir_substrings=["DATA"],
+  )
   col_data_status = encontrar_coluna_exata(
       df,
       [
@@ -1124,13 +1140,30 @@ def processar_notion_trats_atrasos():
           "PREV MKT",
       ],
   )
+  col_nova_previsao = encontrar_coluna_exata(
+      df,
+      [
+          "NOVA PREVISAO",
+          "NOVA PREVISÃO",
+          "NOVA_PREVISAO",
+          "NOVA PREV",
+          "NOVA PREV.",
+      ],
+  )
 
   registros = []
   for _, row in df.iterrows():
     status_raw = limpar_texto(row[col_status]) if col_status else ""
     status_norm = remover_acentos(status_raw)
+    acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
+    acao_norm = mapear_acao_atraso(acao_raw)
 
-    if status_norm not in ["ATRASO", "ATRASADO"]:
+    is_atraso = status_norm in ["ATRASO", "ATRASADO"]
+    is_entregue_atraso = (status_norm == "ENTREGUE") and (
+        acao_norm in ["ATRASO COBRADO", "NOVA PREVISAO"]
+    )
+
+    if not is_atraso and not is_entregue_atraso:
       continue
 
     pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
@@ -1148,6 +1181,9 @@ def processar_notion_trats_atrasos():
     previsao_mkt_val = (
         normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
     )
+    nova_previsao_val = (
+        normalizar_data_br(row[col_nova_previsao]) if col_nova_previsao else ""
+    )
     mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
 
     if not pedido_val and not nf_val and not descricao_val:
@@ -1162,9 +1198,12 @@ def processar_notion_trats_atrasos():
         "descricao": descricao_val,
         "status_raw": status_raw,
         "status": status_norm,
+        "acao_raw": acao_raw,
+        "acao": acao_norm,
         "data_status": data_status_val,
         "previsao_trans": previsao_trans_val,
         "previsao_mkt": previsao_mkt_val,
+        "nova_previsao": nova_previsao_val,
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
     })
