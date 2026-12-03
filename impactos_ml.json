@@ -12158,8 +12158,8 @@
       "transportadora": "Total",
       "nf": "217242",
       "descricao": "",
-      "acao_raw": "Nova Previsão",
-      "acao": "Nova Previsão",
+      "acao_raw": "",
+      "acao": "OUTROS",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON",
       "data_mudanca": ""
@@ -13681,13 +13681,13 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Nova Previsão",
-      "acao": "NOVA PREVISAO",
+      "acao_raw": "",
+      "acao": "",
       "data_acao": "03/12/2026 16:26",
       "data_status": "03/12/2026",
       "previsao_trans": "02/12/2026",
       "previsao_mkt": "01/12/2026",
-      "nova_previsao": "02/12/2026",
+      "nova_previsao": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     }
