@@ -742,9 +742,9 @@
       </a>
 
       <div class="menu-category">Ocorrências de Entregas</div>
-      <a class="menu-item" data-page="page-contato-endereco" onclick="navigatePage('page-contato-endereco', this)" title="Contato ou Endereço">
+      <a class="menu-item" data-page="page-contato-endereco" onclick="navigatePage('page-contato-endereco', this)" title="Falhas de Entregas">
         <span class="menu-item-icon">📍</span>
-        <span class="menu-item-text">Contato ou Endereço</span>
+        <span class="menu-item-text">Falhas de Entregas</span>
       </a>
       <a class="menu-item" data-page="page-atrasos" onclick="navigatePage('page-atrasos', this)" title="Atrasos">
         <span class="menu-item-icon">⏱️</span>
@@ -1830,11 +1830,11 @@
       </div>
     </section>
 
-    <!-- PÁGINA OCORRÊNCIAS DE ENTREGAS: CONTATO OU ENDEREÇO -->
+    <!-- PÁGINA OCORRÊNCIAS DE ENTREGAS: FALHAS DE ENTREGAS -->
     <section id="page-contato-endereco" class="page-section">
       <div class="header-bar">
         <div style="display:flex; align-items:center; gap:12px;">
-          <h1>Ocorrências de Entregas &mdash; Contato ou Endereço</h1>
+          <h1>Ocorrências de Entregas &mdash; Falhas de Entregas</h1>
         </div>
       </div>
 
@@ -1844,20 +1844,16 @@
           <div class="val val-dark" id="trat-total">0</div>
         </div>
         <div class="metric-card">
-          <h3>Primeiro Contato</h3>
-          <div class="val val-warning" id="trat-primeiro">0</div>
+          <h3>Nova Ocorrência</h3>
+          <div class="val val-warning" id="trat-nova-ocorrencia">0</div>
         </div>
         <div class="metric-card">
-          <h3>Contato SAC</h3>
+          <h3>SAC</h3>
           <div class="val val-info" id="trat-sac">0</div>
         </div>
         <div class="metric-card">
-          <h3>Enviado Transportadora</h3>
-          <div class="val" id="trat-transp" style="color: var(--primary);">0</div>
-        </div>
-        <div class="metric-card">
-          <h3>Finalizados</h3>
-          <div class="val val-success" id="trat-finalizados">0</div>
+          <h3>Atendidos</h3>
+          <div class="val val-success" id="trat-atendidos">0</div>
         </div>
       </div>
 
@@ -1885,19 +1881,25 @@
         </button>
       </div>
 
-      <!-- SUB-ABAS (ETAPAS DA TRATATIVA) -->
+      <!-- SUB-ABAS (ETAPAS DE FALHAS DE ENTREGAS) -->
       <div class="sub-nav-tabs" id="trat-sub-tabs">
-        <button class="sub-tab-btn active" onclick="switchSubTabTratativas('PRIMEIRO CONTATO', this)">Primeiro Contato (<span id="count-subtab-trat-primeiro">0</span>)</button>
-        <button class="sub-tab-btn" onclick="switchSubTabTratativas('CONTATO FEITO PELO SAC', this)">Contato SAC (<span id="count-subtab-trat-sac">0</span>)</button>
-        <button class="sub-tab-btn" onclick="switchSubTabTratativas('DADOS ENVIADOS PARA A TRANSPORTADORA', this)">Eviado Transportadora (<span id="count-subtab-trat-transp">0</span>)</button>
-        <button class="sub-tab-btn" onclick="switchSubTabTratativas('FINALIZADO', this)">Finalizados (<span id="count-subtab-trat-finalizados">0</span>)</button>
+        <button class="sub-tab-btn active" onclick="switchSubTabTratativas('NOVA_OCORRENCIA', this)">Nova Ocorrência (<span id="count-subtab-trat-nova">0</span>)</button>
+        <button class="sub-tab-btn" onclick="switchSubTabTratativas('SAC', this)">SAC (<span id="count-subtab-trat-sac">0</span>)</button>
+        <button class="sub-tab-btn" onclick="switchSubTabTratativas('ATENDIDOS', this)">Atendidos (<span id="count-subtab-trat-atendidos">0</span>)</button>
       </div>
 
       <div class="table-toolbar">
         <div class="search-box-wrapper">
           <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-unificado" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF ou Problema..." oninput="renderTratativasTable()">
+          <input type="text" id="search-trat-unificado" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF, Classificação ou Descrição..." oninput="renderTratativasTable()">
         </div>
+        <select id="filter-classificacao-trat-unificado" class="select-filter" onchange="renderTratativasTable()">
+          <option value="TODAS">Todas as Classificações</option>
+          <option value="Contato ou Endereço">Contato ou Endereço</option>
+          <option value="Cliente Ausente">Cliente Ausente</option>
+          <option value="Recusa do Cliente">Recusa do Cliente</option>
+          <option value="Outros">Outros</option>
+        </select>
         <select id="filter-transp-trat-unificado" class="select-filter" onchange="renderTratativasTable()">
           <option value="TODAS">Todas as Transportadoras</option>
         </select>
@@ -1910,7 +1912,7 @@
             <th style="width:17%">Comprador</th>
             <th style="width:15%">Transportadora</th>
             <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Problema</th>
+            <th style="width:27%">Classificação / Descrição</th>
             <th style="width:15%">Ação Rápida</th>
           </tr>
         </thead>
@@ -2200,7 +2202,7 @@
     let rawDataTratativas = [];
     let rawDataNotionTratsAtrasos = [];
     let activeTratativasMp = 'ml';
-    let activeTratativasSubTab = 'PRIMEIRO CONTATO';
+    let activeTratativasSubTab = 'NOVA_OCORRENCIA';
     let activeAtrasosMp = 'ml';
     let activeAtrasosSubTab = 'NOVOS_ATRASOS';
     const TRATATIVAS_MP_MAP = {
@@ -3150,13 +3152,76 @@
       return 'OUTROS';
     }
 
+    function classificarDescricaoFalhaEntregaJS(descricao) {
+      const norm = normalizeText(descricao);
+      if (!norm) return 'Outros';
+
+      const termosRecusa = [
+        'RECUSA',
+        'RECUSOU',
+        'RECUSADO',
+        'NAO QUIS RECEBER',
+        'DESISTIU DA COMPRA',
+        'DEVOLUCAO SOLICITADA PELO CLIENTE',
+        'CLIENTE REJEITOU',
+        'REJEITADO PELO DESTINATARIO'
+      ];
+      if (termosRecusa.some(t => norm.includes(t))) {
+        return 'Recusa do Cliente';
+      }
+
+      const termosAusente = [
+        'AUSENTE',
+        'DESTINATARIO AUSENTE',
+        'CLIENTE AUSENTE',
+        'NAO HAVIA NINGUEM',
+        'NINGUEM PARA RECEBER',
+        'FECHADO',
+        'ESTABELECIMENTO FECHADO',
+        'LOCAL FECHADO',
+        'CARTEIRO NAO ATENDIDO',
+        'NAO ATENDIDO',
+        'TENTATIVA DE ENTREGA'
+      ];
+      if (termosAusente.some(t => norm.includes(t))) {
+        return 'Cliente Ausente';
+      }
+
+      const termosEnderecoContato = [
+        'ENDERECO',
+        'LOGRADOURO',
+        'NUMERO INEXISTENTE',
+        'NUMERACAO IRREGULAR',
+        'INSUFICIENTE',
+        'INCOMPLETO',
+        'INCORRETO',
+        'NAO LOCALIZADO',
+        'NAO ENCONTRADO',
+        'DESCONHECIDO NO LOCAL',
+        'MUDOU-SE',
+        'MUDOU SE',
+        'CEP',
+        'COMPLEMENTO',
+        'PONTO DE REFERENCIA',
+        'DADOS DE CONTATO',
+        'TELEFONE',
+        'CONTATO',
+        'AREA DE RISCO',
+        'ZONA RURAL',
+        'DIFICIL ACESSO'
+      ];
+      if (termosEnderecoContato.some(t => norm.includes(t))) {
+        return 'Contato ou Endereço';
+      }
+
+      return 'Outros';
+    }
+
     function mapAcaoTratativasLiveJS(val) {
       const norm = normalizeText(val);
-      if (!norm) return 'OUTROS';
-      if (norm.includes('PRIMEIRO CONTATO')) return 'PRIMEIRO CONTATO';
-      if (norm.includes('CONTATO FEITO PELO SAC') || norm.includes('CONTATO SAC')) return 'CONTATO FEITO PELO SAC';
-      if (norm.includes('DADOS ENVIADOS PARA A TRANSPORTADORA') || norm.includes('DADOS ENVIADOS PARA TRANSPORTADORA') || norm.includes('ENVIADO TRANSPORTADORA')) return 'DADOS ENVIADOS PARA A TRANSPORTADORA';
-      if (norm.includes('FINALIZADO')) return 'FINALIZADO';
+      if (!norm) return '';
+      if (norm === 'SAC' || norm.includes('CONTATO FEITO PELO SAC') || norm.includes('CONTATO SAC')) return 'SAC';
+      if (['ATENDIDO', 'ATENDIDA', 'ATENDIDOS', 'ATENDIDAS'].includes(norm) || norm.includes('FINALIZADO')) return 'ATENDIDO';
       return String(val || '').trim();
     }
 
@@ -3508,6 +3573,7 @@
       const colNovaPrevisao = findColIdx(headers, ['NOVA PREVISAO', 'NOVA PREVISÃO', 'NOVA_PREVISAO', 'NOVA PREV', 'NOVA PREV.'], ['DESCUMPRIDA']);
       const colNovaPrevisaoDescumprida = findColIdx(headers, ['NOVA PREVISAO DESCUMPRIDA', 'NOVA PREVISÃO DESCUMPRIDA', 'NOVA_PREVISAO_DESCUMPRIDA', 'PREVISAO DESCUMPRIDA', 'PREVISÃO DESCUMPRIDA']);
       const colIdEmail = findColIdx(headers, ['ID EMAIL', 'ID E-MAIL', 'ID_EMAIL', 'ID_E_MAIL']);
+      const colClassificacao = findColIdx(headers, ['CLASSIFICACAO', 'CLASSIFICAÇÃO', 'CATEGORIA', 'MOTIVO CLASSIFICACAO', 'MOTIVO CLASSIFICAÇÃO']);
 
       const tratativas = [];
       const atrasos = [];
@@ -3523,6 +3589,10 @@
         const mpPadrao = mapMarketplaceLiveJS(mpRaw);
         const dataMudancaVal = cellText(row, colDataMudanca);
         const idEmailVal = cellText(row, colIdEmail);
+        const statusRaw = cellText(row, colStatus);
+        const statusNorm = normalizeText(statusRaw);
+        const classificacaoRaw = cellText(row, colClassificacao);
+        const classificacaoFinal = classificacaoRaw || classificarDescricaoFalhaEntregaJS(descricaoVal);
 
         if (pedidoVal || compradorVal || descricaoVal) {
           tratativas.push({
@@ -3531,17 +3601,18 @@
             transportadora: transpVal,
             nf: nfVal,
             descricao: descricaoVal,
+            status_raw: statusRaw,
+            status: statusNorm,
             acao_raw: acaoRaw,
             acao: mapAcaoTratativasLiveJS(acaoRaw),
+            classificacao_raw: classificacaoRaw,
+            classificacao: classificacaoFinal,
             marketplace_raw: mpRaw,
             marketplace: mpPadrao,
             data_mudanca: dataMudancaVal,
             id_email: idEmailVal
           });
         }
-
-        const statusRaw = cellText(row, colStatus);
-        const statusNorm = normalizeText(statusRaw);
         const acaoAtrasoNorm = mapAcaoAtrasoLiveJS(acaoRaw);
         const dataAcaoVal = cellText(row, colDataAcao);
         const prevTransVal = formatDisplayDate(cellText(row, colPrevisaoTrans));
@@ -5607,7 +5678,9 @@
       });
     }
 
-    // ================= OCORRÊNCIAS DE ENTREGAS (TRATATIVAS CLIENTES - CONTATO OU ENDEREÇO) =================
+    // ================= OCORRÊNCIAS DE ENTREGAS (FALHAS DE ENTREGAS) =================
+    const FALHAS_CLASSIFICADAS_SENT_KEYS = new Set();
+
     function resolveTratativaMarketplace(item) {
       const mpNorm = normalizeText(item.marketplace || item.marketplace_raw || '');
       if (mpNorm.includes('MERCADO LIVRE') || mpNorm.includes('MERCADOLIVRE') || mpNorm === 'ML') return 'MERCADO LIVRE';
@@ -5618,13 +5691,71 @@
       return 'OUTROS';
     }
 
-    function resolveTratativaAcao(item) {
-      const acaoNorm = normalizeText(item.acao || item.acao_raw || '');
-      if (acaoNorm.includes('PRIMEIRO CONTATO')) return 'PRIMEIRO CONTATO';
-      if (acaoNorm.includes('CONTATO FEITO PELO SAC') || acaoNorm.includes('CONTATO SAC')) return 'CONTATO FEITO PELO SAC';
-      if (acaoNorm.includes('DADOS ENVIADOS PARA A TRANSPORTADORA') || acaoNorm.includes('DADOS ENVIADOS PARA TRANSPORTADORA') || acaoNorm.includes('ENVIADO TRANSPORTADORA')) return 'DADOS ENVIADOS PARA A TRANSPORTADORA';
-      if (acaoNorm.includes('FINALIZADO')) return 'FINALIZADO';
-      return 'OUTROS';
+    function resolveTratativaSubTab(item) {
+      if (!item) return null;
+      const statusNorm = normalizeText(item.status || item.status_raw || '');
+      if (statusNorm !== 'PROBLEMA') return null;
+
+      const acaoRaw = cleanVal(item.acao_raw !== undefined ? item.acao_raw : item.acao);
+      const acaoNorm = normalizeText(acaoRaw);
+
+      if (!acaoNorm) {
+        return 'NOVA_OCORRENCIA';
+      }
+      if (acaoNorm === 'SAC') {
+        return 'SAC';
+      }
+      if (acaoNorm === 'ATENDIDO' || acaoNorm === 'ATENDIDA' || acaoNorm === 'ATENDIDOS' || acaoNorm === 'ATENDIDAS') {
+        return 'ATENDIDOS';
+      }
+      return null;
+    }
+
+    function ensureFalhaEntregaClassificada(item) {
+      if (!item) return 'Outros';
+      const existingRaw = cleanVal(item.classificacao_raw);
+      if (existingRaw) {
+        item.classificacao = existingRaw;
+        return existingRaw;
+      }
+
+      const computed = cleanVal(item.classificacao) || classificarDescricaoFalhaEntregaJS(item.descricao);
+      item.classificacao = computed;
+      item.classificacao_raw = computed;
+
+      const ped = cleanVal(item.pedido);
+      const nf = cleanVal(item.nf);
+      const uniqueKey = ped || (nf ? `NF:${nf}` : '');
+      if (uniqueKey && !FALHAS_CLASSIFICADAS_SENT_KEYS.has(uniqueKey)) {
+        FALHAS_CLASSIFICADAS_SENT_KEYS.add(uniqueKey);
+        fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            salvar_classificacao: true,
+            pedido: ped,
+            nf: nf,
+            classificacao: computed
+          })
+        }).catch(err => console.error('Erro ao salvar Coluna Classificação:', err));
+      }
+
+      return computed;
+    }
+
+    function getClassificacaoBadgeHtml(classificacao) {
+      const norm = normalizeText(classificacao);
+      if (norm === 'CONTATO OU ENDERECO') {
+        return `<span class="badge-count" style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">📍 Contato ou Endereço</span>`;
+      }
+      if (norm === 'CLIENTE AUSENTE') {
+        return `<span class="badge-count" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">🏠 Cliente Ausente</span>`;
+      }
+      if (norm === 'RECUSA DO CLIENTE') {
+        return `<span class="badge-count" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;">🚫 Recusa do Cliente</span>`;
+      }
+      return `<span class="badge-count" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;">📋 Outros</span>`;
     }
 
     function isIdEmailRespondido(item) {
@@ -5780,11 +5911,16 @@
       return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
     }
 
-    async function updateTratativaAcao(pedidoId, novaAcao, statusElemId) {
-      if (!pedidoId) return;
+    async function updateTratativaAcao(pedidoId, nfVal, novaAcao, statusElemId) {
+      const cleanPed = cleanVal(pedidoId);
+      const cleanNf = cleanVal(nfVal);
+      if (!cleanPed && !cleanNf) return;
       const dataAgora = formatTodayDateTimeBR();
 
-      const item = (rawDataTratativas || []).find(r => cleanVal(r.pedido) === cleanVal(pedidoId));
+      const item = (rawDataTratativas || []).find(r =>
+        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
+        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
+      );
       if (item) {
         item.acao = novaAcao;
         item.acao_raw = novaAcao;
@@ -5803,7 +5939,8 @@
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            pedido: cleanVal(pedidoId),
+            pedido: cleanPed,
+            nf: cleanNf,
             acao: novaAcao,
             data_mudanca: dataAgora
           })
@@ -5825,8 +5962,8 @@
       renderAllTratativasClientes();
     }
 
-    function switchSubTabTratativas(subTabAcao, btn) {
-      activeTratativasSubTab = subTabAcao;
+    function switchSubTabTratativas(subTabKey, btn) {
+      activeTratativasSubTab = subTabKey;
       document.querySelectorAll('#trat-sub-tabs .sub-tab-btn').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderTratativasTable();
@@ -5844,21 +5981,26 @@
         'MAGAZINE LUIZA': 0
       };
 
-      let cPrimeiro = 0, cSac = 0, cTransp = 0, cFinalizados = 0;
+      let cNova = 0, cSac = 0, cAtendidos = 0;
 
       list.forEach(item => {
-        const mp = resolveTratativaMarketplace(item);
-        const acao = resolveTratativaAcao(item);
+        const subTab = resolveTratativaSubTab(item);
+        if (!subTab) return;
 
-        if (mpTotals[mp] !== undefined && acao !== 'FINALIZADO') {
+        if (subTab === 'NOVA_OCORRENCIA') {
+          ensureFalhaEntregaClassificada(item);
+        }
+
+        const mp = resolveTratativaMarketplace(item);
+
+        if (mpTotals[mp] !== undefined && subTab !== 'ATENDIDOS') {
           mpTotals[mp]++;
         }
 
         if (mp === activeMpCanonical) {
-          if (acao === 'PRIMEIRO CONTATO') cPrimeiro++;
-          else if (acao === 'CONTATO FEITO PELO SAC') cSac++;
-          else if (acao === 'DADOS ENVIADOS PARA A TRANSPORTADORA') cTransp++;
-          else if (acao === 'FINALIZADO') cFinalizados++;
+          if (subTab === 'NOVA_OCORRENCIA') cNova++;
+          else if (subTab === 'SAC') cSac++;
+          else if (subTab === 'ATENDIDOS') cAtendidos++;
         }
       });
 
@@ -5874,37 +6016,33 @@
       if (elTabShopee) elTabShopee.innerText = mpTotals['SHOPEE'];
       if (elTabMagalu) elTabMagalu.innerText = mpTotals['MAGAZINE LUIZA'];
 
-      const totalMpAtual = cPrimeiro + cSac + cTransp + cFinalizados;
+      const totalMpAtual = cNova + cSac + cAtendidos;
       const elCardTotalLabel = document.getElementById('trat-card-total-label');
       const elTotal = document.getElementById('trat-total');
-      const elPrimeiro = document.getElementById('trat-primeiro');
+      const elNova = document.getElementById('trat-nova-ocorrencia');
       const elSac = document.getElementById('trat-sac');
-      const elTransp = document.getElementById('trat-transp');
-      const elFinalizados = document.getElementById('trat-finalizados');
+      const elAtendidos = document.getElementById('trat-atendidos');
 
       if (elCardTotalLabel) elCardTotalLabel.innerText = `Total (${TRATATIVAS_MP_DISPLAY[activeTratativasMp]})`;
       if (elTotal) elTotal.innerText = totalMpAtual;
-      if (elPrimeiro) elPrimeiro.innerText = cPrimeiro;
+      if (elNova) elNova.innerText = cNova;
       if (elSac) elSac.innerText = cSac;
-      if (elTransp) elTransp.innerText = cTransp;
-      if (elFinalizados) elFinalizados.innerText = cFinalizados;
+      if (elAtendidos) elAtendidos.innerText = cAtendidos;
 
-      const elSubPrimeiro = document.getElementById('count-subtab-trat-primeiro');
+      const elSubNova = document.getElementById('count-subtab-trat-nova');
       const elSubSac = document.getElementById('count-subtab-trat-sac');
-      const elSubTransp = document.getElementById('count-subtab-trat-transp');
-      const elSubFinalizados = document.getElementById('count-subtab-trat-finalizados');
+      const elSubAtendidos = document.getElementById('count-subtab-trat-atendidos');
 
-      if (elSubPrimeiro) elSubPrimeiro.innerText = cPrimeiro;
+      if (elSubNova) elSubNova.innerText = cNova;
       if (elSubSac) elSubSac.innerText = cSac;
-      if (elSubTransp) elSubTransp.innerText = cTransp;
-      if (elSubFinalizados) elSubFinalizados.innerText = cFinalizados;
+      if (elSubAtendidos) elSubAtendidos.innerText = cAtendidos;
 
       const transpSel = document.getElementById('filter-transp-trat-unificado');
       if (transpSel) {
         const currentVal = transpSel.value || 'TODAS';
         const transpSet = new Set();
         list.forEach(item => {
-          if (resolveTratativaMarketplace(item) === activeMpCanonical) {
+          if (resolveTratativaSubTab(item) && resolveTratativaMarketplace(item) === activeMpCanonical) {
             const t = cleanVal(item.transportadora);
             if (t) transpSet.add(t);
           }
@@ -5929,11 +6067,24 @@
       const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp];
       const query = normalizeText(document.getElementById('search-trat-unificado')?.value || '');
       const transpFilter = document.getElementById('filter-transp-trat-unificado')?.value || 'TODAS';
+      const classifFilter = document.getElementById('filter-classificacao-trat-unificado')?.value || 'TODAS';
 
       let filtered = (rawDataTratativas || []).filter(item => {
         return resolveTratativaMarketplace(item) === mpCanonical &&
-               resolveTratativaAcao(item) === activeTratativasSubTab;
+               resolveTratativaSubTab(item) === activeTratativasSubTab;
       });
+
+      filtered.forEach(item => {
+        if (activeTratativasSubTab === 'NOVA_OCORRENCIA') {
+          ensureFalhaEntregaClassificada(item);
+        } else if (!cleanVal(item.classificacao)) {
+          item.classificacao = cleanVal(item.classificacao_raw) || classificarDescricaoFalhaEntregaJS(item.descricao);
+        }
+      });
+
+      if (classifFilter !== 'TODAS') {
+        filtered = filtered.filter(item => normalizeText(item.classificacao) === normalizeText(classifFilter));
+      }
 
       if (transpFilter !== 'TODAS') {
         filtered = filtered.filter(item => cleanVal(item.transportadora) === transpFilter);
@@ -5946,14 +6097,22 @@
             item.comprador,
             item.transportadora,
             item.nf,
+            item.classificacao,
             item.descricao
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
       }
 
+      const subTabLabelMap = {
+        'NOVA_OCORRENCIA': 'Nova Ocorrência',
+        'SAC': 'SAC',
+        'ATENDIDOS': 'Atendidos'
+      };
+
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado nesta sub-aba (${activeTratativasSubTab}) para ${TRATATIVAS_MP_DISPLAY[activeTratativasMp]}.</td></tr>`;
+        const subLabel = subTabLabelMap[activeTratativasSubTab] || activeTratativasSubTab;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado na sub-aba ${subLabel} para ${TRATATIVAS_MP_DISPLAY[activeTratativasMp]}.</td></tr>`;
         return;
       }
 
@@ -5967,29 +6126,31 @@
           ? `<span class="badge-count nf-copy-badge" data-nf="${escapeHtmlAttr(nfVal)}" title="Clique para copiar a NF ${escapeHtmlAttr(nfVal)}" onclick="copyNfToClipboard('${escapeHtmlAttr(nfVal)}', this)">${escapeHtmlText(nfVal)}</span>`
           : '<span style="color:#94a3b8;">-</span>';
 
-        const acaoAtual = resolveTratativaAcao(item);
+        const subTabAtual = resolveTratativaSubTab(item);
         const safePedidoAttr = escapeHtmlAttr(pedidoId);
+        const safeNfAttr = escapeHtmlAttr(nfVal);
 
         let actionButtonsHtml = '';
-        if (acaoAtual === 'PRIMEIRO CONTATO') {
+        if (subTabAtual === 'NOVA_OCORRENCIA') {
           actionButtonsHtml = `
-            <button type="button" class="trat-action-btn btn-sac" title="Mover para Contato Feito pelo SAC" onclick="updateTratativaAcao('${safePedidoAttr}', 'CONTATO FEITO PELO SAC', '${statusElemId}')">🎧</button>
-            <button type="button" class="trat-action-btn btn-transp" title="Mover para Dados Enviados para a Transportadora" onclick="updateTratativaAcao('${safePedidoAttr}', 'DADOS ENVIADOS PARA A TRANSPORTADORA', '${statusElemId}')">🚚</button>
-            <button type="button" class="trat-action-btn btn-finalizar" title="Finalizar tratativa" onclick="updateTratativaAcao('${safePedidoAttr}', 'FINALIZADO', '${statusElemId}')">✓</button>
+            <button type="button" class="trat-action-btn btn-sac" title="Mover para SAC" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'SAC', '${statusElemId}')">🎧</button>
+            <button type="button" class="trat-action-btn btn-finalizar" title="Marcar como Atendido" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'Atendido', '${statusElemId}')">✓</button>
           `;
-        } else if (acaoAtual === 'CONTATO FEITO PELO SAC') {
+        } else if (subTabAtual === 'SAC') {
           actionButtonsHtml = `
-            <button type="button" class="trat-action-btn btn-transp" title="Mover para Dados Enviados para a Transportadora" onclick="updateTratativaAcao('${safePedidoAttr}', 'DADOS ENVIADOS PARA A TRANSPORTADORA', '${statusElemId}')">🚚</button>
-            <button type="button" class="trat-action-btn btn-finalizar" title="Finalizar tratativa" onclick="updateTratativaAcao('${safePedidoAttr}', 'FINALIZADO', '${statusElemId}')">✓</button>
+            <button type="button" class="trat-action-btn btn-finalizar" title="Marcar como Atendido" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'Atendido', '${statusElemId}')">✓</button>
           `;
-        } else if (acaoAtual === 'DADOS ENVIADOS PARA A TRANSPORTADORA') {
-          actionButtonsHtml = `
-            <button type="button" class="trat-action-btn btn-sac" title="Mover para Contato Feito pelo SAC" onclick="updateTratativaAcao('${safePedidoAttr}', 'CONTATO FEITO PELO SAC', '${statusElemId}')">🎧</button>
-            <button type="button" class="trat-action-btn btn-finalizar" title="Finalizar tratativa" onclick="updateTratativaAcao('${safePedidoAttr}', 'FINALIZADO', '${statusElemId}')">✓</button>
-          `;
-        } else if (acaoAtual === 'FINALIZADO') {
-          actionButtonsHtml = `<span class="badge-count" style="background:#dcfce7; color:#15803d;">✓ Finalizado</span>`;
+        } else if (subTabAtual === 'ATENDIDOS') {
+          actionButtonsHtml = `<span class="badge-count" style="background:#dcfce7; color:#15803d;">✓ Atendido</span>`;
         }
+
+        const classificacaoVal = cleanVal(item.classificacao) || 'Outros';
+        const descricaoVal = cleanVal(item.descricao);
+        const isOutros = normalizeText(classificacaoVal) === 'OUTROS';
+        const classificacaoBadgeHtml = getClassificacaoBadgeHtml(classificacaoVal);
+        const descricaoHtml = isOutros
+          ? `<div style="margin-top:6px; font-size:0.82rem; color:#334155; line-height:1.35;">${escapeHtmlText(descricaoVal || '-')}</div>`
+          : '';
 
         const dataMudancaHtml = cleanVal(item.data_mudanca)
           ? `<span class="trat-data-mudanca">Atualizado: ${escapeHtmlText(item.data_mudanca)}</span>`
@@ -6000,7 +6161,10 @@
           <td><strong>${escapeHtmlText(cleanVal(item.comprador) || '-')}</strong></td>
           <td>${escapeHtmlText(cleanVal(item.transportadora) || '-')}</td>
           <td>${nfHtml}</td>
-          <td>${escapeHtmlText(cleanVal(item.descricao) || '-')}</td>
+          <td>
+            <div>${classificacaoBadgeHtml}</div>
+            ${descricaoHtml}
+          </td>
           <td>
             <div class="trat-actions-group">${actionButtonsHtml}</div>
             ${dataMudancaHtml}
