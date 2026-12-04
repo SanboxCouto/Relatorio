@@ -6529,10 +6529,16 @@
             </td>`
           : '';
 
+        const transpDisplay = item.transportadora || '-';
+        const rastreioUrl = getRastreioLinkUrl(item.transportadora, nfVal);
+        const transpCellHtml = rastreioUrl
+          ? `<a href="${rastreioUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir rastreamento na ${escapeHtmlAttr(transpDisplay)} (NF: ${safeNfAttr})">${escapeHtmlText(transpDisplay)} ↗</a>`
+          : `<span>${escapeHtmlText(transpDisplay)}</span>`;
+
         tbody.innerHTML += `<tr class="${rowClass}">
           <td>${getPedidoLinkHtmlTratativa(pedidoId, mpCanonical)}</td>
           <td>${getCompradorHtmlTratativa(item.comprador, pedidoId)}</td>
-          <td>${escapeHtmlText(item.transportadora || '-')}</td>
+          <td>${transpCellHtml}</td>
           <td>${nfHtml}</td>
           <td>
             <div style="margin-bottom:5px;">${getClassificacaoBadgeHtml(classificacaoTxt)}</div>
