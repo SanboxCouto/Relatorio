@@ -10044,6 +10044,20 @@
       "rastreio": "219856"
     },
     {
+      "numero": "99918450",
+      "pedido": "2000018992148110",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000018992148110 | Roginey Barbosa da Cunha",
+      "titulo": "Roginey Barbosa da Cunha",
+      "data_criacao": "13/11/2026",
+      "ultima_atualizacao": "04/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Mercado Envios",
+      "rastreio": "217638"
+    },
+    {
       "numero": "99918447",
       "pedido": "701-1091878-8675434",
       "grupo": "Atendimento SAC",
@@ -11986,7 +12000,7 @@
     {
       "numero": "99918484",
       "pedido": "2000019184235958",
-      "grupo": "Monitoramento Devolução",
+      "grupo": "Chamados Marketplaces",
       "assunto_completo": "2000019184235958 | Gabriel Santos de Souza",
       "titulo": "Gabriel Santos de Souza",
       "data_criacao": "17/11/2026"
@@ -12064,6 +12078,14 @@
       "data_criacao": "13/11/2026"
     },
     {
+      "numero": "99918450",
+      "pedido": "2000018992148110",
+      "grupo": "Atendimento SAC",
+      "assunto_completo": "2000018992148110 | Roginey Barbosa da Cunha",
+      "titulo": "Roginey Barbosa da Cunha",
+      "data_criacao": "13/11/2026"
+    },
+    {
       "numero": "99918447",
       "pedido": "701-1091878-8675434",
       "grupo": "Atendimento SAC",
@@ -12082,7 +12104,7 @@
     {
       "numero": "99918444",
       "pedido": "701-0075936-1084227",
-      "grupo": "Monitoramento Devolução",
+      "grupo": "Financeiro (Estorno)",
       "assunto_completo": "701-0075936-1084227 - Emilly Kamille de Freitas Moreira",
       "titulo": "Emilly Kamille de Freitas Moreira",
       "data_criacao": "13/11/2026"
@@ -12154,7 +12176,7 @@
     {
       "numero": "99918424",
       "pedido": "LU-1583370110300221Marcelo Nogueira caetano",
-      "grupo": "Monitoramento Devolução",
+      "grupo": "Financeiro (Estorno)",
       "assunto_completo": "LU-1583370110300221-Marcelo Nogueira caetano",
       "titulo": "Marcelo Nogueira caetano",
       "data_criacao": "11/11/2026"
@@ -12362,7 +12384,7 @@
     {
       "numero": "99918351",
       "pedido": "2000018905028942",
-      "grupo": "Monitoramento Devolução",
+      "grupo": "Financeiro (Estorno)",
       "assunto_completo": "2000018905028942 | Roberta de Faria Marques da Silva",
       "titulo": "Roberta de Faria Marques da Silva",
       "data_criacao": "05/11/2026"
@@ -17863,6 +17885,23 @@
       "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
+    },
+    {
+      "pedido": "1590870114738448",
+      "comprador": "Marcos sousa da Silva",
+      "transportadora": "Total",
+      "nf": "222533",
+      "descricao": "AREA RESTRITA DE ACESSO",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Magalu",
+      "marketplace": "MAGAZINE LUIZA",
+      "data_mudanca": "",
+      "id_email": ""
     }
   ],
   "notion_trats_atrasos": [
@@ -18971,12 +19010,12 @@
       "nf": "214627",
       "transportadora": "Trilog Express",
       "descricao": "",
-      "status_raw": "Atrasado",
-      "status": "ATRASADO",
+      "status_raw": "Entregue",
+      "status": "ENTREGUE",
       "acao_raw": "Atraso Cobrado",
       "acao": "ATRASO COBRADO",
       "data_acao": "04/12/2026",
-      "data_status": "03/12/2026",
+      "data_status": "04/12/2026",
       "previsao_trans": "14/12/2026",
       "previsao_mkt": "19/11/2026",
       "nova_previsao": "",
