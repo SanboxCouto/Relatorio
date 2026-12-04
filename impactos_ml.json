@@ -8656,18 +8656,32 @@
   ],
   "octadesk_devolucao": [
     {
-      "numero": "99918753",
-      "pedido": "701-2882498-9538613",
+      "numero": "99918757",
+      "pedido": "702-3187887-7803411",
       "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "701-2882498-9538613 | Evelyn Vieira Aquino",
-      "titulo": "Evelyn Vieira Aquino",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-3187887-7803411 | Gleice Kelly Machado",
+      "titulo": "Gleice Kelly Machado",
       "data_criacao": "04/12/2026",
       "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "04/12/2026",
       "transportadora": "Brasil Web",
-      "rastreio": "224813"
+      "rastreio": "224833"
+    },
+    {
+      "numero": "99918755",
+      "pedido": "701-4165853-2237023",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4165853-2237023 - Cacau santos",
+      "titulo": "Cacau santos",
+      "data_criacao": "04/12/2026",
+      "ultima_atualizacao": "04/12/2026",
+      "data_solicitacao": "04/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "220804"
     },
     {
       "numero": "99918751",
@@ -8972,7 +8986,7 @@
       "assunto_completo": "261121TYW1FQRX - Luciano Natalino Xavier",
       "titulo": "Luciano Natalino Xavier",
       "data_criacao": "02/12/2026",
-      "ultima_atualizacao": "02/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "02/12/2026",
       "transportadora": "Brasil Web",
       "rastreio": "224346"
@@ -9210,7 +9224,7 @@
       "assunto_completo": "52746857701 - Gildercir da Costa Madureira",
       "titulo": "Gildercir da Costa Madureira",
       "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "30/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "223507"
@@ -9312,20 +9326,6 @@
       "data_solicitacao": "30/11/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
-    },
-    {
-      "numero": "99918663",
-      "pedido": "527888721",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Casas Bahia/Via Varejo",
-      "marketplace": "VIA",
-      "assunto_completo": "527888721 - SERGIO ALVES DA SILVA",
-      "titulo": "SERGIO ALVES DA SILVA",
-      "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "30/11/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "221835"
     },
     {
       "numero": "99918661",
@@ -9468,20 +9468,6 @@
       "rastreio": "215854"
     },
     {
-      "numero": "99918635",
-      "pedido": "2611135SGXGEBA",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "2611135SGXGEBA - Jessica Denise Vieira Leal",
-      "titulo": "Jessica Denise Vieira Leal",
-      "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "30/11/2026",
-      "data_solicitacao": "27/11/2026",
-      "transportadora": "Tecmar",
-      "rastreio": "220868"
-    },
-    {
       "numero": "99918634",
       "pedido": "701-3806363-6811453",
       "grupo": "Solicitação de Devolução",
@@ -9574,7 +9560,7 @@
       "assunto_completo": "52662558501 -José Aílton Barbosa da Cunha",
       "titulo": "José Aílton Barbosa da Cunha",
       "data_criacao": "26/11/2026",
-      "ultima_atualizacao": "26/11/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "26/11/2026",
       "transportadora": "Correios",
       "rastreio": "4795603935"
@@ -9804,20 +9790,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918563",
-      "pedido": "261110V44VWVRF",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "261110V44VWVRF - Rosileia da Silva Evangelista",
-      "titulo": "Rosileia da Silva Evangelista",
-      "data_criacao": "23/11/2026",
-      "ultima_atualizacao": "27/11/2026",
-      "data_solicitacao": "23/11/2026",
-      "transportadora": "Total Express",
-      "rastreio": "215384"
-    },
-    {
       "numero": "99918552",
       "pedido": "701-4355702-0612269",
       "grupo": "Solicitação de Devolução",
@@ -9858,20 +9830,6 @@
       "data_solicitacao": "23/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "219436"
-    },
-    {
-      "numero": "99918535",
-      "pedido": "52653529701",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Casas Bahia/Via Varejo",
-      "marketplace": "VIA",
-      "assunto_completo": "52653529701 - Elisa Regina Lírio Pessanha",
-      "titulo": "Elisa Regina Lírio Pessanha",
-      "data_criacao": "19/11/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "19/11/2026",
-      "transportadora": "Rio Express",
-      "rastreio": "214439"
     },
     {
       "numero": "99918524",
@@ -9970,20 +9928,6 @@
       "data_solicitacao": "17/11/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "217859"
-    },
-    {
-      "numero": "99918488",
-      "pedido": "2611125DY5BVR0",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "2611125DY5BVR0 - Rosimar Ferreira dos Santos",
-      "titulo": "Rosimar Ferreira dos Santos",
-      "data_criacao": "17/11/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "17/11/2026",
-      "transportadora": "Tecmar",
-      "rastreio": "216502"
     },
     {
       "numero": "99918485",
@@ -10092,7 +10036,7 @@
       "assunto_completo": "261006VMRXSYN3 - Isabelle Uchôas",
       "titulo": "Isabelle Uchôas",
       "data_criacao": "06/11/2026",
-      "ultima_atualizacao": "27/11/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "06/11/2026",
       "transportadora": "Trilog",
       "rastreio": "214696"
@@ -10127,6 +10071,20 @@
     }
   ],
   "octadesk_sac": [
+    {
+      "numero": "99918756",
+      "pedido": "701-4644492-0085809",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4644492-0085809 - VALQUIRIA VANDEIRA DE MELO",
+      "titulo": "VALQUIRIA VANDEIRA DE MELO",
+      "data_criacao": "04/12/2026",
+      "ultima_atualizacao": "04/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Brasil Web",
+      "rastreio": "0"
+    },
     {
       "numero": "99918730",
       "pedido": "2611221RD4VJ9G",
@@ -10178,7 +10136,7 @@
       "assunto_completo": "702-2670029-8115469-JULIANO VIANA LIMA",
       "titulo": "JULIANO VIANA LIMA",
       "data_criacao": "02/12/2026",
-      "ultima_atualizacao": "03/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "",
       "transportadora": "Alfa Transportes",
       "rastreio": "0"
@@ -10192,7 +10150,7 @@
       "assunto_completo": "701-3784912-6246603 | Diogo Realles {A-Z ABERTO}",
       "titulo": "Z ABERTO}",
       "data_criacao": "02/12/2026",
-      "ultima_atualizacao": "02/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "",
       "transportadora": "Brasil Web",
       "rastreio": ""
@@ -10206,7 +10164,7 @@
       "assunto_completo": "702-2210586-7456222 - Vinícius Matos",
       "titulo": "Vinícius Matos",
       "data_criacao": "30/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "",
       "transportadora": "Brasil Web",
       "rastreio": "0"
@@ -10220,7 +10178,7 @@
       "assunto_completo": "701-6499613-3821016 - Charles Almeida Magalhães",
       "titulo": "Charles Almeida Magalhães",
       "data_criacao": "29/11/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "",
       "transportadora": "Alfa Transportes",
       "rastreio": "219505"
@@ -10248,24 +10206,10 @@
       "assunto_completo": "701-7232411-3918623 | Carlos Eduardo Miranda do Nascimento",
       "titulo": "Carlos Eduardo Miranda do Nascimento",
       "data_criacao": "27/11/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "27/11/2026",
       "transportadora": "Rio Express",
       "rastreio": "219856"
-    },
-    {
-      "numero": "99918500",
-      "pedido": "702-6954753-7849859",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-6954753-7849859 - Neuza Gonçalves de Oliveira",
-      "titulo": "Neuza Gonçalves de Oliveira",
-      "data_criacao": "17/11/2026",
-      "ultima_atualizacao": "02/12/2026",
-      "data_solicitacao": "17/11/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "0"
     },
     {
       "numero": "99918419",
@@ -10276,24 +10220,10 @@
       "assunto_completo": "702-0023637-4622622-vitor",
       "titulo": "vitor",
       "data_criacao": "10/11/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "10/11/2026",
       "transportadora": "Rio Express",
       "rastreio": "217642"
-    },
-    {
-      "numero": "99918404",
-      "pedido": "702-7190553-6287463",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-7190553-6287463-Sthefani Cristina das Graças",
-      "titulo": "Sthefani Cristina das Graças",
-      "data_criacao": "09/11/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Brasil Web",
-      "rastreio": "0"
     },
     {
       "numero": "99918365",
@@ -10348,7 +10278,7 @@
       "assunto_completo": "701-7286195-7251459-Felipe",
       "titulo": "Felipe",
       "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "02/12/2026",
+      "ultima_atualizacao": "04/12/2026",
       "data_solicitacao": "",
       "transportadora": "Alfa Transportes",
       "rastreio": "AP834446641BR"
@@ -10396,20 +10326,6 @@
       "rastreio": "AP802664282BR"
     },
     {
-      "numero": "99918587",
-      "pedido": "701-9605470-9951417",
-      "grupo": "Envio de Produto",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-9605470-9951417-Gonçalves",
-      "titulo": "Gonçalves",
-      "data_criacao": "24/11/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Rio Express",
-      "rastreio": "AP798579563BR"
-    },
-    {
       "numero": "99918531",
       "pedido": "2611016S4BBQDA",
       "grupo": "Envio de Produto",
@@ -10426,11 +10342,35 @@
   ],
   "octadesk_todos_tickets": [
     {
-      "numero": "99918753",
-      "pedido": "701-2882498-9538613",
+      "numero": "99918757",
+      "pedido": "702-3187887-7803411",
       "grupo": "Solicitação de Devolução",
-      "assunto_completo": "701-2882498-9538613 | Evelyn Vieira Aquino",
-      "titulo": "Evelyn Vieira Aquino",
+      "assunto_completo": "702-3187887-7803411 | Gleice Kelly Machado",
+      "titulo": "Gleice Kelly Machado",
+      "data_criacao": "04/12/2026"
+    },
+    {
+      "numero": "99918756",
+      "pedido": "701-4644492-0085809",
+      "grupo": "Atendimento SAC",
+      "assunto_completo": "701-4644492-0085809 - VALQUIRIA VANDEIRA DE MELO",
+      "titulo": "VALQUIRIA VANDEIRA DE MELO",
+      "data_criacao": "04/12/2026"
+    },
+    {
+      "numero": "99918755",
+      "pedido": "701-4165853-2237023",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "701-4165853-2237023 - Cacau santos",
+      "titulo": "Cacau santos",
+      "data_criacao": "04/12/2026"
+    },
+    {
+      "numero": "99918754",
+      "pedido": "702-2668735-1473017",
+      "grupo": "Débitos Transportadoras",
+      "assunto_completo": "702-2668735-1473017 | Patricia Cristina Pereira Alves",
+      "titulo": "Patricia Cristina Pereira Alves",
       "data_criacao": "04/12/2026"
     },
     {
@@ -10735,14 +10675,6 @@
       "grupo": "Envio de Produto",
       "assunto_completo": "260225K3GTPBW1 - Jonathan Felix Souza Martins",
       "titulo": "Jonathan Felix Souza Martins",
-      "data_criacao": "02/12/2026"
-    },
-    {
-      "numero": "99918713",
-      "pedido": "1582070109902400",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "LU-1582070109902400 | Viviane Araujo Romeiro",
-      "titulo": "Viviane Araujo Romeiro",
       "data_criacao": "02/12/2026"
     },
     {
@@ -11084,7 +11016,7 @@
     {
       "numero": "99918663",
       "pedido": "527888721",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "527888721 - SERGIO ALVES DA SILVA",
       "titulo": "SERGIO ALVES DA SILVA",
       "data_criacao": "30/11/2026"
@@ -11284,7 +11216,7 @@
     {
       "numero": "99918635",
       "pedido": "2611135SGXGEBA",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "2611135SGXGEBA - Jessica Denise Vieira Leal",
       "titulo": "Jessica Denise Vieira Leal",
       "data_criacao": "27/11/2026"
@@ -11610,14 +11542,6 @@
       "data_criacao": "24/11/2026"
     },
     {
-      "numero": "99918587",
-      "pedido": "701-9605470-9951417",
-      "grupo": "Envio de Produto",
-      "assunto_completo": "701-9605470-9951417-Gonçalves",
-      "titulo": "Gonçalves",
-      "data_criacao": "24/11/2026"
-    },
-    {
       "numero": "99918586",
       "pedido": "701-0862302-7569064",
       "grupo": "Solicitação de Devolução",
@@ -11772,7 +11696,7 @@
     {
       "numero": "99918563",
       "pedido": "261110V44VWVRF",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "261110V44VWVRF - Rosileia da Silva Evangelista",
       "titulo": "Rosileia da Silva Evangelista",
       "data_criacao": "23/11/2026"
@@ -11906,17 +11830,9 @@
       "data_criacao": "23/11/2026"
     },
     {
-      "numero": "99918536",
-      "pedido": "701-9814661-5257848",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-9814661-5257848 - Posto Shopping Park Ltda",
-      "titulo": "Posto Shopping Park Ltda",
-      "data_criacao": "22/11/2026"
-    },
-    {
       "numero": "99918535",
       "pedido": "52653529701",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "52653529701 - Elisa Regina Lírio Pessanha",
       "titulo": "Elisa Regina Lírio Pessanha",
       "data_criacao": "19/11/2026"
@@ -11943,14 +11859,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-7208549-7974651-Julio",
       "titulo": "Julio",
-      "data_criacao": "19/11/2026"
-    },
-    {
-      "numero": "99918528",
-      "pedido": "702-7293085-1278637",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-7293085-1278637-José Ailton",
-      "titulo": "José Ailton",
       "data_criacao": "19/11/2026"
     },
     {
@@ -12122,14 +12030,6 @@
       "data_criacao": "18/11/2026"
     },
     {
-      "numero": "99918500",
-      "pedido": "702-6954753-7849859",
-      "grupo": "Atendimento SAC",
-      "assunto_completo": "702-6954753-7849859 - Neuza Gonçalves de Oliveira",
-      "titulo": "Neuza Gonçalves de Oliveira",
-      "data_criacao": "17/11/2026"
-    },
-    {
       "numero": "99918499",
       "pedido": "LU-1585670111312432",
       "grupo": "Financeiro (Estorno)",
@@ -12151,22 +12051,6 @@
       "grupo": "Juridico Defesa",
       "assunto_completo": "52232815101 - Márcia Emanuela Gomes dos Santos",
       "titulo": "Márcia Emanuela Gomes dos Santos",
-      "data_criacao": "17/11/2026"
-    },
-    {
-      "numero": "99918495",
-      "pedido": "702-5914837-2833864",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-5914837-2833864- Fabiana Alves",
-      "titulo": "Fabiana Alves",
-      "data_criacao": "17/11/2026"
-    },
-    {
-      "numero": "99918494",
-      "pedido": "701-5242122-7427406",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-5242122-7427406-Jhulia Cristina",
-      "titulo": "Jhulia Cristina",
       "data_criacao": "17/11/2026"
     },
     {
@@ -12212,7 +12096,7 @@
     {
       "numero": "99918488",
       "pedido": "2611125DY5BVR0",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "2611125DY5BVR0 - Rosimar Ferreira dos Santos",
       "titulo": "Rosimar Ferreira dos Santos",
       "data_criacao": "17/11/2026"
@@ -12274,27 +12158,11 @@
       "data_criacao": "16/11/2026"
     },
     {
-      "numero": "99918466",
-      "pedido": "701-4550693-4345001",
-      "grupo": "Entrada Sanbox",
-      "assunto_completo": "701-4550693-4345001- MARCIA LISTIK",
-      "titulo": "MARCIA LISTIK",
-      "data_criacao": "16/11/2026"
-    },
-    {
       "numero": "99918460",
       "pedido": "LU-1578870108384275",
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "LU-1578870108384275-SANCLEY GAMBETA",
       "titulo": "SANCLEY GAMBETA",
-      "data_criacao": "16/11/2026"
-    },
-    {
-      "numero": "99918458",
-      "pedido": "701-1136800-6484230",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-1136800-6484230-Leandro Pereira de Souza",
-      "titulo": "Leandro Pereira de Souza",
       "data_criacao": "16/11/2026"
     },
     {
@@ -12418,27 +12286,11 @@
       "data_criacao": "11/11/2026"
     },
     {
-      "numero": "99918425",
-      "pedido": "701-0025908-0192219",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-0025908-0192219-Sonaldo Barbosa",
-      "titulo": "Sonaldo Barbosa",
-      "data_criacao": "11/11/2026"
-    },
-    {
       "numero": "99918424",
       "pedido": "LU-1583370110300221Marcelo Nogueira caetano",
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "LU-1583370110300221-Marcelo Nogueira caetano",
       "titulo": "Marcelo Nogueira caetano",
-      "data_criacao": "11/11/2026"
-    },
-    {
-      "numero": "99918422",
-      "pedido": "LU-1584170110622343",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "LU-1584170110622343-Patricia Jascoski",
-      "titulo": "Patricia Jascoski",
       "data_criacao": "11/11/2026"
     },
     {
@@ -12492,7 +12344,7 @@
     {
       "numero": "99918404",
       "pedido": "702-7190553-6287463",
-      "grupo": "Atendimento SAC",
+      "grupo": "Financeiro (Cancelamento indevido)",
       "assunto_completo": "702-7190553-6287463-Sthefani Cristina das Graças",
       "titulo": "Sthefani Cristina das Graças",
       "data_criacao": "09/11/2026"
@@ -12615,14 +12467,6 @@
       "grupo": "Financeiro (Estorno)",
       "assunto_completo": "2000019199262830 | SUPERMERCADO GERACAO LTDA",
       "titulo": "SUPERMERCADO GERACAO LTDA",
-      "data_criacao": "06/11/2026"
-    },
-    {
-      "numero": "99918366",
-      "pedido": "701-0216369-6338641",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-0216369-6338641-Rodrigo",
-      "titulo": "Rodrigo",
       "data_criacao": "06/11/2026"
     },
     {
@@ -12850,14 +12694,6 @@
       "data_criacao": "30/10/2026"
     },
     {
-      "numero": "99918291",
-      "pedido": "702-0402775-0928200",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-0402775-0928200- Lucas Botaro",
-      "titulo": "Lucas Botaro",
-      "data_criacao": "30/10/2026"
-    },
-    {
       "numero": "99918289",
       "pedido": "2610205J74YH7S",
       "grupo": "Monitoramento Devolução",
@@ -13034,14 +12870,6 @@
       "data_criacao": "26/10/2026"
     },
     {
-      "numero": "99918222",
-      "pedido": "701-9783466-7270619",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-9783466-7270619-Gabriela",
-      "titulo": "Gabriela",
-      "data_criacao": "26/10/2026"
-    },
-    {
       "numero": "99918220",
       "pedido": "2000018940802794",
       "grupo": "Monitoramento Devolução",
@@ -13071,14 +12899,6 @@
       "grupo": "Financeiro Standby",
       "assunto_completo": "261014HT7GJUWN - Vanessa de Fátima Andrade",
       "titulo": "Vanessa de Fátima Andrade",
-      "data_criacao": "26/10/2026"
-    },
-    {
-      "numero": "99918214",
-      "pedido": "LU-1566270102605663",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "LU-1566270102605663-EDSON JOSE DA SILVA",
-      "titulo": "EDSON JOSE DA SILVA",
       "data_criacao": "26/10/2026"
     },
     {
@@ -13258,14 +13078,6 @@
       "data_criacao": "20/10/2026"
     },
     {
-      "numero": "99918133",
-      "pedido": "702-4046354-0779459",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-4046354-0779459 -Roselei wieland",
-      "titulo": "Roselei wieland",
-      "data_criacao": "20/10/2026"
-    },
-    {
       "numero": "99918131",
       "pedido": "261010A1KW2XFD",
       "grupo": "Financeiro Standby",
@@ -13359,14 +13171,6 @@
       "grupo": "Chamados Marketplaces",
       "assunto_completo": "2000015065777781 | Marcony Rocha Pinheiro",
       "titulo": "Marcony Rocha Pinheiro",
-      "data_criacao": "14/10/2026"
-    },
-    {
-      "numero": "99918073",
-      "pedido": "702-1159038-8988246",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-1159038-8988246-Maria Eduarda",
-      "titulo": "Maria Eduarda",
       "data_criacao": "14/10/2026"
     },
     {
@@ -13495,14 +13299,6 @@
       "grupo": "Financeiro (Cancelamento indevido)",
       "assunto_completo": "702-1437315-1995404 - mateus",
       "titulo": "mateus",
-      "data_criacao": "05/10/2026"
-    },
-    {
-      "numero": "99917945",
-      "pedido": "LU-1571470105001818",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "LU-1571470105001818-Jaime Macedo dos Santos",
-      "titulo": "Jaime Macedo dos Santos",
       "data_criacao": "05/10/2026"
     },
     {
@@ -18150,6 +17946,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18169,6 +17966,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA"
     },
@@ -18188,6 +17986,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18198,15 +17997,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "26/11/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18217,15 +18017,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "04/12/2026 12:06",
       "data_status": "03/12/2026",
       "previsao_trans": "18/11/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "Extraviado",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18245,6 +18046,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18264,6 +18066,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18283,6 +18086,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18302,6 +18106,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18321,6 +18126,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA"
     },
@@ -18340,6 +18146,7 @@
       "nova_previsao": "09/12/2026",
       "nova_previsao_descumprida": "",
       "id_email": "Respondido",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18359,6 +18166,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18378,6 +18186,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18388,15 +18197,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "27/11/2026",
       "previsao_mkt": "01/12/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18416,6 +18226,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18435,6 +18246,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18454,6 +18266,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18473,6 +18286,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18492,6 +18306,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18511,6 +18326,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18530,6 +18346,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18549,6 +18366,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18568,6 +18386,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18587,6 +18406,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18606,6 +18426,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18625,6 +18446,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18644,6 +18466,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18663,6 +18486,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18682,6 +18506,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA"
     },
@@ -18701,6 +18526,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18720,6 +18546,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18739,6 +18566,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18758,6 +18586,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18777,6 +18606,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18796,6 +18626,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -18815,6 +18646,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18834,6 +18666,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18853,6 +18686,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -18872,6 +18706,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18891,6 +18726,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18910,6 +18746,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18929,6 +18766,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18948,6 +18786,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18967,6 +18806,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -18986,6 +18826,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19005,6 +18846,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA"
     },
@@ -19024,6 +18866,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19043,6 +18886,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19062,6 +18906,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19081,6 +18926,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19091,15 +18937,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "10/12/2026",
       "previsao_mkt": "19/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19110,15 +18957,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "14/12/2026",
       "previsao_mkt": "19/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19138,6 +18986,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19148,15 +18997,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "21/12/2026",
       "previsao_mkt": "23/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA"
     },
@@ -19167,15 +19017,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "14/12/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19186,15 +19037,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "16/12/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19214,6 +19066,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19224,15 +19077,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "09/12/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19243,15 +19097,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "09/12/2026",
       "previsao_mkt": "24/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19271,6 +19126,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19281,15 +19137,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "30/11/2026",
       "previsao_mkt": "25/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA"
     },
@@ -19300,15 +19157,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "15/12/2026",
       "previsao_mkt": "25/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19319,15 +19177,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "15/12/2026",
       "previsao_mkt": "25/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19338,15 +19197,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "14/12/2026",
       "previsao_mkt": "25/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19357,15 +19217,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "08/12/2026",
       "previsao_mkt": "25/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19385,6 +19246,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19404,6 +19266,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19423,6 +19286,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19433,15 +19297,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "25/11/2026",
       "previsao_mkt": "26/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19461,6 +19326,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19480,6 +19346,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19499,6 +19366,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19518,6 +19386,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA"
     },
@@ -19537,6 +19406,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19556,6 +19426,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19566,15 +19437,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "25/11/2026",
       "previsao_mkt": "27/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19585,15 +19457,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "10/12/2026",
       "previsao_mkt": "27/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19604,15 +19477,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "27/11/2026",
       "previsao_mkt": "27/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19623,15 +19497,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "03/12/2026",
       "previsao_mkt": "27/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19651,6 +19526,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19661,15 +19537,16 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
       "data_status": "03/12/2026",
       "previsao_trans": "26/11/2026",
       "previsao_mkt": "30/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA"
     },
@@ -19689,6 +19566,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19708,6 +19586,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19727,6 +19606,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19746,6 +19626,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19765,6 +19646,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19784,6 +19666,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19803,6 +19686,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19822,6 +19706,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19841,6 +19726,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19860,6 +19746,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19879,6 +19766,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19898,6 +19786,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA"
     },
@@ -19917,6 +19806,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19936,6 +19826,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19955,6 +19846,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -19974,6 +19866,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -19993,6 +19886,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20012,6 +19906,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -20031,6 +19926,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -20050,6 +19946,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20069,6 +19966,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20088,6 +19986,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20107,6 +20006,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20126,6 +20026,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -20145,6 +20046,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -20164,6 +20066,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -20183,6 +20086,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -20202,6 +20106,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20221,6 +20126,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     },
@@ -20240,6 +20146,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Shopee",
       "marketplace": "SHOPEE"
     },
@@ -20259,6 +20166,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20278,6 +20186,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20297,6 +20206,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20316,6 +20226,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20335,6 +20246,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20354,6 +20266,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20373,6 +20286,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20392,6 +20306,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON"
     },
@@ -20411,6 +20326,7 @@
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
       "id_email": "",
+      "manual_status": "",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE"
     }
