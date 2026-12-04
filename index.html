@@ -6657,32 +6657,70 @@
     }
 
     function getRastreioLinkUrl(transportadora, nfVal) {
+      const nf = cleanVal(nfVal);
+      if (!nf) return '';
       const transpNorm = normalizeText(transportadora);
       if (!transpNorm) return '';
 
-      if (transpNorm.includes('ALFA TRANSPORTES') || transpNorm === 'ALFA') {
-        return 'https://areadocliente.alfatransportes.com.br/';
+      if (transpNorm.includes('JADLOG')) {
+        return `https://www.jadlog.com.br/siteInstitucional/tracking.jad?cte=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('TRILOG EXPRESS') || transpNorm === 'TRILOG') {
-        return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('TOTAL EXPRESS') || transpNorm.includes('TOTALEXPRESS')) {
+        return `https://totalexpress.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('TOTAL')) {
-        return 'https://totalconecta.totalexpress.com.br/';
+      if (transpNorm.includes('BRASPRESS')) {
+        return `https://blue.braspress.com/site/w/tracking/find?document=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('BRASIL WEB STANDARD') || transpNorm.includes('BRASIL WEB')) {
-        return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('RODONAVES') || transpNorm.includes('RTE')) {
+        return `https://www.rte.com.br/rastreamento?notaFiscal=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('MMA CARGAS EXPRESSAS') || transpNorm.includes('MMA CARGAS') || transpNorm === 'MMA') {
-        return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('JAMEF')) {
+        return `https://www.jamef.com.br/rastreamento?notaFiscal=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('TECMAR')) {
-        return 'https://smonet.tecmartransportes.com.br/smonet/#/notas-fiscais';
+      if (transpNorm.includes('LOGGI')) {
+        return `https://www.loggi.com/rastreador/${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('ATUAL CARGAS') || transpNorm === 'ATUAL') {
-        return 'https://cliente.atualcargas.com.br/inicio';
+      if (transpNorm.includes('SEQUOIA')) {
+        return `https://www.sequoialog.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
       }
-      if (transpNorm.includes('RIO EXPRESS CARGAS') || transpNorm.includes('RIO EXPRESS')) {
-        return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('CORREIOS')) {
+        return `https://rastreamento.correios.com.br/app/index.php?objeto=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('REDE SUL') || transpNorm.includes('REDESUL')) {
+        return `https://www.redesul.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('PATRUS')) {
+        return `https://patrus.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('ALFA')) {
+        return `https://www.alfatransportes.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('BAUER')) {
+        return `https://www.bauerexpress.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('TNT') || transpNorm.includes('FEDEX')) {
+        return `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('AZUL CARGO') || transpNorm.includes('AZULCARGO')) {
+        return `https://www.azulcargoexpress.com.br/Rastreio/Rastreio?awb=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MOVVI')) {
+        return `https://www.movvi.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('KANGU')) {
+        return `https://www.kangu.com.br/rastreio/?codigo=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MELHOR ENVIO')) {
+        return `https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('DOMINALOG')) {
+        return `https://www.dominalog.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('FM TRANSPORTES') || transpNorm.includes('FMTRANSPORTES')) {
+        return `https://www.fmtransportes.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MANDA')) {
+        return `https://rastreae.com.br/resultado/${encodeURIComponent(nf)}`;
       }
       return '';
     }
