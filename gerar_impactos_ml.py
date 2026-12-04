@@ -271,6 +271,7 @@ def processar_octadesk():
     registros_devolucao = []
     registros_sac = []
     registros_envio = []
+    registros_todos_tickets = []
 
     for _, row in df.iterrows():
       grupo_val = limpar_texto(row[col_grupo]) if col_grupo else ""
@@ -280,15 +281,27 @@ def processar_octadesk():
       is_sac = "ATENDIMENTO SAC" in grupo_norm
       is_envio = "ENVIO DE PRODUTO" in grupo_norm
 
-      if not is_devolucao and not is_sac and not is_envio:
-        continue
-
       loja_raw = limpar_texto(row[col_loja]) if col_loja else ""
       mp_padrao = mapear_marketplace_octadesk(loja_raw)
       assunto_raw = limpar_texto(row[col_assunto]) if col_assunto else ""
       titulo_nome = extrair_nome_assunto(assunto_raw)
       numero_val = limpar_identificador(row[col_numero]) if col_numero else ""
       pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
+
+      if numero_val and pedido_val:
+        registros_todos_tickets.append({
+            "numero": numero_val,
+            "pedido": pedido_val,
+            "grupo": grupo_val,
+            "assunto_completo": assunto_raw,
+            "titulo": titulo_nome,
+            "data_criacao": (
+                limpar_texto(row[col_data_criacao]) if col_data_criacao else ""
+            ),
+        })
+
+      if not is_devolucao and not is_sac and not is_envio:
+        continue
 
       item = {
           "numero": numero_val,
@@ -324,10 +337,10 @@ def processar_octadesk():
       if is_envio:
         registros_envio.append(item)
 
-    return registros_devolucao, registros_sac, registros_envio
+    return registros_devolucao, registros_sac, registros_envio, registros_todos_tickets
   except Exception as e:
     print(f"Aviso ao ler planilha OctaDesk: {e}")
-    return [], [], []
+    return [], [], [], []
 
 
 def carregar_historico_notas_page(caminho_json=OUTPUT_JSON):
@@ -1416,7 +1429,7 @@ if __name__ == "__main__":
   amz_data = processar_amazon()
   aval_amz_data = processar_avaliacoes_amazon()
   via_data = processar_via()
-  octadesk_dev_data, octadesk_sac_data, octadesk_envio_data = processar_octadesk()
+  octadesk_dev_data, octadesk_sac_data, octadesk_envio_data, octadesk_todos_tickets_data = processar_octadesk()
   tratativas_clientes_data, notion_trats_atrasos_data = process_notion_trats()
 
   output = {
@@ -1428,6 +1441,7 @@ if __name__ == "__main__":
       "octadesk_devolucao": octadesk_dev_data,
       "octadesk_sac": octadesk_sac_data,
       "octadesk_envio_produto": octadesk_envio_data,
+      "octadesk_todos_tickets": octadesk_todos_tickets_data,
       "tratativas_clientes": tratativas_clientes_data,
       "notion_trats_atrasos": notion_trats_atrasos_data,
   }
