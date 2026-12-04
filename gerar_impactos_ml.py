@@ -904,22 +904,89 @@ def mapear_marketplace_tratativas(valor_mp):
   return "OUTROS"
 
 
+def classificar_descricao_falha_entrega(descricao):
+  norm = remover_acentos(descricao)
+  if not norm:
+    return "Outros"
+
+  # 1. Recusa do Cliente
+  termos_recusa = [
+      "RECUSA",
+      "RECUSOU",
+      "RECUSADO",
+      "NAO QUIS RECEBER",
+      "DESISTIU DA COMPRA",
+      "DEVOLUCAO SOLICITADA PELO CLIENTE",
+      "CLIENTE REJEITOU",
+      "REJEITADO PELO DESTINATARIO",
+  ]
+  if any(t in norm for t in termos_recusa):
+    return "Recusa do Cliente"
+
+  # 2. Cliente Ausente
+  termos_ausente = [
+      "AUSENTE",
+      "DESTINATARIO AUSENTE",
+      "CLIENTE AUSENTE",
+      "NAO HAVIA NINGUEM",
+      "NINGUEM PARA RECEBER",
+      "FECHADO",
+      "ESTABELECIMENTO FECHADO",
+      "LOCAL FECHADO",
+      "CARTEIRO NAO ATENDIDO",
+      "NAO ATENDIDO",
+      "TENTATIVA DE ENTREGA",
+  ]
+  if any(t in norm for t in termos_ausente):
+    return "Cliente Ausente"
+
+  # 3. Contato ou Endereço
+  termos_endereco_contato = [
+      "ENDERECO",
+      "LOGRADOURO",
+      "NUMERO INEXISTENTE",
+      "NUMERACAO IRREGULAR",
+      "INSUFICIENTE",
+      "INCOMPLETO",
+      "INCORRETO",
+      "NAO LOCALIZADO",
+      "NAO ENCONTRADO",
+      "DESCONHECIDO NO LOCAL",
+      "MUDOU-SE",
+      "MUDOU SE",
+      "CEP",
+      "COMPLEMENTO",
+      "PONTO DE REFERENCIA",
+      "DADOS DE CONTATO",
+      "TELEFONE",
+      "CONTATO",
+      "AREA DE RISCO",
+      "ZONA RURAL",
+      "DIFICIL ACESSO",
+  ]
+  if any(t in norm for t in termos_endereco_contato):
+    return "Contato ou Endereço"
+
+  # 4. Outros (ex.: chuva, bloqueio policial, avaria, extravio, etc.)
+  return "Outros"
+
+
 def mapear_acao_tratativas(valor_acao):
   norm = remover_acentos(valor_acao)
   if not norm:
-    return "OUTROS"
+    return ""
+  if norm == "SAC" or "CONTATO FEITO PELO SAC" in norm or "CONTATO SAC" in norm:
+    return "SAC"
+  if norm in ["ATENDIDO", "ATENDIDA", "ATENDIDOS", "ATENDIDAS"] or "FINALIZADO" in norm:
+    return "ATENDIDO"
   if "PRIMEIRO CONTATO" in norm:
     return "PRIMEIRO CONTATO"
-  if "CONTATO FEITO PELO SAC" in norm or "CONTATO SAC" in norm:
-    return "CONTATO FEITO PELO SAC"
   if (
       "DADOS ENVIADOS PARA A TRANSPORTADORA" in norm
       or "DADOS ENVIADOS PARA TRANSPORTADORA" in norm
       or "ENVIADO TRANSPORTADORA" in norm
   ):
     return "DADOS ENVIADOS PARA A TRANSPORTADORA"
-  if "FINALIZADO" in norm:
-    return "FINALIZADO"
   return valor_acao.strip()
 
 
@@ -972,16 +1039,26 @@ def processar_tratativas_clientes():
           "OBSERVAÇÃO",
       ],
   )
+  col_status = encontrar_coluna_exata(
+      df,
+      ["STATUS", "SITUACAO", "SITUAÇÃO"],
+      excluir_substrings=["DATA"],
+  )
   col_acao = encontrar_coluna_exata(
       df,
       ["ACAO", "AÇÃO", "ETAPA"],
+      excluir_substrings=["DATA"],
   )
-  if not col_acao:
-    col_acao = encontrar_coluna_exata(
-        df,
-        ["ACAO", "AÇÃO", "STATUS", "ETAPA", "SITUACAO", "SITUAÇÃO"],
-        excluir_substrings=["DATA"],
-    )
+  col_classificacao = encontrar_coluna_exata(
+      df,
+      [
+          "CLASSIFICACAO",
+          "CLASSIFICAÇÃO",
+          "CATEGORIA",
+          "MOTIVO CLASSIFICACAO",
+          "MOTIVO CLASSIFICAÇÃO",
+      ],
+  )
   col_marketplace = encontrar_coluna_exata(
       df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
   )
@@ -1015,7 +1092,12 @@ def processar_tratativas_clientes():
     )
     nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
     descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
+    status_raw = limpar_texto(row[col_status]) if col_status else ""
+    status_norm = remover_acentos(status_raw)
     acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
+    classificacao_raw = (
+        limpar_texto(row[col_classificacao]) if col_classificacao else ""
+    )
     mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
     data_mudanca_val = (
         limpar_texto(row[col_data_mudanca]) if col_data_mudanca else ""
@@ -1027,6 +1109,11 @@ def processar_tratativas_clientes():
 
     mp_padrao = mapear_marketplace_tratativas(mp_raw)
     acao_padrao = mapear_acao_tratativas(acao_raw)
+    classificacao_final = (
+        classificacao_raw
+        if classificacao_raw
+        else classificar_descricao_falha_entrega(descricao_val)
+    )
 
     registros.append({
         "pedido": pedido_val,
@@ -1034,8 +1121,12 @@ def processar_tratativas_clientes():
         "transportadora": transp_val,
         "nf": nf_val,
         "descricao": descricao_val,
+        "status_raw": status_raw,
+        "status": status_norm,
         "acao_raw": acao_raw,
         "acao": acao_padrao,
+        "classificacao_raw": classificacao_raw,
+        "classificacao": classificacao_final,
         "marketplace_raw": mp_raw,
         "marketplace": mp_padrao,
         "data_mudanca": data_mudanca_val,
