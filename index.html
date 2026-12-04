@@ -95,7 +95,7 @@
     .rg-metric-val { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.4px; white-space: nowrap; flex-shrink: 0; }
 
     /* METRICS CARDS */
-    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px; margin-bottom: 24px; }
     .metric-card { background: var(--bg-card); padding: 18px 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
     .metric-card h3 { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.4px; }
     .metric-card .val { font-size: 1.75rem; font-weight: 800; }
@@ -139,6 +139,94 @@
     th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: middle; word-wrap: break-word; }
     th { background: #f8fafc; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 0.72rem; }
     tr:hover { background: #f8fafc; }
+
+    /* DESTAQUE LINHA TRATADA SAC (FALHAS DE ENTREGAS) */
+    tr.row-sac-tratado { background-color: #f0fdf4; }
+    tr.row-sac-tratado:hover { background-color: #dcfce7; }
+
+    .sac-checkbox-label {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sac-checkbox-input {
+      width: 18px;
+      height: 18px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+    .sac-status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .sac-status-pill.tratado {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .sac-status-pill.pendente {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+    .sac-detalhe-data {
+      font-size: 0.66rem;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* SINCRONIZAÇÃO & TOAST (INTEGRADO DO INDEX 2_2) */
+    .sync-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+    }
+    .sync-badge-pill.loading { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    .sync-badge-pill.success { background: #f0fdf4; color: #15803d; border-color: #86efac; }
+    .sync-badge-pill.error { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .btn-sync-refresh {
+      padding: 7px 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-sync-refresh:hover { background: #1d4ed8; }
+
+    .toast-notificacao {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+    .toast-notificacao.error { background: #dc2626; }
 
     /* DESTAQUE COLUNA NOVA PREVISÃO (ATRASOS) */
     th.col-nova-prev-highlight {
@@ -199,7 +287,7 @@
       color: #15803d;
       border: 1px solid #86efac;
     }
-        .id-email-bell-btn {
+    .id-email-bell-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1836,6 +1924,15 @@
         <div style="display:flex; align-items:center; gap:12px;">
           <h1>Ocorrências de Entregas &mdash; Falhas de Entregas</h1>
         </div>
+        <div class="filter-controls-group">
+          <span id="syncStatusBadgeTrat" class="sync-badge-pill success">
+            <span class="sync-dot"></span>
+            <span>Sincronizado (Notas_Painel)</span>
+          </span>
+          <button type="button" class="btn-sync-refresh" onclick="recarregarNotasPainelTratativas()" title="Sincronizar Soluções e Status SAC com Notas_Painel">
+            🔄 Atualizar Dados
+          </button>
+        </div>
       </div>
 
       <div class="metrics-grid">
@@ -1854,6 +1951,18 @@
         <div class="metric-card">
           <h3>Atendidos</h3>
           <div class="val val-success" id="trat-atendidos">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Com Solução Registrada</h3>
+          <div class="val val-success" id="trat-com-solucao">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Visto / Tratado SAC</h3>
+          <div class="val" id="trat-visto-sac" style="color: var(--primary);">0</div>
+        </div>
+        <div class="metric-card">
+          <h3>Pendentes SAC</h3>
+          <div class="val val-warning" id="trat-pendentes-sac">0</div>
         </div>
       </div>
 
@@ -1891,8 +2000,13 @@
       <div class="table-toolbar">
         <div class="search-box-wrapper">
           <span class="search-icon-inside">🔍</span>
-          <input type="text" id="search-trat-unificado" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF, Classificação ou Descrição..." oninput="renderTratativasTable()">
+          <input type="text" id="search-trat-unificado" class="search-input" placeholder="Pesquisar por Pedido, Comprador, Transportadora, NF, Classificação, Descrição ou Solução..." oninput="renderTratativasTable()">
         </div>
+        <select id="filter-status-sac-trat" class="select-filter" onchange="renderTratativasTable()">
+          <option value="TODOS">Todos os Status SAC</option>
+          <option value="PENDENTE">Apenas Pendentes SAC</option>
+          <option value="TRATADO">Apenas Tratados SAC</option>
+        </select>
         <select id="filter-classificacao-trat-unificado" class="select-filter" onchange="renderTratativasTable()">
           <option value="TODAS">Todas as Classificações</option>
           <option value="Contato ou Endereço">Contato ou Endereço</option>
@@ -1908,12 +2022,14 @@
       <table id="tabela-trat-unificado">
         <thead>
           <tr>
-            <th style="width:15%">Pedido</th>
-            <th style="width:17%">Comprador</th>
-            <th style="width:15%">Transportadora</th>
-            <th style="width:11%">Nota Fiscal</th>
-            <th style="width:27%">Classificação / Descrição</th>
-            <th style="width:15%">Ação Rápida</th>
+            <th style="width:13%">Pedido</th>
+            <th style="width:14%">Comprador</th>
+            <th style="width:12%">Transportadora</th>
+            <th style="width:9%">Nota Fiscal</th>
+            <th style="width:18%">Classificação / Descrição</th>
+            <th style="width:15%">Solução / Nota Operacional</th>
+            <th style="width:9%; text-align:center;">Visto SAC</th>
+            <th style="width:10%">Ação Rápida</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -2032,12 +2148,19 @@
 
   </main>
 
+  <!-- Toast de Notificação (Integrado do Index 2_2) -->
+  <div id="toastNotificacao" class="toast-notificacao"></div>
+
   <script>
     Chart.register(ChartDataLabels);
 
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweCxSjRp2L2Vgx8fWCkmMs5GptsHmEU8-3LGRr1GrY-zSOPDpj7xxiVaJN2mQtVAC3/exec";
     const TRATATIVAS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqGjoPZQUYQhb_r2OyLqMwcnw_vws7L6HUOZ9pRrgn3hn64QNxsJRvPKoyS-5N8ZIm/exec";
     const NOTAS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1103009754&single=true&output=csv";
+
+    // Prefixos padronizados do Index 2_2 armazenados na coluna A ("pedido") da aba Notas_Painel
+    const PREFIXO_SOLUCAO = "FALHA_ENTREGA_SOLUCAO::";
+    const PREFIXO_SAC_TRATADO = "FALHA_ENTREGA_SAC_TRATADO::";
 
     const SHEET_CSV_URLS = {
       ML: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1773072804&single=true&output=csv",
@@ -2056,6 +2179,25 @@
     const MAGALU_LOGO_URL = 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png';
 
     let sharedNotesMap = {};
+
+    function exibirToast(mensagem, isErro = false) {
+      const toast = document.getElementById("toastNotificacao");
+      if (!toast) return;
+      toast.textContent = mensagem;
+      toast.className = `toast-notificacao ${isErro ? "error" : ""}`;
+      toast.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 3200);
+    }
+
+    function atualizarBadgeStatusTrat(texto, tipo = "success") {
+      const badge = document.getElementById("syncStatusBadgeTrat");
+      if (!badge) return;
+      badge.className = `sync-badge-pill ${tipo}`;
+      badge.innerHTML = `<span class="sync-dot"></span><span>${escapeHtmlText(texto)}</span>`;
+    }
 
     function normalizeText(str) {
       if (!str) return '';
@@ -3594,7 +3736,7 @@
         const classificacaoRaw = cellText(row, colClassificacao);
         const classificacaoFinal = classificacaoRaw || classificarDescricaoFalhaEntregaJS(descricaoVal);
 
-        if (pedidoVal || compradorVal || descricaoVal) {
+        if ((pedidoVal || compradorVal || descricaoVal) && statusNorm === 'PROBLEMA') {
           tratativas.push({
             pedido: pedidoVal,
             comprador: compradorVal,
@@ -4435,9 +4577,13 @@
       tbody.innerHTML = '';
 
       const searchVal = normalizeText(document.getElementById('search-consulta-aval')?.value || '');
-      const filterEstrelas = document.getElementById('filter-estrelas-consulta-aval')?.value || 'TODAS';
+      const estrelaFilter = document.getElementById('filter-estrelas-consulta-aval')?.value || 'TODAS';
 
       let list = [...currentFilteredAval];
+
+      if (estrelaFilter !== 'TODAS') {
+        list = list.filter(r => formatEstrelaLabel(r.estrelas) === estrelaFilter);
+      }
 
       if (searchVal) {
         list = list.filter(r =>
@@ -4445,12 +4591,9 @@
           normalizeText(r.comentario).includes(searchVal)
         );
       }
-      if (filterEstrelas !== 'TODAS') {
-        list = list.filter(r => formatEstrelaLabel(r.estrelas) === filterEstrelas);
-      }
 
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhuma avaliação encontrada com os filtros aplicados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhuma avaliação encontrada.</td></tr>';
         return;
       }
 
@@ -4459,8 +4602,7 @@
         const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
         const savedNote = getOrderNote(orderId);
         const statusId = `note-status-aval-${idx}`;
-        const notaFormatada = formatEstrelaLabel(r.estrelas);
-        const notaBadge = r.estrelas ? `<span class="badge-star">${notaFormatada}</span>` : '-';
+        const notaLabel = formatEstrelaLabel(r.estrelas);
 
         tbody.innerHTML += `<tr>
           <td>
@@ -4469,403 +4611,17 @@
               <span>${orderId}</span>
             </a>
           </td>
-          <td>${notaBadge}</td>
+          <td><span class="badge-star">${notaLabel}</span></td>
           <td>${r.comentario || '<span class="no-comments">Sem comentário</span>'}</td>
           <td>${r.resposta || '<span class="no-comments">Sem resposta</span>'}</td>
           <td>${r.data || '-'}</td>
           <td>
             <div class="note-box-wrapper">
-              <textarea class="note-textarea" placeholder="Digite uma nota visível para todos..." onchange="saveOrderNote('${orderId}', this.value, '${statusId}')">${savedNote}</textarea>
+              <textarea class="note-textarea" placeholder="Escreva uma nota compartilhada para este pedido..." onchange="saveOrderNote('${orderId}', this.value, '${statusId}')">${savedNote}</textarea>
               <span id="${statusId}" class="note-status"></span>
             </div>
           </td>
         </tr>`;
-      });
-    }
-
-    // ================= RENDERIZADOR AMAZON A-Z =================
-    function renderAMZ() {
-      const days = parseInt(document.getElementById('filter-dias-amz')?.value || '0');
-      const compDaysVal = document.getElementById('filter-comparativo-amz')?.value || 'NONE';
-
-      let baseTotalList = getDatasetByPeriod(rawDataAMZ, days);
-      let dataset = getDatasetByPeriod(rawDataAMZ, days);
-
-      if (escopoAMZ === 'afetando') dataset = dataset.filter(r => r.is_afetando);
-      currentFilteredAMZ = dataset;
-
-      const totalAfet = baseTotalList.filter(r => r.is_afetando).length;
-      const totalRemov = baseTotalList.filter(r => normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA')).length;
-      const totalPrem = baseTotalList.filter(r => normalizeText(r.impacto).includes('CHAMADO PREMIUM')).length;
-      const totalAnalise = baseTotalList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
-
-      document.getElementById('total-afetando-amz').innerText = totalAfet;
-      document.getElementById('total-removidos-amz').innerText = totalRemov;
-      document.getElementById('total-premium-amz').innerText = totalPrem;
-      document.getElementById('total-analise-amz').innerText = totalAnalise;
-
-      if (compDaysVal !== 'NONE') {
-        const compDays = parseInt(compDaysVal);
-        const currentCompList = getComparisonWindowData(rawDataAMZ, compDays, false);
-        const prevCompList = getComparisonWindowData(rawDataAMZ, compDays, true);
-
-        currentCurrCompAMZ = escopoAMZ === 'afetando' ? currentCompList.filter(r => r.is_afetando) : currentCompList;
-        currentPrevCompAMZ = escopoAMZ === 'afetando' ? prevCompList.filter(r => r.is_afetando) : prevCompList;
-
-        const cAfet = currentCompList.filter(r => r.is_afetando).length;
-        const pAfet = prevCompList.filter(r => r.is_afetando).length;
-
-        const cRem = currentCompList.filter(r => normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA')).length;
-        const pRem = prevCompList.filter(r => normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA')).length;
-
-        const cPrem = currentCompList.filter(r => normalizeText(r.impacto).includes('CHAMADO PREMIUM')).length;
-        const pPrem = prevCompList.filter(r => normalizeText(r.impacto).includes('CHAMADO PREMIUM')).length;
-
-        const cAnalise = currentCompList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
-        const pAnalise = prevCompList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
-
-        generateComparisonBadge('comp-afetando-amz', cAfet, pAfet, compDays);
-        generateComparisonBadge('comp-removidos-amz', cRem, pRem, compDays);
-        generateComparisonBadge('comp-premium-amz', cPrem, pPrem, compDays);
-        generateComparisonBadge('comp-analise-amz', cAnalise, pAnalise, compDays);
-      } else {
-        currentCurrCompAMZ = [];
-        currentPrevCompAMZ = [];
-        ['comp-afetando-amz', 'comp-removidos-amz', 'comp-premium-amz', 'comp-analise-amz'].forEach(id => {
-          document.getElementById(id).innerHTML = '';
-        });
-      }
-
-      renderTabPremiumAMZ();
-      renderTabRepassesAMZ();
-      renderTabConsultaAMZ();
-      renderTabTranspAMZ(dataset);
-      renderTabSkusAMZ_Current();
-      renderTabMotivosAMZ(dataset);
-    }
-
-    function renderTabPremiumAMZ() {
-      const tbodyPrem = document.querySelector('#tabela-premium-amz tbody');
-      tbodyPrem.innerHTML = '';
-
-      const query = normalizeText(document.getElementById('search-premium-input')?.value || '');
-      let listPrem = currentFilteredAMZ.filter(r => normalizeText(r.impacto).includes('CHAMADO PREMIUM'));
-      listPrem.sort((a, b) => (parseDateToTimestamp(b.data_reivindicacao) || 0) - (parseDateToTimestamp(a.data_reivindicacao) || 0));
-
-      if (query) {
-        listPrem = listPrem.filter(r =>
-          normalizeText(getPedidoId(r)).includes(query) ||
-          normalizeText(r.reembolso).includes(query) ||
-          normalizeText(r.valor).includes(query)
-        );
-      }
-
-      if (!listPrem.length) {
-        tbodyPrem.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado com os filtros aplicados.</td></tr>';
-        return;
-      }
-
-      listPrem.forEach(r => {
-        const orderId = getPedidoId(r) || '-';
-        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
-        const valorDisplay = r.reembolso && r.reembolso !== '-' ? r.reembolso : (r.valor || '-');
-
-        tbodyPrem.innerHTML += `<tr>
-          <td>
-            <a href="${linkOrder}" target="_blank" class="order-link-box">
-              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
-              <span>${orderId}</span>
-            </a>
-          </td>
-          <td>${r.data_solicitacao || '-'}</td>
-          <td><strong>${r.data_reivindicacao || '-'}</strong></td>
-          <td><strong>${valorDisplay}</strong></td>
-          <td>${r.motivo || '-'}</td>
-          <td>${r.transportadora || '-'}</td>
-        </tr>`;
-      });
-    }
-
-    function renderTabRepassesAMZ() {
-      const tbodyRep = document.querySelector('#tabela-repasses-amz tbody');
-      tbodyRep.innerHTML = '';
-
-      const query = normalizeText(document.getElementById('search-repasses-input')?.value || '');
-      const filterRes = document.getElementById('filter-resultado-repasses')?.value || 'TODOS';
-
-      let listRep = currentFilteredAMZ.filter(r => r.valor && r.valor.trim() !== '' && r.valor !== '-');
-
-      if (filterRes !== 'TODOS') {
-        listRep = listRep.filter(r => normalizeText(r.valor).includes(filterRes));
-      }
-
-      if (query) {
-        listRep = listRep.filter(r =>
-          normalizeText(getPedidoId(r)).includes(query) ||
-          normalizeText(r.valor).includes(query) ||
-          normalizeText(r.reembolso).includes(query)
-        );
-      }
-
-      if (!listRep.length) {
-        tbodyRep.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado com os filtros aplicados.</td></tr>';
-        return;
-      }
-
-      listRep.forEach(r => {
-        const orderId = getPedidoId(r) || '-';
-        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
-
-        tbodyRep.innerHTML += `<tr>
-          <td>
-            <a href="${linkOrder}" target="_blank" class="order-link-box">
-              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
-              <span>${orderId}</span>
-            </a>
-          </td>
-          <td><strong>${r.valor || '-'}</strong></td>
-          <td><strong>${r.reembolso || '-'}</strong></td>
-        </tr>`;
-      });
-    }
-
-    function renderTabConsultaAMZ() {
-      const tbody = document.querySelector('#tabela-consulta-amz tbody');
-      tbody.innerHTML = '';
-
-      const searchVal = normalizeText(document.getElementById('search-consulta-amz')?.value || '');
-      const filterTransp = document.getElementById('filter-transp-consulta-amz')?.value || 'TODAS';
-      const filterMotivo = document.getElementById('filter-motivo-consulta-amz')?.value || 'TODOS';
-
-      let list = [...currentFilteredAMZ];
-
-      if (searchVal) {
-        list = list.filter(r => normalizeText(getPedidoId(r)).includes(searchVal));
-      }
-      if (filterTransp !== 'TODAS') {
-        list = list.filter(r => r.transportadora === filterTransp);
-      }
-      if (filterMotivo !== 'TODOS') {
-        list = list.filter(r => r.motivo === filterMotivo);
-      }
-
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado com os filtros aplicados.</td></tr>';
-        return;
-      }
-
-      list.forEach((r, idx) => {
-        const orderId = getPedidoId(r) || '-';
-        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
-        const savedNote = getOrderNote(orderId);
-        const statusId = `note-status-amz-${idx}`;
-
-        tbody.innerHTML += `<tr>
-          <td>
-            <a href="${linkOrder}" target="_blank" class="order-link-box">
-              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
-              <span>${orderId}</span>
-            </a>
-          </td>
-          <td>${r.produto || '-'}</td>
-          <td>${r.motivo || '-'}</td>
-          <td><strong>${r.transportadora || '-'}</strong></td>
-          <td>
-            <div class="note-box-wrapper">
-              <textarea class="note-textarea" placeholder="Digite uma nota visível para todos..." onchange="saveOrderNote('${orderId}', this.value, '${statusId}')">${savedNote}</textarea>
-              <span id="${statusId}" class="note-status"></span>
-            </div>
-          </td>
-        </tr>`;
-      });
-    }
-
-    function renderTabTranspAMZ(dataset) {
-      const mapTranspCurr = {};
-      currentCurrCompAMZ.forEach(r => {
-        const t = r.transportadora || 'NÃO INFORMADO';
-        mapTranspCurr[t] = (mapTranspCurr[t] || 0) + 1;
-      });
-
-      const mapTranspPrev = {};
-      currentPrevCompAMZ.forEach(r => {
-        const t = r.transportadora || 'NÃO INFORMADO';
-        mapTranspPrev[t] = (mapTranspPrev[t] || 0) + 1;
-      });
-
-      const mapTransp = {};
-      dataset.forEach(r => {
-        const t = r.transportadora || 'NÃO INFORMADO';
-        if(!mapTransp[t]) mapTransp[t] = { transportadora: t, qtd: 0, rankingMotivos: {}, registros: [] };
-        mapTransp[t].qtd++;
-        const mot = r.motivo || 'OUTROS';
-        mapTransp[t].rankingMotivos[mot] = (mapTransp[t].rankingMotivos[mot] || 0) + 1;
-        mapTransp[t].registros.push(r);
-      });
-
-      const list = Object.values(mapTransp).sort((a, b) => b.qtd - a.qtd);
-      if(chartTranspAMZObj) chartTranspAMZObj.destroy();
-      chartTranspAMZObj = new Chart(document.getElementById('chartTranspAMZ'), {
-        type: 'bar',
-        data: { labels: list.map(i => i.transportadora), datasets: [{ data: list.map(i => i.qtd), backgroundColor: '#10b981', borderRadius: 4 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', font: { weight: 'bold' } } } }
-      });
-
-      const tbody = document.querySelector('#tabela-transp-amz tbody');
-      tbody.innerHTML = '';
-      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
-
-      list.forEach((item, idx) => {
-        const selectedMotivo = activePillFiltersAMZTransp[idx];
-
-        const rankingHtml = '<div class="ranking-container">' + Object.entries(item.rankingMotivos).map(([mot, count]) => {
-          const isActive = selectedMotivo === mot ? 'active' : '';
-          return `<span class="ranking-pill ${isActive}" onclick="togglePillFilter(activePillFiltersAMZTransp, ${idx}, '${mot.replace(/'/g, "\\'")}', () => renderTabTranspAMZ(currentFilteredAMZ))">${mot}: <strong>${count}</strong></span>`;
-        }).join('') + '</div>';
-
-        let comsRegistros = item.registros;
-        if (selectedMotivo) {
-          comsRegistros = comsRegistros.filter(r => (r.motivo || 'OUTROS') === selectedMotivo);
-        }
-        const coms = comsRegistros.map(r => r.comentario).filter(isComentarioValido);
-
-        let filterTagHtml = '';
-        if (selectedMotivo) {
-          filterTagHtml = `<div class="comments-filter-tag">Filtrado por: ${selectedMotivo} <span onclick="togglePillFilter(activePillFiltersAMZTransp, ${idx}, '${selectedMotivo.replace(/'/g, "\\'")}', () => renderTabTranspAMZ(currentFilteredAMZ))">✕</span></div>`;
-        }
-
-        const comHtml = coms.length
-          ? `<div class="comments-wrapper">${filterTagHtml}<div class="comments-scroll-box">${coms.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div></div>`
-          : `<div class="comments-wrapper">${filterTagHtml}<span class="no-comments">Sem observações${selectedMotivo ? ' para este motivo' : ''}</span></div>`;
-
-        const currQtd = mapTranspCurr[item.transportadora] || 0;
-        const prevQtd = mapTranspPrev[item.transportadora] || 0;
-        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
-
-        tbody.innerHTML += `<tr><td><strong>${item.transportadora}</strong></td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${rankingHtml}</td><td>${comHtml}</td></tr>`;
-      });
-    }
-
-    function renderTabSkusAMZ_Current() {
-      const marcaFilter = document.getElementById('filter-marca-skus-amz')?.value || 'TODAS';
-      let dataset = [...currentFilteredAMZ];
-      let currDataset = [...currentCurrCompAMZ];
-      let prevDataset = [...currentPrevCompAMZ];
-
-      if(marcaFilter !== 'TODAS') {
-        dataset = dataset.filter(r => r.marca === marcaFilter);
-        currDataset = currDataset.filter(r => r.marca === marcaFilter);
-        prevDataset = prevDataset.filter(r => r.marca === marcaFilter);
-      }
-
-      const mapSkusCurr = {};
-      currDataset.forEach(r => {
-        const key = `${r.sku}||${r.produto}||${r.marca}`;
-        mapSkusCurr[key] = (mapSkusCurr[key] || 0) + 1;
-      });
-
-      const mapSkusPrev = {};
-      prevDataset.forEach(r => {
-        const key = `${r.sku}||${r.produto}||${r.marca}`;
-        mapSkusPrev[key] = (mapSkusPrev[key] || 0) + 1;
-      });
-
-      const mapSkus = {};
-      dataset.forEach(r => {
-        const key = `${r.sku}||${r.produto}||${r.marca}`;
-        if(!mapSkus[key]) mapSkus[key] = { key, sku: r.sku || 'N/A', marca: r.marca || 'OUTROS', produto: r.produto || '-', qtd: 0, comentarios: [] };
-        mapSkus[key].qtd++;
-        if(isComentarioValido(r.comentario)) mapSkus[key].comentarios.push(r.comentario);
-      });
-
-      const listSkus = Object.values(mapSkus).sort((a, b) => b.qtd - a.qtd);
-      const labels = listSkus.slice(0, 15).map(i => `${i.sku} - ${i.produto}`.substring(0, 35) + '...');
-      const values = listSkus.slice(0, 15).map(i => i.qtd);
-
-      if(chartSkusAMZObj) chartSkusAMZObj.destroy();
-      chartSkusAMZObj = new Chart(document.getElementById('chartSkusAMZ'), {
-        type: 'bar',
-        data: { labels, datasets: [{ data: values, backgroundColor: '#10b981', borderRadius: 4 }] },
-        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'right', font: { weight: 'bold' } } } }
-      });
-
-      const tbodySkus = document.querySelector('#tabela-skus-amz tbody');
-      tbodySkus.innerHTML = '';
-      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
-
-      listSkus.forEach(item => {
-        const comHtml = item.comentarios.length ? `<div class="comments-scroll-box">${item.comentarios.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div>` : '<span class="no-comments">Sem observações</span>';
-        const currQtd = mapSkusCurr[item.key] || 0;
-        const prevQtd = mapSkusPrev[item.key] || 0;
-        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
-
-        tbodySkus.innerHTML += `<tr><td><strong>${item.sku}</strong></td><td><span class="badge-count">${item.marca}</span></td><td>${item.produto}</td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${comHtml}</td></tr>`;
-      });
-    }
-
-    function renderTabMotivosAMZ(dataset) {
-      const mapMotivosCurr = {};
-      currentCurrCompAMZ.forEach(r => {
-        const m = r.motivo || 'OUTROS';
-        mapMotivosCurr[m] = (mapMotivosCurr[m] || 0) + 1;
-      });
-
-      const mapMotivosPrev = {};
-      currentPrevCompAMZ.forEach(r => {
-        const m = r.motivo || 'OUTROS';
-        mapMotivosPrev[m] = (mapMotivosPrev[m] || 0) + 1;
-      });
-
-      const mapMotivos = {};
-      dataset.forEach(r => {
-        const m = r.motivo || 'OUTROS';
-        if(!mapMotivos[m]) mapMotivos[m] = { motivo: m, qtd: 0, rankingTransp: {}, registros: [] };
-        mapMotivos[m].qtd++;
-        const t = r.transportadora || 'NÃO INFORMADO';
-        mapMotivos[m].rankingTransp[t] = (mapMotivos[m].rankingTransp[t] || 0) + 1;
-        mapMotivos[m].registros.push(r);
-      });
-
-      const list = Object.values(mapMotivos).sort((a, b) => b.qtd - a.qtd);
-      if(chartMotivosAMZObj) chartMotivosAMZObj.destroy();
-      chartMotivosAMZObj = new Chart(document.getElementById('chartMotivosAMZ'), {
-        type: 'doughnut',
-        data: { labels: list.map(i => i.motivo), datasets: [{ data: list.map(i => i.qtd), backgroundColor: ['#10b981', '#ef4444', '#f59e0b', '#3b82f6', '#8b5cf6', '#ec4899', '#14b8a6'] }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' }, datalabels: { color: '#fff', font: { weight: 'bold' } } } }
-      });
-
-      const tbody = document.querySelector('#tabela-motivos-amz tbody');
-      tbody.innerHTML = '';
-      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
-
-      list.forEach((item, idx) => {
-        const selectedTransp = activePillFiltersAMZMotivos[idx];
-
-        const rankingHtml = '<div class="ranking-container">' + Object.entries(item.rankingTransp).map(([transp, count]) => {
-          const isActive = selectedTransp === transp ? 'active' : '';
-          return `<span class="ranking-pill ${isActive}" onclick="togglePillFilter(activePillFiltersAMZMotivos, ${idx}, '${transp.replace(/'/g, "\\'")}', () => renderTabMotivosAMZ(currentFilteredAMZ))">${transp}: <strong>${count}</strong></span>`;
-        }).join('') + '</div>';
-
-        let comsRegistros = item.registros;
-        if (selectedTransp) {
-          comsRegistros = comsRegistros.filter(r => (r.transportadora || 'NÃO INFORMADO') === selectedTransp);
-        }
-        const coms = comsRegistros.map(r => r.comentario).filter(isComentarioValido);
-
-        let filterTagHtml = '';
-        if (selectedTransp) {
-          filterTagHtml = `<div class="comments-filter-tag">Filtrado por: ${selectedTransp} <span onclick="togglePillFilter(activePillFiltersAMZMotivos, ${idx}, '${selectedTransp.replace(/'/g, "\\'")}', () => renderTabMotivosAMZ(currentFilteredAMZ))">✕</span></div>`;
-        }
-
-        const comHtml = coms.length
-          ? `<div class="comments-wrapper">${filterTagHtml}<div class="comments-scroll-box">${coms.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div></div>`
-          : `<div class="comments-wrapper">${filterTagHtml}<span class="no-comments">Sem observações${selectedTransp ? ' para esta transportadora' : ''}</span></div>`;
-
-        const currQtd = mapMotivosCurr[item.motivo] || 0;
-        const prevQtd = mapMotivosPrev[item.motivo] || 0;
-        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
-
-        tbody.innerHTML += `<tr><td><strong>${item.motivo}</strong></td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${rankingHtml}</td><td>${comHtml}</td></tr>`;
       });
     }
 
@@ -4877,12 +4633,14 @@
       let baseTotalList = getDatasetByPeriod(rawDataML, days);
       let dataset = getDatasetByPeriod(rawDataML, days);
 
-      if (escopoML === 'afetando') dataset = dataset.filter(r => r.is_afetando);
+      if(escopoML === 'afetando') {
+        dataset = dataset.filter(r => r.is_afetando);
+      }
       currentFilteredML = dataset;
 
       const totalAfetando = baseTotalList.filter(r => r.is_afetando).length;
-      const totalMediacao = baseTotalList.filter(r => r.is_valido && normalizeText(r.status) === 'EM MEDIACAO').length;
-      const totalRecusada = baseTotalList.filter(r => r.is_valido && normalizeText(r.status) === 'REVISAO RECUSADA').length;
+      const totalMediacao = baseTotalList.filter(r => r.is_valido && normalizeText(r.status).includes('MEDIACAO')).length;
+      const totalRecusada = baseTotalList.filter(r => r.is_valido && normalizeText(r.status).includes('RECUSADA')).length;
       const totalRemovido = baseTotalList.filter(r => r.is_valido && normalizeText(r.status).includes('REMOVIDO')).length;
 
       document.getElementById('total-afetando-ml').innerText = totalAfetando;
@@ -4901,11 +4659,11 @@
         const cAfet = currentCompList.filter(r => r.is_afetando).length;
         const pAfet = prevCompList.filter(r => r.is_afetando).length;
 
-        const cMed = currentCompList.filter(r => r.is_valido && normalizeText(r.status) === 'EM MEDIACAO').length;
-        const pMed = prevCompList.filter(r => r.is_valido && normalizeText(r.status) === 'EM MEDIACAO').length;
+        const cMed = currentCompList.filter(r => r.is_valido && normalizeText(r.status).includes('MEDIACAO')).length;
+        const pMed = prevCompList.filter(r => r.is_valido && normalizeText(r.status).includes('MEDIACAO')).length;
 
-        const cRec = currentCompList.filter(r => r.is_valido && normalizeText(r.status) === 'REVISAO RECUSADA').length;
-        const pRec = prevCompList.filter(r => r.is_valido && normalizeText(r.status) === 'REVISAO RECUSADA').length;
+        const cRec = currentCompList.filter(r => r.is_valido && normalizeText(r.status).includes('RECUSADA')).length;
+        const pRec = prevCompList.filter(r => r.is_valido && normalizeText(r.status).includes('RECUSADA')).length;
 
         const cRem = currentCompList.filter(r => r.is_valido && normalizeText(r.status).includes('REMOVIDO')).length;
         const pRem = prevCompList.filter(r => r.is_valido && normalizeText(r.status).includes('REMOVIDO')).length;
@@ -4926,68 +4684,6 @@
       renderTabSkusML_Current();
       renderTabMotivosML(dataset);
       renderTabConsultaML();
-    }
-
-    function renderTabConsultaML() {
-      const tbody = document.querySelector('#tabela-consulta-ml tbody');
-      tbody.innerHTML = '';
-
-      const searchVal = normalizeText(document.getElementById('search-consulta-ml')?.value || '');
-      const filterTransp = document.getElementById('filter-transp-consulta-ml')?.value || 'TODAS';
-      const filterMotivo = document.getElementById('filter-motivo-consulta-ml')?.value || 'TODOS';
-
-      let list = [...currentFilteredML];
-
-      if (searchVal) {
-        list = list.filter(r =>
-          normalizeText(getNVendaId(r)).includes(searchVal) ||
-          normalizeText(getPedidoId(r)).includes(searchVal)
-        );
-      }
-      if (filterTransp !== 'TODAS') {
-        list = list.filter(r => r.transportadora === filterTransp);
-      }
-      if (filterMotivo !== 'TODOS') {
-        list = list.filter(r => r.motivo === filterMotivo);
-      }
-
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado com os filtros aplicados.</td></tr>';
-        return;
-      }
-
-      list.forEach((r, idx) => {
-        const nVendaId = getNVendaId(r);
-        const pedidoId = getPedidoId(r);
-        const mainId = nVendaId || pedidoId || '-';
-        const linkVendaML = `https://vendedores.mercadolivre.com.br/vendas/${mainId}/detalhe`;
-        const savedNote = getOrderNote(mainId);
-        const statusId = `note-status-ml-${idx}`;
-
-        let subLabel = '';
-        if (nVendaId && pedidoId && nVendaId !== pedidoId) {
-          subLabel = `<span class="sub-id-label">Pedido: ${pedidoId}</span>`;
-        }
-
-        tbody.innerHTML += `<tr>
-          <td>
-            <a href="${linkVendaML}" target="_blank" class="order-link-box" title="Abrir venda ${mainId} no Mercado Livre">
-              <img src="${ML_LOGO_URL}" class="ml-logo-img" alt="Mercado Livre">
-              <span>${mainId}</span>
-            </a>
-            ${subLabel}
-          </td>
-          <td>${r.produto || '-'}</td>
-          <td>${r.motivo || '-'}</td>
-          <td><strong>${r.transportadora || '-'}</strong></td>
-          <td>
-            <div class="note-box-wrapper">
-              <textarea class="note-textarea" placeholder="Digite uma nota visível para todos..." onchange="saveOrderNote('${mainId}', this.value, '${statusId}')">${savedNote}</textarea>
-              <span id="${statusId}" class="note-status"></span>
-            </div>
-          </td>
-        </tr>`;
-      });
     }
 
     function renderTabTranspML(dataset) {
@@ -5012,12 +4708,10 @@
         mapTransp[t].rankingMotivos[mot] = (mapTransp[t].rankingMotivos[mot] || 0) + 1;
         mapTransp[t].registros.push(r);
       });
-
-      const list = Object.values(mapTransp).sort((a, b) => b.qtd - a.qtd);
+      const list = Object.values(mapTransp).sort((a,b) => b.qtd - a.qtd);
       if(chartTranspMLObj) chartTranspMLObj.destroy();
       chartTranspMLObj = new Chart(document.getElementById('chartTranspML'), {
-        type: 'bar',
-        data: { labels: list.map(i => i.transportadora), datasets: [{ data: list.map(i => i.qtd), backgroundColor: '#2563eb', borderRadius: 4 }] },
+        type: 'bar', data: { labels: list.map(i => i.transportadora), datasets: [{ data: list.map(i => i.qtd), backgroundColor: '#8b5cf6', borderRadius: 4 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', font: { weight: 'bold' } } } }
       });
 
@@ -5062,7 +4756,7 @@
       let currDataset = [...currentCurrCompML];
       let prevDataset = [...currentPrevCompML];
 
-      if(marcaFilter !== 'TODAS') {
+      if (marcaFilter !== 'TODAS') {
         dataset = dataset.filter(r => r.marca === marcaFilter);
         currDataset = currDataset.filter(r => r.marca === marcaFilter);
         prevDataset = prevDataset.filter(r => r.marca === marcaFilter);
@@ -5085,17 +4779,14 @@
         const key = `${r.sku}||${r.produto}||${r.marca}`;
         if(!mapSkus[key]) mapSkus[key] = { key, sku: r.sku || 'N/A', marca: r.marca || 'OUTROS', produto: r.produto || '-', qtd: 0, comentarios: [] };
         mapSkus[key].qtd++;
-        if(isComentarioValido(r.comentario)) mapSkus[key].comentarios.push(r.comentario);
+        if (isComentarioValido(r.comentario)) mapSkus[key].comentarios.push(r.comentario);
       });
-
-      const listSkus = Object.values(mapSkus).sort((a, b) => b.qtd - a.qtd);
+      const listSkus = Object.values(mapSkus).sort((a,b) => b.qtd - a.qtd);
       const labels = listSkus.slice(0, 15).map(i => `${i.sku} - ${i.produto}`.substring(0, 35) + '...');
       const values = listSkus.slice(0, 15).map(i => i.qtd);
-
       if(chartSkusMLObj) chartSkusMLObj.destroy();
       chartSkusMLObj = new Chart(document.getElementById('chartSkusML'), {
-        type: 'bar',
-        data: { labels, datasets: [{ data: values, backgroundColor: '#2563eb', borderRadius: 4 }] },
+        type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: '#2563eb', borderRadius: 4 }] },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'right', font: { weight: 'bold' } } } }
       });
 
@@ -5135,12 +4826,10 @@
         mapMotivos[m].rankingTransp[t] = (mapMotivos[m].rankingTransp[t] || 0) + 1;
         mapMotivos[m].registros.push(r);
       });
-
-      const list = Object.values(mapMotivos).sort((a, b) => b.qtd - a.qtd);
+      const list = Object.values(mapMotivos).sort((a,b) => b.qtd - a.qtd);
       if(chartMotivosMLObj) chartMotivosMLObj.destroy();
       chartMotivosMLObj = new Chart(document.getElementById('chartMotivosML'), {
-        type: 'doughnut',
-        data: { labels: list.map(i => i.motivo), datasets: [{ data: list.map(i => i.qtd), backgroundColor: ['#2563eb', '#ef4444', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#14b8a6'] }] },
+        type: 'doughnut', data: { labels: list.map(i => i.motivo), datasets: [{ data: list.map(i => i.qtd), backgroundColor: ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#14b8a6'] }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' }, datalabels: { color: '#fff', font: { weight: 'bold' } } } }
       });
 
@@ -5179,6 +4868,447 @@
       });
     }
 
+    function renderTabConsultaML() {
+      const tbody = document.querySelector('#tabela-consulta-ml tbody');
+      tbody.innerHTML = '';
+
+      const searchVal = normalizeText(document.getElementById('search-consulta-ml')?.value || '');
+      const transpFilter = document.getElementById('filter-transp-consulta-ml')?.value || 'TODAS';
+      const motivoFilter = document.getElementById('filter-motivo-consulta-ml')?.value || 'TODOS';
+
+      let list = [...currentFilteredML];
+
+      if (transpFilter !== 'TODAS') {
+        list = list.filter(r => r.transportadora === transpFilter);
+      }
+      if (motivoFilter !== 'TODOS') {
+        list = list.filter(r => r.motivo === motivoFilter);
+      }
+      if (searchVal) {
+        list = list.filter(r =>
+          normalizeText(getNVendaId(r)).includes(searchVal) ||
+          normalizeText(getPedidoId(r)).includes(searchVal)
+        );
+      }
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado.</td></tr>';
+        return;
+      }
+
+      list.forEach((r, idx) => {
+        const pedidoId = getPedidoId(r);
+        const nVenda = getNVendaId(r);
+        const primaryId = nVenda || pedidoId || '-';
+        const linkVenda = `https://vendedores.mercadolivre.com.br/vendas/${primaryId}/detalhe`;
+        const noteKey = nVenda ? `ML_${nVenda}` : (pedidoId ? `ML_${pedidoId}` : '-');
+        const savedNote = getOrderNote(noteKey);
+        const statusId = `note-status-ml-${idx}`;
+        const subIdHtml = (nVenda && pedidoId && nVenda !== pedidoId) ? `<span class="sub-id-label">Pedido: ${pedidoId}</span>` : '';
+
+        tbody.innerHTML += `<tr>
+          <td>
+            <a href="${linkVenda}" target="_blank" class="order-link-box">
+              <img src="${ML_LOGO_URL}" class="ml-logo-img" title="Abrir venda no Mercado Livre">
+              <span>${primaryId}</span>
+            </a>
+            ${subIdHtml}
+          </td>
+          <td>${r.produto || '-'}</td>
+          <td>${r.motivo || '-'}</td>
+          <td><strong>${r.transportadora || '-'}</strong></td>
+          <td>
+            <div class="note-box-wrapper">
+              <textarea class="note-textarea" placeholder="Escreva uma nota compartilhada para esta venda..." onchange="saveOrderNote('${noteKey}', this.value, '${statusId}')">${savedNote}</textarea>
+              <span id="${statusId}" class="note-status"></span>
+            </div>
+          </td>
+        </tr>`;
+      });
+    }
+
+    // ================= RENDERIZADOR AMAZON =================
+    function renderAMZ() {
+      const days = parseInt(document.getElementById('filter-dias-amz')?.value || '0');
+      const compDaysVal = document.getElementById('filter-comparativo-amz')?.value || 'NONE';
+
+      let baseTotalList = getDatasetByPeriod(rawDataAMZ, days);
+      let dataset = getDatasetByPeriod(rawDataAMZ, days);
+
+      if(escopoAMZ === 'afetando') {
+        dataset = dataset.filter(r => r.is_afetando);
+      }
+      currentFilteredAMZ = dataset;
+
+      const totalAfetando = baseTotalList.filter(r => r.is_afetando).length;
+      const totalRemovidos = baseTotalList.filter(r => r.is_valido && (normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA'))).length;
+      const totalPremium = baseTotalList.filter(r => normalizeText(r.impacto).includes('PREMIUM')).length;
+      const totalAnalise = baseTotalList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
+
+      document.getElementById('total-afetando-amz').innerText = totalAfetando;
+      document.getElementById('total-removidos-amz').innerText = totalRemovidos;
+      document.getElementById('total-premium-amz').innerText = totalPremium;
+      document.getElementById('total-analise-amz').innerText = totalAnalise;
+
+      if (compDaysVal !== 'NONE') {
+        const compDays = parseInt(compDaysVal);
+        const currentCompList = getComparisonWindowData(rawDataAMZ, compDays, false);
+        const prevCompList = getComparisonWindowData(rawDataAMZ, compDays, true);
+
+        currentCurrCompAMZ = escopoAMZ === 'afetando' ? currentCompList.filter(r => r.is_afetando) : currentCompList;
+        currentPrevCompAMZ = escopoAMZ === 'afetando' ? prevCompList.filter(r => r.is_afetando) : prevCompList;
+
+        const cAfet = currentCompList.filter(r => r.is_afetando).length;
+        const pAfet = prevCompList.filter(r => r.is_afetando).length;
+
+        const cRem = currentCompList.filter(r => r.is_valido && (normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA'))).length;
+        const pRem = prevCompList.filter(r => r.is_valido && (normalizeText(r.impacto).includes('REMOVIDO') || normalizeText(r.impacto).includes('NEGADA'))).length;
+
+        const cPrem = currentCompList.filter(r => normalizeText(r.impacto).includes('PREMIUM')).length;
+        const pPrem = prevCompList.filter(r => normalizeText(r.impacto).includes('PREMIUM')).length;
+
+        const cAna = currentCompList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
+        const pAna = prevCompList.filter(r => normalizeText(r.impacto).includes('ANALISE')).length;
+
+        generateComparisonBadge('comp-afetando-amz', cAfet, pAfet, compDays);
+        generateComparisonBadge('comp-removidos-amz', cRem, pRem, compDays);
+        generateComparisonBadge('comp-premium-amz', cPrem, pPrem, compDays);
+        generateComparisonBadge('comp-analise-amz', cAna, pAna, compDays);
+      } else {
+        currentCurrCompAMZ = [];
+        currentPrevCompAMZ = [];
+        ['comp-afetando-amz', 'comp-removidos-amz', 'comp-premium-amz', 'comp-analise-amz'].forEach(id => {
+          document.getElementById(id).innerHTML = '';
+        });
+      }
+
+      renderTabPremiumAMZ();
+      renderTabRepassesAMZ();
+      renderTabTranspAMZ(dataset);
+      renderTabSkusAMZ_Current();
+      renderTabMotivosAMZ(dataset);
+      renderTabConsultaAMZ();
+    }
+
+    function renderTabPremiumAMZ() {
+      const tbody = document.querySelector('#tabela-premium-amz tbody');
+      tbody.innerHTML = '';
+      
+      const query = normalizeText(document.getElementById('search-premium-input')?.value || '');
+      let listPremium = currentFilteredAMZ.filter(r => normalizeText(r.impacto).includes('PREMIUM'));
+      
+      listPremium.sort((a, b) => (parseDateToTimestamp(b.data_reivindicacao) || 0) - (parseDateToTimestamp(a.data_reivindicacao) || 0));
+
+      if (query) {
+        listPremium = listPremium.filter(r => normalizeText(getPedidoId(r)).includes(query) || normalizeText(r.reembolso).includes(query));
+      }
+
+      if (!listPremium.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum chamado premium encontrado.</td></tr>';
+        return;
+      }
+
+      listPremium.forEach(r => {
+        const orderId = getPedidoId(r) || '-';
+        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
+        const valorExibido = r.reembolso || r.valor || '-';
+        tbody.innerHTML += `<tr>
+          <td>
+            <a href="${linkOrder}" target="_blank" class="order-link-box">
+              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
+              <span>${orderId}</span>
+            </a>
+          </td>
+          <td>${r.data_solicitacao || '-'}</td>
+          <td><strong>${r.data_reivindicacao || '-'}</strong></td>
+          <td><strong>${valorExibido}</strong></td>
+          <td>${r.motivo || '-'}</td>
+          <td>${r.transportadora || '-'}</td>
+        </tr>`;
+      });
+    }
+
+    function renderTabRepassesAMZ() {
+      const tbody = document.querySelector('#tabela-repasses-amz tbody');
+      tbody.innerHTML = '';
+
+      const searchVal = normalizeText(document.getElementById('search-repasses-input')?.value || '');
+      const statusFilter = document.getElementById('filter-resultado-repasses')?.value || 'TODOS';
+
+      let list = [...currentFilteredAMZ];
+
+      if (statusFilter !== 'TODOS') {
+        list = list.filter(r => {
+          const valNorm = normalizeText(r.valor);
+          if (statusFilter === 'CONCEDIDA') return valNorm.includes('CONCEDIDA');
+          if (statusFilter === 'NEGADA') return valNorm.includes('NEGADA');
+          if (statusFilter === 'ANALISE') return valNorm.includes('ANALISE');
+          return true;
+        });
+      }
+
+      if (searchVal) {
+        list = list.filter(r => 
+          normalizeText(getPedidoId(r)).includes(searchVal) || 
+          normalizeText(r.valor).includes(searchVal) || 
+          normalizeText(r.reembolso).includes(searchVal)
+        );
+      }
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado.</td></tr>';
+        return;
+      }
+
+      list.forEach(r => {
+        const orderId = getPedidoId(r) || '-';
+        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
+        tbody.innerHTML += `<tr>
+          <td>
+            <a href="${linkOrder}" target="_blank" class="order-link-box">
+              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
+              <span>${orderId}</span>
+            </a>
+          </td>
+          <td>${r.valor || '-'}</td>
+          <td><strong>${r.reembolso || '-'}</strong></td>
+        </tr>`;
+      });
+    }
+
+    function renderTabTranspAMZ(dataset) {
+      const mapTranspCurr = {};
+      currentCurrCompAMZ.forEach(r => {
+        const t = r.transportadora || 'NÃO INFORMADO';
+        mapTranspCurr[t] = (mapTranspCurr[t] || 0) + 1;
+      });
+
+      const mapTranspPrev = {};
+      currentPrevCompAMZ.forEach(r => {
+        const t = r.transportadora || 'NÃO INFORMADO';
+        mapTranspPrev[t] = (mapTranspPrev[t] || 0) + 1;
+      });
+
+      const mapTransp = {};
+      dataset.forEach(r => {
+        const t = r.transportadora || 'NÃO INFORMADO';
+        if(!mapTransp[t]) mapTransp[t] = { transportadora: t, qtd: 0, rankingMotivos: {}, registros: [] };
+        mapTransp[t].qtd++;
+        const mot = r.motivo || 'OUTROS';
+        mapTransp[t].rankingMotivos[mot] = (mapTransp[t].rankingMotivos[mot] || 0) + 1;
+        mapTransp[t].registros.push(r);
+      });
+      const list = Object.values(mapTransp).sort((a,b) => b.qtd - a.qtd);
+      if(chartTranspAMZObj) chartTranspAMZObj.destroy();
+      chartTranspAMZObj = new Chart(document.getElementById('chartTranspAMZ'), {
+        type: 'bar', data: { labels: list.map(i => i.transportadora), datasets: [{ data: list.map(i => i.qtd), backgroundColor: '#f59e0b', borderRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', font: { weight: 'bold' } } } }
+      });
+
+      const tbody = document.querySelector('#tabela-transp-amz tbody');
+      tbody.innerHTML = '';
+      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
+
+      list.forEach((item, idx) => {
+        const selectedMotivo = activePillFiltersAMZTransp[idx];
+
+        const rankingHtml = '<div class="ranking-container">' + Object.entries(item.rankingMotivos).map(([mot, count]) => {
+          const isActive = selectedMotivo === mot ? 'active' : '';
+          return `<span class="ranking-pill ${isActive}" onclick="togglePillFilter(activePillFiltersAMZTransp, ${idx}, '${mot.replace(/'/g, "\\'")}', () => renderTabTranspAMZ(currentFilteredAMZ))">${mot}: <strong>${count}</strong></span>`;
+        }).join('') + '</div>';
+
+        let comsRegistros = item.registros;
+        if (selectedMotivo) {
+          comsRegistros = comsRegistros.filter(r => (r.motivo || 'OUTROS') === selectedMotivo);
+        }
+        const coms = comsRegistros.map(r => r.comentario).filter(isComentarioValido);
+
+        let filterTagHtml = '';
+        if (selectedMotivo) {
+          filterTagHtml = `<div class="comments-filter-tag">Filtrado por: ${selectedMotivo} <span onclick="togglePillFilter(activePillFiltersAMZTransp, ${idx}, '${selectedMotivo.replace(/'/g, "\\'")}', () => renderTabTranspAMZ(currentFilteredAMZ))">✕</span></div>`;
+        }
+
+        const comHtml = coms.length
+          ? `<div class="comments-wrapper">${filterTagHtml}<div class="comments-scroll-box">${coms.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div></div>`
+          : `<div class="comments-wrapper">${filterTagHtml}<span class="no-comments">Sem observações${selectedMotivo ? ' para este motivo' : ''}</span></div>`;
+
+        const currQtd = mapTranspCurr[item.transportadora] || 0;
+        const prevQtd = mapTranspPrev[item.transportadora] || 0;
+        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
+
+        tbody.innerHTML += `<tr><td><strong>${item.transportadora}</strong></td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${rankingHtml}</td><td>${comHtml}</td></tr>`;
+      });
+    }
+
+    function renderTabSkusAMZ_Current() {
+      const marcaFilter = document.getElementById('filter-marca-skus-amz')?.value || 'TODAS';
+      let dataset = [...currentFilteredAMZ];
+      let currDataset = [...currentCurrCompAMZ];
+      let prevDataset = [...currentPrevCompAMZ];
+
+      if (marcaFilter !== 'TODAS') {
+        dataset = dataset.filter(r => r.marca === marcaFilter);
+        currDataset = currDataset.filter(r => r.marca === marcaFilter);
+        prevDataset = prevDataset.filter(r => r.marca === marcaFilter);
+      }
+
+      const mapSkusCurr = {};
+      currDataset.forEach(r => {
+        const key = `${r.sku}||${r.produto}||${r.marca}`;
+        mapSkusCurr[key] = (mapSkusCurr[key] || 0) + 1;
+      });
+
+      const mapSkusPrev = {};
+      prevDataset.forEach(r => {
+        const key = `${r.sku}||${r.produto}||${r.marca}`;
+        mapSkusPrev[key] = (mapSkusPrev[key] || 0) + 1;
+      });
+
+      const mapSkus = {};
+      dataset.forEach(r => {
+        const key = `${r.sku}||${r.produto}||${r.marca}`;
+        if(!mapSkus[key]) mapSkus[key] = { key, sku: r.sku || 'N/A', marca: r.marca || 'OUTROS', produto: r.produto || '-', qtd: 0, comentarios: [] };
+        mapSkus[key].qtd++;
+        if (isComentarioValido(r.comentario)) mapSkus[key].comentarios.push(r.comentario);
+      });
+      const listSkus = Object.values(mapSkus).sort((a,b) => b.qtd - a.qtd);
+      const labels = listSkus.slice(0, 15).map(i => `${i.sku} - ${i.produto}`.substring(0, 35) + '...');
+      const values = listSkus.slice(0, 15).map(i => i.qtd);
+      if(chartSkusAMZObj) chartSkusAMZObj.destroy();
+      chartSkusAMZObj = new Chart(document.getElementById('chartSkusAMZ'), {
+        type: 'bar', data: { labels, datasets: [{ data: values, backgroundColor: '#d97706', borderRadius: 4 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'right', font: { weight: 'bold' } } } }
+      });
+
+      const tbodySkus = document.querySelector('#tabela-skus-amz tbody');
+      tbodySkus.innerHTML = '';
+      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
+
+      listSkus.forEach(item => {
+        const comHtml = item.comentarios.length ? `<div class="comments-scroll-box">${item.comentarios.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div>` : '<span class="no-comments">Sem observações</span>';
+        const currQtd = mapSkusCurr[item.key] || 0;
+        const prevQtd = mapSkusPrev[item.key] || 0;
+        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
+
+        tbodySkus.innerHTML += `<tr><td><strong>${item.sku}</strong></td><td><span class="badge-count">${item.marca}</span></td><td>${item.produto}</td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${comHtml}</td></tr>`;
+      });
+    }
+
+    function renderTabMotivosAMZ(dataset) {
+      const mapMotivosCurr = {};
+      currentCurrCompAMZ.forEach(r => {
+        const m = r.motivo || 'OUTROS';
+        mapMotivosCurr[m] = (mapMotivosCurr[m] || 0) + 1;
+      });
+
+      const mapMotivosPrev = {};
+      currentPrevCompAMZ.forEach(r => {
+        const m = r.motivo || 'OUTROS';
+        mapMotivosPrev[m] = (mapMotivosPrev[m] || 0) + 1;
+      });
+
+      const mapMotivos = {};
+      dataset.forEach(r => {
+        const m = r.motivo || 'OUTROS';
+        if(!mapMotivos[m]) mapMotivos[m] = { motivo: m, qtd: 0, rankingTransp: {}, registros: [] };
+        mapMotivos[m].qtd++;
+        const t = r.transportadora || 'NÃO INFORMADO';
+        mapMotivos[m].rankingTransp[t] = (mapMotivos[m].rankingTransp[t] || 0) + 1;
+        mapMotivos[m].registros.push(r);
+      });
+      const list = Object.values(mapMotivos).sort((a,b) => b.qtd - a.qtd);
+      if(chartMotivosAMZObj) chartMotivosAMZObj.destroy();
+      chartMotivosAMZObj = new Chart(document.getElementById('chartMotivosAMZ'), {
+        type: 'doughnut', data: { labels: list.map(i => i.motivo), datasets: [{ data: list.map(i => i.qtd), backgroundColor: ['#f59e0b', '#3b82f6', '#ef4444', '#10b981', '#8b5cf6', '#ec4899', '#14b8a6'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' }, datalabels: { color: '#fff', font: { weight: 'bold' } } } }
+      });
+
+      const tbody = document.querySelector('#tabela-motivos-amz tbody');
+      tbody.innerHTML = '';
+      const hasComp = document.getElementById('filter-comparativo-amz')?.value !== 'NONE';
+
+      list.forEach((item, idx) => {
+        const selectedTransp = activePillFiltersAMZMotivos[idx];
+
+        const rankingHtml = '<div class="ranking-container">' + Object.entries(item.rankingTransp).map(([transp, count]) => {
+          const isActive = selectedTransp === transp ? 'active' : '';
+          return `<span class="ranking-pill ${isActive}" onclick="togglePillFilter(activePillFiltersAMZMotivos, ${idx}, '${transp.replace(/'/g, "\\'")}', () => renderTabMotivosAMZ(currentFilteredAMZ))">${transp}: <strong>${count}</strong></span>`;
+        }).join('') + '</div>';
+
+        let comsRegistros = item.registros;
+        if (selectedTransp) {
+          comsRegistros = comsRegistros.filter(r => (r.transportadora || 'NÃO INFORMADO') === selectedTransp);
+        }
+        const coms = comsRegistros.map(r => r.comentario).filter(isComentarioValido);
+
+        let filterTagHtml = '';
+        if (selectedTransp) {
+          filterTagHtml = `<div class="comments-filter-tag">Filtrado por: ${selectedTransp} <span onclick="togglePillFilter(activePillFiltersAMZMotivos, ${idx}, '${selectedTransp.replace(/'/g, "\\'")}', () => renderTabMotivosAMZ(currentFilteredAMZ))">✕</span></div>`;
+        }
+
+        const comHtml = coms.length
+          ? `<div class="comments-wrapper">${filterTagHtml}<div class="comments-scroll-box">${coms.map(c => `<div class="comment-bubble">💬 ${c}</div>`).join('')}</div></div>`
+          : `<div class="comments-wrapper">${filterTagHtml}<span class="no-comments">Sem observações${selectedTransp ? ' para esta transportadora' : ''}</span></div>`;
+
+        const currQtd = mapMotivosCurr[item.motivo] || 0;
+        const prevQtd = mapMotivosPrev[item.motivo] || 0;
+        const compHtml = hasComp ? generateInlineCompBadge(currQtd, prevQtd) : '-';
+
+        tbody.innerHTML += `<tr><td><strong>${item.motivo}</strong></td><td><span class="badge-count">${item.qtd}</span></td><td>${compHtml}</td><td>${rankingHtml}</td><td>${comHtml}</td></tr>`;
+      });
+    }
+
+    function renderTabConsultaAMZ() {
+      const tbody = document.querySelector('#tabela-consulta-amz tbody');
+      tbody.innerHTML = '';
+
+      const searchVal = normalizeText(document.getElementById('search-consulta-amz')?.value || '');
+      const transpFilter = document.getElementById('filter-transp-consulta-amz')?.value || 'TODAS';
+      const motivoFilter = document.getElementById('filter-motivo-consulta-amz')?.value || 'TODOS';
+
+      let list = [...currentFilteredAMZ];
+
+      if (transpFilter !== 'TODAS') {
+        list = list.filter(r => r.transportadora === transpFilter);
+      }
+      if (motivoFilter !== 'TODOS') {
+        list = list.filter(r => r.motivo === motivoFilter);
+      }
+      if (searchVal) {
+        list = list.filter(r => normalizeText(getPedidoId(r)).includes(searchVal));
+      }
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado.</td></tr>';
+        return;
+      }
+
+      list.forEach((r, idx) => {
+        const orderId = getPedidoId(r) || '-';
+        const linkOrder = `https://sellercentral.amazon.com/orders-v3/order/${orderId}`;
+        const savedNote = getOrderNote(orderId);
+        const statusId = `note-status-amz-${idx}`;
+
+        tbody.innerHTML += `<tr>
+          <td>
+            <a href="${linkOrder}" target="_blank" class="order-link-box">
+              <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" title="Abrir pedido na Amazon">
+              <span>${orderId}</span>
+            </a>
+          </td>
+          <td>${r.produto || '-'}</td>
+          <td>${r.motivo || '-'}</td>
+          <td><strong>${r.transportadora || '-'}</strong></td>
+          <td>
+            <div class="note-box-wrapper">
+              <textarea class="note-textarea" placeholder="Escreva uma nota compartilhada para este pedido..." onchange="saveOrderNote('${orderId}', this.value, '${statusId}')">${savedNote}</textarea>
+              <span id="${statusId}" class="note-status"></span>
+            </div>
+          </td>
+        </tr>`;
+      });
+    }
+
     // ================= AGENTES: WENDELL COUTO =================
     function escapeHtmlAttr(str) {
       return String(str || '')
@@ -5193,73 +5323,103 @@
       return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/>/g, '&gt;');
     }
 
     function getOctaTicketUniqueKey(item) {
       if (!item) return '';
       const num = cleanVal(item.numero);
+      if (num) return `OCTA_${num}`;
       const ped = getPedidoId(item);
       const grp = normalizeText(item.grupo || '');
-      if (num) return `OCTA_${num}`;
-      if (ped || grp) return `OCTA_${grp}_${ped}_${cleanVal(item.data_criacao)}`;
-      return '';
+      if (ped) return `OCTA_PED_${ped}_${grp}`;
+      const tit = normalizeText(item.titulo || item.assunto_completo || '');
+      return tit ? `OCTA_TIT_${tit}_${grp}` : '';
     }
 
-    function getWendellNoteStorageKey(ticketKey) {
-      return `WENDELL_NOTA_${ticketKey}`;
-    }
-
-    function getWendellOrderNote(ticketKey) {
-      if (!ticketKey) return '';
-      return sharedNotesMap[getWendellNoteStorageKey(ticketKey)] || '';
-    }
-
-    function getAllOctadeskItemsCombined() {
-      const combined = [];
-      const seenKeys = new Set();
-
-      const addGroup = (arr, defaultGroup) => {
-        (arr || []).forEach(item => {
-          const clone = { ...item };
-          if (!cleanVal(clone.grupo)) clone.grupo = defaultGroup;
-          const k = getOctaTicketUniqueKey(clone);
-          if (k && !seenKeys.has(k)) {
-            seenKeys.add(k);
-            combined.push(clone);
+    function getAllOctaCombinedTickets() {
+      const seen = new Set();
+      const result = [];
+      const lists = [rawDataOctadeskDev || [], rawDataOctadeskSac || [], rawDataOctadeskEnvio || []];
+      lists.forEach(arr => {
+        arr.forEach(item => {
+          const key = getOctaTicketUniqueKey(item);
+          if (key && !seen.has(key)) {
+            seen.add(key);
+            result.push(item);
           }
         });
-      };
+      });
+      return result;
+    }
 
-      addGroup(rawDataOctadeskDev, 'Solicitação de Devolução');
-      addGroup(rawDataOctadeskSac, 'Atendimento SAC');
-      addGroup(rawDataOctadeskEnvio, 'Envio de Produto');
-      return combined;
+    function getWendellSavedPassword() {
+      const fromSheet = cleanVal(sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID]);
+      if (fromSheet) {
+        try { localStorage.setItem(WENDELL_PWD_STORAGE_KEY, fromSheet); } catch (e) {}
+        return fromSheet;
+      }
+      try {
+        return localStorage.getItem(WENDELL_PWD_STORAGE_KEY) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setWendellSavedPassword(pwd) {
+      try {
+        localStorage.setItem(WENDELL_PWD_STORAGE_KEY, pwd);
+      } catch (e) {}
+      sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] = pwd;
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ pedido: WENDELL_SHARED_PWD_NOTE_ID, nota: pwd })
+      }).catch(() => {});
+    }
+
+    function isWendellSessionUnlocked() {
+      try {
+        return sessionStorage.getItem(WENDELL_SESSION_UNLOCK_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setWendellSessionUnlocked(unlocked) {
+      try {
+        if (unlocked) {
+          sessionStorage.setItem(WENDELL_SESSION_UNLOCK_KEY, '1');
+        } else {
+          sessionStorage.removeItem(WENDELL_SESSION_UNLOCK_KEY);
+        }
+      } catch (e) {}
     }
 
     function loadWendellStateFromStorageAndNotes() {
       const keys = new Set();
       try {
-        const localRaw = localStorage.getItem(WENDELL_LOCAL_TICKETS_KEY);
-        if (localRaw) {
-          const parsed = JSON.parse(localRaw);
+        const rawLocal = localStorage.getItem(WENDELL_LOCAL_TICKETS_KEY);
+        if (rawLocal) {
+          const parsed = JSON.parse(rawLocal);
           if (Array.isArray(parsed)) parsed.forEach(k => { if (k) keys.add(String(k)); });
         }
       } catch (e) {}
 
-      try {
-        const sharedRaw = sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID];
-        if (sharedRaw) {
-          const parsedShared = JSON.parse(sharedRaw);
-          if (Array.isArray(parsedShared)) parsedShared.forEach(k => { if (k) keys.add(String(k)); });
+      const rawShared = sharedNotesMap[WENDELL_SHARED_TICKETS_NOTE_ID];
+      if (rawShared) {
+        try {
+          const parsed = JSON.parse(rawShared);
+          if (Array.isArray(parsed)) {
+            keys.clear();
+            parsed.forEach(k => { if (k) keys.add(String(k)); });
+          }
+        } catch (e) {
+          String(rawShared).split(',').map(s => s.trim()).filter(Boolean).forEach(k => keys.add(k));
         }
-      } catch (e) {}
-
+      }
       wendellAssignedKeys = keys;
-      try {
-        localStorage.setItem(WENDELL_LOCAL_TICKETS_KEY, JSON.stringify(Array.from(wendellAssignedKeys)));
-      } catch (e) {}
     }
 
     async function persistWendellAssignedKeys() {
@@ -5277,160 +5437,110 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ pedido: WENDELL_SHARED_TICKETS_NOTE_ID, nota: serialized })
         });
-      } catch (e) {}
+      } catch (err) {}
     }
 
-    async function sendTicketToWendell(ticketKey, btnEl) {
+    function sendTicketToWendell(ticketKey, btnElem) {
       if (!ticketKey) return;
-      wendellAssignedKeys.add(ticketKey);
-
-      if (btnEl) {
-        btnEl.classList.add('sent');
-        btnEl.innerText = '👤✓';
-        btnEl.title = 'Já enviado para Wendell Couto';
+      if (!wendellAssignedKeys.has(ticketKey)) {
+        wendellAssignedKeys.add(ticketKey);
+        persistWendellAssignedKeys();
       }
-
-      document.querySelectorAll(`.send-agent-btn`).forEach(b => {
-        if (b.getAttribute('onclick')?.includes(ticketKey)) {
-          b.classList.add('sent');
-          b.innerText = '👤✓';
-          b.title = 'Já enviado para Wendell Couto';
-        }
-      });
-
-      await persistWendellAssignedKeys();
+      if (btnElem) {
+        btnElem.classList.add('sent');
+        btnElem.innerHTML = '👤✓';
+        btnElem.title = 'Enviado para Wendell Couto';
+      }
       renderAgenteWendellDashboard();
     }
 
-    async function resolveWendellTicket(ticketKey) {
+    function resolveTicketWendell(ticketKey) {
       if (!ticketKey) return;
       wendellAssignedKeys.delete(ticketKey);
-      await persistWendellAssignedKeys();
+      persistWendellAssignedKeys();
       renderAgenteWendellDashboard();
       renderOctaDevTable();
       renderOctaSacTable();
       renderOctaEnvioTable();
     }
 
-    function getSavedWendellPassword() {
-      const sharedPwd = cleanVal(sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID]);
-      if (sharedPwd) return sharedPwd;
-      try {
-        return cleanVal(localStorage.getItem(WENDELL_PWD_STORAGE_KEY));
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function isWendellSessionUnlocked() {
-      try {
-        return sessionStorage.getItem(WENDELL_SESSION_UNLOCK_KEY) === '1';
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function lockAgenteWendell() {
-      try {
-        sessionStorage.removeItem(WENDELL_SESSION_UNLOCK_KEY);
-      } catch (e) {}
-      checkAndRenderAgenteWendell();
-    }
-
     function checkAndRenderAgenteWendell() {
       const lockScreen = document.getElementById('wendell-lock-screen');
-      const contentDiv = document.getElementById('wendell-protected-content');
-      if (!lockScreen || !contentDiv) return;
+      const contentBox = document.getElementById('wendell-protected-content');
+      if (!lockScreen || !contentBox) return;
 
-      const savedPwd = getSavedWendellPassword();
+      const savedPwd = getWendellSavedPassword();
       const unlocked = isWendellSessionUnlocked();
 
       if (savedPwd && unlocked) {
         lockScreen.style.display = 'none';
-        contentDiv.style.display = 'block';
+        contentBox.style.display = 'block';
         renderAgenteWendellDashboard();
         return;
       }
 
-      contentDiv.style.display = 'none';
+      contentBox.style.display = 'none';
       lockScreen.style.display = 'flex';
 
       if (!savedPwd) {
         lockScreen.innerHTML = `
           <div class="agent-lock-card">
             <div class="agent-lock-icon">🔐</div>
-            <h2>Primeiro Acesso &mdash; Wendell Couto</h2>
-            <p>Defina uma senha de acesso para proteger a área de atendimento de <strong>Wendell Couto</strong>.</p>
-            <input type="password" id="wendell-new-pwd" class="agent-lock-input" placeholder="Crie sua senha (mín. 4 caracteres)" onkeydown="if(event.key==='Enter') setupWendellPassword()">
-            <input type="password" id="wendell-confirm-pwd" class="agent-lock-input" placeholder="Confirme sua senha" onkeydown="if(event.key==='Enter') setupWendellPassword()">
-            <button type="button" class="agent-lock-btn" onclick="setupWendellPassword()">Salvar Senha e Entrar</button>
-            <div id="wendell-lock-error" class="agent-lock-error"></div>
+            <h2>Criar Senha — Wendell Couto</h2>
+            <p>Primeiro acesso detectado. Cadastre uma senha pessoal para proteger os tickets enviados para esta página.</p>
+            <input type="password" id="wendell-new-pwd" class="agent-lock-input" placeholder="Nova senha (mín. 4 caracteres)">
+            <input type="password" id="wendell-confirm-pwd" class="agent-lock-input" placeholder="Confirme a senha" onkeydown="if(event.key==='Enter') handleSetupWendellPassword()">
+            <button type="button" class="agent-lock-btn" onclick="handleSetupWendellPassword()">Salvar Senha e Acessar</button>
+            <div id="wendell-lock-err" class="agent-lock-error"></div>
           </div>
         `;
       } else {
         lockScreen.innerHTML = `
           <div class="agent-lock-card">
             <div class="agent-lock-icon">🔒</div>
-            <h2>Acesso Restrito &mdash; Wendell Couto</h2>
-            <p>Digite a senha cadastrada para visualizar e gerenciar os tickets enviados para <strong>Wendell Couto</strong>.</p>
-            <input type="password" id="wendell-login-pwd" class="agent-lock-input" placeholder="Digite sua senha..." onkeydown="if(event.key==='Enter') unlockWendellWithPassword()">
-            <button type="button" class="agent-lock-btn" onclick="unlockWendellWithPassword()">Acessar Página</button>
-            <div id="wendell-lock-error" class="agent-lock-error"></div>
+            <h2>Área Restrita — Wendell Couto</h2>
+            <p>Digite a senha cadastrada para visualizar e gerenciar seus atendimentos enviados do OctaDesk.</p>
+            <input type="password" id="wendell-login-pwd" class="agent-lock-input" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter') handleUnlockWendell()">
+            <button type="button" class="agent-lock-btn" onclick="handleUnlockWendell()">Entrar</button>
+            <div id="wendell-lock-err" class="agent-lock-error"></div>
           </div>
         `;
       }
     }
 
-    async function setupWendellPassword() {
+    function handleSetupWendellPassword() {
       const p1 = (document.getElementById('wendell-new-pwd')?.value || '').trim();
       const p2 = (document.getElementById('wendell-confirm-pwd')?.value || '').trim();
-      const errEl = document.getElementById('wendell-lock-error');
+      const errEl = document.getElementById('wendell-lock-err');
 
       if (p1.length < 4) {
         if (errEl) errEl.innerText = 'A senha deve ter pelo menos 4 caracteres.';
         return;
       }
       if (p1 !== p2) {
-        if (errEl) errEl.innerText = 'As senhas não coincidem. Verifique e tente novamente.';
+        if (errEl) errEl.innerText = 'As senhas não coincidem.';
         return;
       }
-
-      try {
-        localStorage.setItem(WENDELL_PWD_STORAGE_KEY, p1);
-        sessionStorage.setItem(WENDELL_SESSION_UNLOCK_KEY, '1');
-      } catch (e) {}
-
-      sharedNotesMap[WENDELL_SHARED_PWD_NOTE_ID] = p1;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ pedido: WENDELL_SHARED_PWD_NOTE_ID, nota: p1 })
-        });
-      } catch (e) {}
-
+      setWendellSavedPassword(p1);
+      setWendellSessionUnlocked(true);
       checkAndRenderAgenteWendell();
     }
 
-    function unlockWendellWithPassword() {
+    function handleUnlockWendell() {
       const typed = (document.getElementById('wendell-login-pwd')?.value || '').trim();
-      const savedPwd = getSavedWendellPassword();
-      const errEl = document.getElementById('wendell-lock-error');
+      const savedPwd = getWendellSavedPassword();
+      const errEl = document.getElementById('wendell-lock-err');
 
-      if (!typed) {
-        if (errEl) errEl.innerText = 'Digite a senha.';
-        return;
-      }
-      if (typed !== savedPwd) {
+      if (typed && typed === savedPwd) {
+        setWendellSessionUnlocked(true);
+        checkAndRenderAgenteWendell();
+      } else {
         if (errEl) errEl.innerText = 'Senha incorreta. Tente novamente.';
-        return;
       }
+    }
 
-      try {
-        sessionStorage.setItem(WENDELL_SESSION_UNLOCK_KEY, '1');
-      } catch (e) {}
-
+    function lockAgenteWendell() {
+      setWendellSessionUnlocked(false);
       checkAndRenderAgenteWendell();
     }
 
@@ -5441,15 +5551,29 @@
       renderWendellTable();
     }
 
-    function getWendellAssignedTicketsList() {
-      const allOcta = getAllOctadeskItemsCombined();
-      return allOcta.filter(item => wendellAssignedKeys.has(getOctaTicketUniqueKey(item)));
+    function getWendellAssignedTickets() {
+      const allTickets = getAllOctaCombinedTickets();
+      return allTickets.filter(item => wendellAssignedKeys.has(getOctaTicketUniqueKey(item)));
     }
 
     function renderAgenteWendellDashboard() {
-      const list = getWendellAssignedTicketsList();
+      const assignedList = getWendellAssignedTickets();
 
-      renderOctaGroupSummary(list, {
+      const grupoSelect = document.getElementById('filter-grupo-wendell');
+      if (grupoSelect) {
+        const currentVal = grupoSelect.value;
+        const gruposSet = new Set();
+        assignedList.forEach(t => { if (t.grupo) gruposSet.add(t.grupo); });
+        grupoSelect.innerHTML = '<option value="TODOS">Todos os Grupos</option>';
+        Array.from(gruposSet).sort().forEach(g => {
+          grupoSelect.innerHTML += `<option value="${escapeHtmlAttr(g)}">${escapeHtmlText(g)}</option>`;
+        });
+        if (Array.from(gruposSet).includes(currentVal)) {
+          grupoSelect.value = currentVal;
+        }
+      }
+
+      renderOctaGroupSummary(assignedList, {
         total: 'wendell-total',
         ml: 'wendell-ml',
         amz: 'wendell-amz',
@@ -5463,18 +5587,6 @@
         tabMagalu: 'count-tab-wendell-magalu'
       });
 
-      const grupoSel = document.getElementById('filter-grupo-wendell');
-      if (grupoSel) {
-        const currentVal = grupoSel.value || 'TODOS';
-        const gruposSet = new Set();
-        list.forEach(i => { if (cleanVal(i.grupo)) gruposSet.add(cleanVal(i.grupo)); });
-        grupoSel.innerHTML = '<option value="TODOS">Todos os Grupos</option>';
-        Array.from(gruposSet).sort().forEach(g => {
-          grupoSel.innerHTML += `<option value="${escapeHtmlAttr(g)}">${escapeHtmlText(g)}</option>`;
-        });
-        if (Array.from(gruposSet).includes(currentVal)) grupoSel.value = currentVal;
-      }
-
       renderWendellTable();
     }
 
@@ -5483,15 +5595,15 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const allAssigned = getWendellAssignedTicketsList();
-      const tabItems = allAssigned.filter(item => resolveOctaMarketplace(item) === activeWendellTab);
+      const assignedList = getWendellAssignedTickets();
+      const tabItems = assignedList.filter(item => resolveOctaMarketplace(item) === activeWendellTab);
 
       let countAtrasados = 0;
       let countAlarmantes = 0;
       const transpCounts = {};
 
       tabItems.forEach(item => {
-        const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
+        const refDate = item.data_solicitacao || item.data_criacao;
         const ageInfo = getOctaSolicitacaoAgeInfo(refDate);
         if (ageInfo.status === 'ATRASADO') countAtrasados++;
         else if (ageInfo.status === 'ALARMANTE') countAlarmantes++;
@@ -5519,49 +5631,47 @@
 
       const query = normalizeText(document.getElementById('search-wendell')?.value || '');
       const grupoFilter = document.getElementById('filter-grupo-wendell')?.value || 'TODOS';
-      const statusPrazoFilter = document.getElementById('filter-status-prazo-wendell')?.value || 'TODOS';
+      const prazoFilter = document.getElementById('filter-status-prazo-wendell')?.value || 'TODOS';
 
       let filtered = [...tabItems];
 
       if (grupoFilter !== 'TODOS') {
-        filtered = filtered.filter(item => cleanVal(item.grupo) === grupoFilter);
+        filtered = filtered.filter(item => (item.grupo || '') === grupoFilter);
       }
 
-      if (statusPrazoFilter !== 'TODOS') {
+      if (prazoFilter !== 'TODOS') {
         filtered = filtered.filter(item => {
-          const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
-          return getOctaSolicitacaoAgeInfo(refDate).status === statusPrazoFilter;
+          const refDate = item.data_solicitacao || item.data_criacao;
+          return getOctaSolicitacaoAgeInfo(refDate).status === prazoFilter;
         });
       }
 
       if (query) {
         filtered = filtered.filter(item => {
-          const ticketKey = getOctaTicketUniqueKey(item);
-          const savedNote = getWendellOrderNote(ticketKey);
+          const key = getOctaTicketUniqueKey(item);
+          const noteTxt = getOrderNote(`WENDELL_NOTA_${key}`);
           const nomeExibido = extractCustomerNameFromAssunto(item.assunto_raw || item.assunto_completo || item.titulo);
           const allText = [
             nomeExibido,
             item.assunto_raw,
             item.assunto_completo,
-            item.grupo,
             item.numero,
             getPedidoId(item),
+            item.grupo,
             item.data_criacao,
             item.ultima_atualizacao,
             item.data_solicitacao,
             item.transportadora,
             item.rastreio,
-            savedNote
+            noteTxt
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
       }
 
       filtered.sort((a, b) => {
-        const refA = cleanVal(a.data_solicitacao) ? a.data_solicitacao : a.data_criacao;
-        const refB = cleanVal(b.data_solicitacao) ? b.data_solicitacao : b.data_criacao;
-        const tA = parseDateToTimestamp(refA);
-        const tB = parseDateToTimestamp(refB);
+        const tA = parseDateToTimestamp(a.data_solicitacao || a.data_criacao);
+        const tB = parseDateToTimestamp(b.data_solicitacao || b.data_criacao);
         if (tA === null && tB === null) return 0;
         if (tA === null) return 1;
         if (tB === null) return -1;
@@ -5576,21 +5686,18 @@
       filtered.forEach((item, idx) => {
         const numTicket = cleanVal(item.numero);
         const pedidoId = getPedidoId(item);
+        const ticketKey = getOctaTicketUniqueKey(item);
+        const noteKey = `WENDELL_NOTA_${ticketKey}`;
+        const savedNote = getOrderNote(noteKey);
+        const isNovoTicket = !cleanVal(savedNote);
+        const statusId = `note-status-wendell-${idx}`;
         const assuntoOrig = item.assunto_raw || item.assunto_completo || '';
         const tituloExibido = extractCustomerNameFromAssunto(assuntoOrig || item.titulo) || '-';
         const tooltipAssunto = assuntoOrig && assuntoOrig !== tituloExibido ? ` (${assuntoOrig})` : '';
-        const ticketKey = getOctaTicketUniqueKey(item);
-        const noteStorageKey = getWendellNoteStorageKey(ticketKey);
-        const savedNote = getWendellOrderNote(ticketKey);
-        const statusId = `wendell-note-status-${idx}`;
-
-        const hasNoInteractionYet = !cleanVal(savedNote);
-        const newBadgeHtml = hasNoInteractionYet
-          ? `<span class="wendell-new-badge" title="Ticket ainda sem anotação / interação">NEW</span>`
-          : '';
+        const novoBadgeHtml = isNovoTicket ? `<span class="wendell-new-badge" title="Ticket ainda sem nota preenchida">Novo</span>` : '';
 
         const titleHtml = numTicket
-          ? `<a href="https://app.octadesk.com/ticket/edit/${encodeURIComponent(numTicket)}" target="_blank" class="ticket-title-link" title="Abrir ticket #${numTicket} no OctaDesk${escapeHtmlAttr(tooltipAssunto)}">${escapeHtmlText(tituloExibido)}</a>`
+          ? `<a href="https://app.octadesk.com/ticket/edit/${encodeURIComponent(numTicket)}" target="_blank" class="ticket-title-link" title="Abrir ticket #${escapeHtmlAttr(numTicket)} no OctaDesk${escapeHtmlAttr(tooltipAssunto)}">${escapeHtmlText(tituloExibido)}</a>`
           : `<strong title="${escapeHtmlAttr(assuntoOrig || tituloExibido)}">${escapeHtmlText(tituloExibido)}</strong>`;
 
         let orderBtnHtml = '';
@@ -5598,39 +5705,39 @@
           if (activeWendellTab === 'MERCADO LIVRE') {
             const linkML = `https://vendedores.mercadolivre.com.br/vendas/${encodeURIComponent(pedidoId)}/detalhe`;
             orderBtnHtml = `
-              <a href="${linkML}" target="_blank" class="order-link-box" title="Abrir pedido ${pedidoId} no Mercado Livre">
+              <a href="${linkML}" target="_blank" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} no Mercado Livre">
                 <img src="${ML_LOGO_URL}" class="ml-logo-img" alt="ML">
                 <span>${escapeHtmlText(pedidoId)}</span>
               </a>`;
           } else if (activeWendellTab === 'AMAZON') {
             const linkAMZ = `https://sellercentral.amazon.com/orders-v3/order/${encodeURIComponent(pedidoId)}`;
             orderBtnHtml = `
-              <a href="${linkAMZ}" target="_blank" class="order-link-box" title="Abrir pedido ${pedidoId} na Amazon">
+              <a href="${linkAMZ}" target="_blank" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} na Amazon">
                 <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" alt="Amazon">
                 <span>${escapeHtmlText(pedidoId)}</span>
               </a>`;
           } else if (activeWendellTab === 'SHOPEE') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido Shopee: ${pedidoId}">
+              <span class="order-link-box" title="Número do Pedido Shopee: ${escapeHtmlAttr(pedidoId)}">
                 <img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee">
                 <span>${escapeHtmlText(pedidoId)}</span>
               </span>`;
           } else if (activeWendellTab === 'VIA') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido VIA (Casas Bahia): ${pedidoId}">
+              <span class="order-link-box" title="Número do Pedido VIA (Casas Bahia): ${escapeHtmlAttr(pedidoId)}">
                 <img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA">
                 <span>${escapeHtmlText(pedidoId)}</span>
               </span>`;
           } else if (activeWendellTab === 'MAGAZINE LUIZA') {
             orderBtnHtml = `
-              <span class="order-link-box" title="Número do Pedido Magazine Luiza: ${pedidoId}">
+              <span class="order-link-box" title="Número do Pedido Magazine Luiza: ${escapeHtmlAttr(pedidoId)}">
                 <img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine Luiza">
                 <span>${escapeHtmlText(pedidoId)}</span>
               </span>`;
           }
         }
 
-        const refDate = cleanVal(item.data_solicitacao) ? item.data_solicitacao : item.data_criacao;
+        const refDate = item.data_solicitacao || item.data_criacao;
         const ageInfo = getOctaSolicitacaoAgeInfo(refDate);
         let rowClass = '';
         let prazoBadgeHtml = '';
@@ -5643,265 +5750,247 @@
         }
 
         const safeKeyAttr = escapeHtmlAttr(ticketKey);
-        const safeNoteKeyAttr = escapeHtmlAttr(noteStorageKey);
-        const rastreioVal = cleanVal(item.rastreio);
-        const rastreioCellHtml = rastreioVal
-          ? `<span class="badge-count nf-copy-badge rastreio-copy-badge" title="Clique para copiar o rastreio: ${escapeHtmlAttr(rastreioVal)}" onclick="copyRastreioToClipboard('${escapeHtmlAttr(rastreioVal)}', this)">${escapeHtmlText(rastreioVal)}</span>`
-          : '-';
+        const safeNoteKeyAttr = escapeHtmlAttr(noteKey);
 
         tbody.innerHTML += `<tr class="${rowClass}">
           <td>
             <div class="wendell-title-stack">
               <div class="wendell-title-top">
-                ${newBadgeHtml}
-                ${titleHtml}
+                ${novoBadgeHtml}
+                ${orderBtnHtml}
               </div>
-              ${orderBtnHtml ? `<div>${orderBtnHtml}</div>` : ''}
+              ${titleHtml}
             </div>
           </td>
           <td><span class="grupo-pill-badge">${escapeHtmlText(item.grupo || '-')}</span></td>
-          <td>${escapeHtmlText(item.data_criacao || '-')}${!cleanVal(item.data_solicitacao) ? prazoBadgeHtml : ''}</td>
+          <td>${escapeHtmlText(item.data_criacao || '-')}${!item.data_solicitacao ? prazoBadgeHtml : ''}</td>
           <td>${escapeHtmlText(item.ultima_atualizacao || '-')}</td>
-          <td><strong>${escapeHtmlText(item.data_solicitacao || '-')}</strong>${cleanVal(item.data_solicitacao) ? prazoBadgeHtml : ''}</td>
+          <td><strong>${escapeHtmlText(item.data_solicitacao || '-')}</strong>${item.data_solicitacao ? prazoBadgeHtml : ''}</td>
           <td>${escapeHtmlText(item.transportadora || '-')}</td>
-          <td>${rastreioCellHtml}</td>
+          <td>${escapeHtmlText(item.rastreio || '-')}</td>
           <td>
             <div class="note-box-wrapper">
-              <textarea class="note-textarea" placeholder="Anotação de Wendell..." onchange="saveOrderNote('${safeNoteKeyAttr}', this.value, '${statusId}'); renderWendellTable();">${escapeHtmlText(savedNote)}</textarea>
+              <textarea class="note-textarea" placeholder="Escreva uma nota sobre o andamento..." onchange="saveOrderNote('${safeNoteKeyAttr}', this.value, '${statusId}'); renderWendellTable();">${escapeHtmlText(savedNote)}</textarea>
               <span id="${statusId}" class="note-status"></span>
             </div>
           </td>
           <td>
-            <button type="button" class="btn-resolvido-agente" title="Marcar ticket como resolvido e remover da lista" onclick="resolveWendellTicket('${safeKeyAttr}')">✓ Resolvido</button>
+            <button type="button" class="btn-resolvido-agente" onclick="resolveTicketWendell('${safeKeyAttr}')" title="Marcar como resolvido e remover desta lista">✅ Resolvido</button>
           </td>
         </tr>`;
       });
     }
 
-    // ================= OCORRÊNCIAS DE ENTREGAS (FALHAS DE ENTREGAS) =================
-    const FALHAS_CLASSIFICADAS_SENT_KEYS = new Set();
-
-    function resolveTratativaMarketplace(item) {
-      const mpNorm = normalizeText(item.marketplace || item.marketplace_raw || '');
-      if (mpNorm.includes('MERCADO LIVRE') || mpNorm.includes('MERCADOLIVRE') || mpNorm === 'ML') return 'MERCADO LIVRE';
-      if (mpNorm.includes('AMAZON') || mpNorm === 'AMZ') return 'AMAZON';
-      if (mpNorm.includes('VIA') || mpNorm.includes('CASAS BAHIA') || mpNorm.includes('PONTO') || mpNorm.includes('VAREJO')) return 'VIA';
-      if (mpNorm.includes('SHOPEE') || mpNorm.includes('SHOPPE')) return 'SHOPEE';
-      if (mpNorm.includes('MAGAZINE') || mpNorm.includes('MAGALU')) return 'MAGAZINE LUIZA';
-      return 'OUTROS';
+    // ================= OCORRÊNCIAS DE ENTREGAS: FALHAS DE ENTREGAS (INTEGRADO COM SOLUÇÃO E VISTO SAC DO INDEX 2_2) =================
+    function getSolucaoSalvaFalha(pedido) {
+      if (!pedido) return "";
+      return sharedNotesMap[`${PREFIXO_SOLUCAO}${pedido}`] || "";
     }
 
-    function resolveTratativaSubTab(item) {
-      if (!item) return null;
-      const statusNorm = normalizeText(item.status || item.status_raw || '');
-      if (statusNorm !== 'PROBLEMA') return null;
-
-      const acaoRaw = cleanVal(item.acao_raw !== undefined ? item.acao_raw : item.acao);
-      const acaoNorm = normalizeText(acaoRaw);
-
-      if (!acaoNorm) {
-        return 'NOVA_OCORRENCIA';
+    function getStatusSacSalvoFalha(pedido) {
+      if (!pedido) return { tratado: false, dataHora: "" };
+      const val = sharedNotesMap[`${PREFIXO_SAC_TRATADO}${pedido}`];
+      if (!val) return { tratado: false, dataHora: "" };
+      try {
+        const parsed = JSON.parse(val);
+        return { tratado: Boolean(parsed.tratado), dataHora: parsed.dataHora || "" };
+      } catch (e) {
+        return { tratado: val === "true" || val === "1", dataHora: "" };
       }
-      if (acaoNorm === 'SAC') {
-        return 'SAC';
-      }
-      if (acaoNorm === 'ATENDIDO' || acaoNorm === 'ATENDIDA' || acaoNorm === 'ATENDIDOS' || acaoNorm === 'ATENDIDAS') {
-        return 'ATENDIDOS';
-      }
-      return null;
     }
 
-    function ensureFalhaEntregaClassificada(item) {
-      if (!item) return 'Outros';
-      const existingRaw = cleanVal(item.classificacao_raw);
-      if (existingRaw) {
-        item.classificacao = existingRaw;
-        return existingRaw;
+    async function salvarSolucaoFalha(pedido, textoSolucao, statusElemId) {
+      if (!pedido) return;
+      const chavePlanilha = `${PREFIXO_SOLUCAO}${pedido}`;
+      const textoLimpo = String(textoSolucao || "").trim();
+      sharedNotesMap[chavePlanilha] = textoLimpo;
+
+      const statusEl = document.getElementById(statusElemId);
+      if (statusEl) {
+        statusEl.className = "note-status saving";
+        statusEl.textContent = "Salvando solução...";
       }
-
-      const computed = cleanVal(item.classificacao) || classificarDescricaoFalhaEntregaJS(item.descricao);
-      item.classificacao = computed;
-      item.classificacao_raw = computed;
-
-      const ped = cleanVal(item.pedido);
-      const nf = cleanVal(item.nf);
-      const uniqueKey = ped || (nf ? `NF:${nf}` : '');
-      if (uniqueKey && !FALHAS_CLASSIFICADAS_SENT_KEYS.has(uniqueKey)) {
-        FALHAS_CLASSIFICADAS_SENT_KEYS.add(uniqueKey);
-        fetch(TRATATIVAS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            salvar_classificacao: true,
-            pedido: ped,
-            nf: nf,
-            classificacao: computed
-          })
-        }).catch(err => console.error('Erro ao salvar Coluna Classificação:', err));
-      }
-
-      return computed;
-    }
-
-    function getClassificacaoBadgeHtml(classificacao) {
-      const norm = normalizeText(classificacao);
-      if (norm === 'CONTATO OU ENDERECO') {
-        return `<span class="badge-count" style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">📍 Contato ou Endereço</span>`;
-      }
-      if (norm === 'CLIENTE AUSENTE') {
-        return `<span class="badge-count" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">🏠 Cliente Ausente</span>`;
-      }
-      if (norm === 'RECUSA DO CLIENTE') {
-        return `<span class="badge-count" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;">🚫 Recusa do Cliente</span>`;
-      }
-      return `<span class="badge-count" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;">📋 Outros</span>`;
-    }
-
-    function isIdEmailRespondido(item) {
-      if (!item) return false;
-      return normalizeText(item.id_email) === 'RESPONDIDO';
-    }
-
-    function getIdEmailBellHtml(item) {
-      if (!isIdEmailRespondido(item)) return '';
-      const ped = cleanVal(item.pedido);
-      const nf = cleanVal(item.nf);
-      if (!ped && !nf) return '';
-      return `<button type="button" class="id-email-bell-btn" title="E-mail respondido! Clique para remover a notificação e apagar o valor da Coluna ID Email na planilha." onclick="event.stopPropagation(); clearIdEmailRespondido('${escapeHtmlAttr(ped)}', '${escapeHtmlAttr(nf)}', this)">🔔</button>`;
-    }
-
-    async function clearIdEmailRespondido(pedidoId, nfVal, btnEl) {
-      const cleanPed = cleanVal(pedidoId);
-      const cleanNf = cleanVal(nfVal);
-      if (!cleanPed && !cleanNf) return;
-
-      if (btnEl) {
-        btnEl.disabled = true;
-      }
-
-      const matchItem = (r) =>
-        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
-        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf);
-
-      (rawDataTratativas || []).forEach(r => {
-        if (matchItem(r)) r.id_email = '';
-      });
-      (rawDataNotionTratsAtrasos || []).forEach(r => {
-        if (matchItem(r)) r.id_email = '';
-      });
-
-      renderTratativasTable();
-      renderAtrasosTable();
 
       try {
-        await fetch(TRATATIVAS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            limpar_id_email: true,
-            pedido: cleanPed,
-            nf: cleanNf
-          })
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ pedido: chavePlanilha, nota: textoLimpo })
         });
+        if (statusEl) {
+          statusEl.className = "note-status saved";
+          statusEl.textContent = "✓ Solução salva";
+          setTimeout(() => { if (statusEl) statusEl.textContent = ""; }, 2800);
+        }
+        atualizarCardsKPIFalhasEntrega();
+        exibirToast(`Solução do pedido ${pedido} salva na planilha!`);
       } catch (err) {
-        console.error('Erro ao limpar Coluna ID Email:', err);
+        if (statusEl) {
+          statusEl.className = "note-status error";
+          statusEl.textContent = "Erro ao salvar";
+        }
+        exibirToast("Erro ao salvar solução na planilha.", true);
       }
     }
 
-    function getTratativasPedidoLinkHtml(mpKey, pedidoId) {
-      const cleanId = cleanVal(pedidoId);
-      if (!cleanId) return '<span style="color:#94a3b8;">-</span>';
+    async function alternarVistoSacFalha(pedido, isChecked) {
+      if (!pedido) return;
+      const chavePlanilha = `${PREFIXO_SAC_TRATADO}${pedido}`;
+      const agora = new Date();
+      const dataHoraFormatada = agora.toLocaleString("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
 
-      if (mpKey === 'ml') {
-        const url = `https://vendedores.mercadolivre.com.br/vendas/${encodeURIComponent(cleanId)}/detalhe`;
-        return `<a href="${url}" target="_blank" class="order-link-box" title="Abrir pedido ${cleanId} no Mercado Livre">
-          <img src="${ML_LOGO_URL}" class="ml-logo-img" alt="ML">
-          <span>${cleanId}</span>
-        </a>`;
+      const valorParaSalvar = isChecked
+        ? JSON.stringify({ tratado: true, dataHora: dataHoraFormatada })
+        : "";
+
+      sharedNotesMap[chavePlanilha] = valorParaSalvar;
+      renderTratativasTable();
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ pedido: chavePlanilha, nota: valorParaSalvar })
+        });
+        exibirToast(isChecked ? `Pedido ${pedido} marcado como Tratado pelo SAC!` : `Pedido ${pedido} desmarcado (Pendente SAC).`);
+      } catch (err) {
+        exibirToast("Erro ao sincronizar status SAC.", true);
       }
-      if (mpKey === 'amz') {
-        const url = `https://sellercentral.amazon.com/orders-v3/order/${encodeURIComponent(cleanId)}`;
-        return `<a href="${url}" target="_blank" class="order-link-box" title="Abrir pedido ${cleanId} na Amazon">
-          <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" alt="Amazon">
-          <span>${cleanId}</span>
-        </a>`;
-      }
-      if (mpKey === 'via') {
-        return `<span class="order-link-box" title="Pedido VIA: ${cleanId}">
-          <img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA">
-          <span>${cleanId}</span>
-        </span>`;
-      }
-      if (mpKey === 'shopee') {
-        return `<span class="order-link-box" title="Pedido Shopee: ${cleanId}">
-          <img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee">
-          <span>${cleanId}</span>
-        </span>`;
-      }
-      if (mpKey === 'magalu') {
-        return `<span class="order-link-box" title="Pedido Magazine Luiza: ${cleanId}">
-          <img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine">
-          <span>${cleanId}</span>
-        </span>`;
-      }
-      return `<strong>${cleanId}</strong>`;
     }
 
-    function copyNfToClipboard(nfVal, elem) {
-      if (!nfVal) return;
-      const onCopied = () => {
-        const origText = elem.getAttribute('data-nf') || nfVal;
-        elem.classList.add('copied');
-        elem.innerText = `✓ ${origText}`;
+    async function recarregarNotasPainelTratativas() {
+      atualizarBadgeStatusTrat("Sincronizando...", "loading");
+      try {
+        const bust = "&t=" + new Date().getTime();
+        const [notesResp, notionResp] = await Promise.all([
+          fetch(NOTAS_CSV_URL + bust, { cache: "no-store" }),
+          fetch(SHEET_CSV_URLS.NOTION_TRATS + bust, { cache: "no-store" })
+        ]);
+
+        if (notesResp.ok) {
+          const notesTxt = await notesResp.text();
+          sharedNotesMap = parseCSVNotes(notesTxt);
+        }
+        if (notionResp.ok) {
+          const notionTxt = await notionResp.text();
+          const notionParsed = parseNotionTratsCsvLive(notionTxt);
+          rawDataTratativas = notionParsed.tratativas;
+          rawDataNotionTratsAtrasos = notionParsed.atrasos;
+        }
+
+        renderAllTratativasClientes();
+        renderAllAtrasos();
+        atualizarBadgeStatusTrat("Sincronizado (Notas_Painel)", "success");
+        exibirToast("Dados e notas sincronizados com sucesso!");
+      } catch (err) {
+        atualizarBadgeStatusTrat("Erro ao sincronizar", "error");
+        exibirToast("Falha ao sincronizar com a planilha.", true);
+      }
+    }
+
+    function atualizarCardsKPIFalhasEntrega() {
+      const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp] || 'MERCADO LIVRE';
+      const baseList = getBaseTratativasList();
+      const mpList = baseList.filter(item => resolveTratativaMarketplace(item) === mpCanonical);
+
+      const qtdNova = mpList.filter(item => getTratativaEtapa(item) === 'NOVA_OCORRENCIA').length;
+      const qtdSac = mpList.filter(item => getTratativaEtapa(item) === 'SAC').length;
+      const qtdAtendidos = mpList.filter(item => getTratativaEtapa(item) === 'ATENDIDOS').length;
+
+      let comSolucao = 0;
+      let vistoSac = 0;
+      let pendentesSac = 0;
+
+      mpList.forEach(item => {
+        const ped = getPedidoId(item);
+        const sol = getSolucaoSalvaFalha(ped);
+        const sac = getStatusSacSalvoFalha(ped);
+        if (sol.trim().length > 0) comSolucao++;
+        if (sac.tratado) vistoSac++;
+        else pendentesSac++;
+      });
+
+      const elTotal = document.getElementById('trat-total');
+      const elNova = document.getElementById('trat-nova-ocorrencia');
+      const elSac = document.getElementById('trat-sac');
+      const elAtend = document.getElementById('trat-atendidos');
+      const elComSol = document.getElementById('trat-com-solucao');
+      const elVistoSac = document.getElementById('trat-visto-sac');
+      const elPendSac = document.getElementById('trat-pendentes-sac');
+
+      if (elTotal) elTotal.innerText = mpList.length;
+      if (elNova) elNova.innerText = qtdNova;
+      if (elSac) elSac.innerText = qtdSac;
+      if (elAtend) elAtend.innerText = qtdAtendidos;
+      if (elComSol) elComSol.innerText = comSolucao;
+      if (elVistoSac) elVistoSac.innerText = vistoSac;
+      if (elPendSac) elPendSac.innerText = pendentesSac;
+    }
+
+    function resolveTratativaMarketplace(item) {
+      if (!item) return 'OUTROS';
+      if (item.marketplace && ['MERCADO LIVRE', 'AMAZON', 'VIA', 'SHOPEE', 'MAGAZINE LUIZA'].includes(item.marketplace)) {
+        return item.marketplace;
+      }
+      return mapMarketplaceLiveJS(item.marketplace_raw || item.marketplace || '');
+    }
+
+    function getTratativaEtapa(item) {
+      const acaoNorm = normalizeText(item.acao || item.acao_raw || '');
+      if (acaoNorm === 'SAC' || acaoNorm.includes('CONTATO FEITO PELO SAC') || acaoNorm.includes('CONTATO SAC')) return 'SAC';
+      if (['ATENDIDO', 'ATENDIDA', 'ATENDIDOS', 'ATENDIDAS'].includes(acaoNorm) || acaoNorm.includes('FINALIZADO')) return 'ATENDIDOS';
+      return 'NOVA_OCORRENCIA';
+    }
+
+    function getBaseTratativasList() {
+      return (rawDataTratativas || []).filter(item => {
+        const statusNorm = normalizeText(item.status || item.status_raw || '');
+        if (statusNorm && statusNorm !== 'PROBLEMA') return false;
+        return Boolean(getPedidoId(item) || item.comprador || item.descricao);
+      });
+    }
+
+    function copyTextToClipboard(text, btnElem) {
+      if (!text || text === '-') return;
+      const markCopied = () => {
+        if (!btnElem) return;
+        const origHtml = btnElem.innerHTML;
+        btnElem.classList.add('copied');
+        btnElem.innerHTML = '✓ Copiado';
         setTimeout(() => {
-          elem.classList.remove('copied');
-          elem.innerText = origText;
-        }, 1600);
+          btnElem.classList.remove('copied');
+          btnElem.innerHTML = origHtml;
+        }, 1400);
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(nfVal).then(onCopied).catch(() => fallbackCopyText(nfVal, onCopied));
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+          fallbackCopyText(text);
+          markCopied();
+        });
       } else {
-        fallbackCopyText(nfVal, onCopied);
+        fallbackCopyText(text);
+        markCopied();
       }
     }
 
-    function copyRastreioToClipboard(rastreioVal, elem) {
-      if (!rastreioVal) return;
-      const origText = elem.innerText;
-      const onCopied = () => {
-        elem.classList.add('copied');
-        elem.innerText = '✓ Copiado!';
-        setTimeout(() => {
-          elem.classList.remove('copied');
-          elem.innerText = origText;
-        }, 1500);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(rastreioVal).then(onCopied).catch(() => fallbackCopyText(rastreioVal, onCopied));
-      } else {
-        fallbackCopyText(rastreioVal, onCopied);
-      }
-    }
-
-    function fallbackCopyText(text, callback) {
+    function fallbackCopyText(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand('copy');
-        if (callback) callback();
-      } catch (e) {}
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
     }
 
-    function formatTodayDateTimeBR() {
+    function formatarDataHoraAtualPlanilha() {
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -5911,48 +6000,84 @@
       return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
     }
 
-    async function updateTratativaAcao(pedidoId, nfVal, novaAcao, statusElemId) {
-      const cleanPed = cleanVal(pedidoId);
-      const cleanNf = cleanVal(nfVal);
-      if (!cleanPed && !cleanNf) return;
-      const dataAgora = formatTodayDateTimeBR();
+    function atualizarContadoresTratativas() {
+      const baseList = getBaseTratativasList();
+      const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp] || 'MERCADO LIVRE';
+      const mpDisplay = TRATATIVAS_MP_DISPLAY[activeTratativasMp] || 'Mercado Livre';
 
-      const item = (rawDataTratativas || []).find(r =>
-        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
-        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
+      const countsMp = { ml: 0, amz: 0, via: 0, shopee: 0, magalu: 0 };
+      baseList.forEach(item => {
+        const mp = resolveTratativaMarketplace(item);
+        if (mp === 'MERCADO LIVRE') countsMp.ml++;
+        else if (mp === 'AMAZON') countsMp.amz++;
+        else if (mp === 'VIA') countsMp.via++;
+        else if (mp === 'SHOPEE') countsMp.shopee++;
+        else if (mp === 'MAGAZINE LUIZA') countsMp.magalu++;
+      });
+
+      const elCountMl = document.getElementById('count-mp-trat-ml');
+      const elCountAmz = document.getElementById('count-mp-trat-amz');
+      const elCountVia = document.getElementById('count-mp-trat-via');
+      const elCountShopee = document.getElementById('count-mp-trat-shopee');
+      const elCountMagalu = document.getElementById('count-mp-trat-magalu');
+
+      if (elCountMl) elCountMl.innerText = countsMp.ml;
+      if (elCountAmz) elCountAmz.innerText = countsMp.amz;
+      if (elCountVia) elCountVia.innerText = countsMp.via;
+      if (elCountShopee) elCountShopee.innerText = countsMp.shopee;
+      if (elCountMagalu) elCountMagalu.innerText = countsMp.magalu;
+
+      const mpList = baseList.filter(item => resolveTratativaMarketplace(item) === mpCanonical);
+      const qtdNova = mpList.filter(item => getTratativaEtapa(item) === 'NOVA_OCORRENCIA').length;
+      const qtdSac = mpList.filter(item => getTratativaEtapa(item) === 'SAC').length;
+      const qtdAtendidos = mpList.filter(item => getTratativaEtapa(item) === 'ATENDIDOS').length;
+
+      const elSubNova = document.getElementById('count-subtab-trat-nova');
+      const elSubSac = document.getElementById('count-subtab-trat-sac');
+      const elSubAtend = document.getElementById('count-subtab-trat-atendidos');
+
+      if (elSubNova) elSubNova.innerText = qtdNova;
+      if (elSubSac) elSubSac.innerText = qtdSac;
+      if (elSubAtend) elSubAtend.innerText = qtdAtendidos;
+
+      const elLabelTotal = document.getElementById('trat-card-total-label');
+      if (elLabelTotal) elLabelTotal.innerText = `Total (${mpDisplay})`;
+
+      atualizarCardsKPIFalhasEntrega();
+    }
+
+    function populateTratativasTranspFilter() {
+      const transpSelect = document.getElementById('filter-transp-trat-unificado');
+      if (!transpSelect) return;
+
+      const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp] || 'MERCADO LIVRE';
+      const prevVal = transpSelect.value;
+      const baseList = getBaseTratativasList().filter(item =>
+        resolveTratativaMarketplace(item) === mpCanonical &&
+        getTratativaEtapa(item) === activeTratativasSubTab
       );
-      if (item) {
-        item.acao = novaAcao;
-        item.acao_raw = novaAcao;
-        item.data_mudanca = dataAgora;
-      }
 
-      const statusEl = document.getElementById(statusElemId);
-      if (statusEl) {
-        statusEl.className = 'trat-action-status saving';
-        statusEl.innerText = 'Atualizando planilha...';
-      }
+      const transpSet = new Set();
+      baseList.forEach(item => {
+        if (item.transportadora) transpSet.add(item.transportadora);
+      });
 
-      try {
-        await fetch(TRATATIVAS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            pedido: cleanPed,
-            nf: cleanNf,
-            acao: novaAcao,
-            data_mudanca: dataAgora
-          })
-        });
+      transpSelect.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
+      Array.from(transpSet).sort().forEach(t => {
+        transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${escapeHtmlText(t)}</option>`;
+      });
 
-        renderAllTratativasClientes();
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'trat-action-status error';
-          statusEl.innerText = 'Erro ao atualizar.';
-        }
+      if (Array.from(transpSet).includes(prevVal)) {
+        transpSelect.value = prevVal;
+      } else {
+        transpSelect.value = 'TODAS';
       }
+    }
+
+    function renderAllTratativasClientes() {
+      atualizarContadoresTratativas();
+      populateTratativasTranspFilter();
+      renderTratativasTable();
     }
 
     function switchTabTratativasMp(mpKey, btn) {
@@ -5962,101 +6087,67 @@
       renderAllTratativasClientes();
     }
 
-    function switchSubTabTratativas(subTabKey, btn) {
-      activeTratativasSubTab = subTabKey;
+    function switchSubTabTratativas(subKey, btn) {
+      activeTratativasSubTab = subKey;
       document.querySelectorAll('#trat-sub-tabs .sub-tab-btn').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      populateTratativasTranspFilter();
       renderTratativasTable();
     }
 
-    function renderAllTratativasClientes() {
-      const list = rawDataTratativas || [];
-      const activeMpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp];
+    function getPedidoLinkHtmlTratativa(pedidoId, mpCanonical) {
+      if (!pedidoId) return '<span>-</span>';
+      const safePed = escapeHtmlText(pedidoId);
+      const encodedPed = encodeURIComponent(pedidoId);
 
-      const mpTotals = {
-        'MERCADO LIVRE': 0,
-        'AMAZON': 0,
-        'VIA': 0,
-        'SHOPEE': 0,
-        'MAGAZINE LUIZA': 0
-      };
-
-      let cNova = 0, cSac = 0, cAtendidos = 0;
-
-      list.forEach(item => {
-        const subTab = resolveTratativaSubTab(item);
-        if (!subTab) return;
-
-        if (subTab === 'NOVA_OCORRENCIA') {
-          ensureFalhaEntregaClassificada(item);
-        }
-
-        const mp = resolveTratativaMarketplace(item);
-
-        if (mpTotals[mp] !== undefined && subTab !== 'ATENDIDOS') {
-          mpTotals[mp]++;
-        }
-
-        if (mp === activeMpCanonical) {
-          if (subTab === 'NOVA_OCORRENCIA') cNova++;
-          else if (subTab === 'SAC') cSac++;
-          else if (subTab === 'ATENDIDOS') cAtendidos++;
-        }
-      });
-
-      const elTabMl = document.getElementById('count-mp-trat-ml');
-      const elTabAmz = document.getElementById('count-mp-trat-amz');
-      const elTabVia = document.getElementById('count-mp-trat-via');
-      const elTabShopee = document.getElementById('count-mp-trat-shopee');
-      const elTabMagalu = document.getElementById('count-mp-trat-magalu');
-
-      if (elTabMl) elTabMl.innerText = mpTotals['MERCADO LIVRE'];
-      if (elTabAmz) elTabAmz.innerText = mpTotals['AMAZON'];
-      if (elTabVia) elTabVia.innerText = mpTotals['VIA'];
-      if (elTabShopee) elTabShopee.innerText = mpTotals['SHOPEE'];
-      if (elTabMagalu) elTabMagalu.innerText = mpTotals['MAGAZINE LUIZA'];
-
-      const totalMpAtual = cNova + cSac + cAtendidos;
-      const elCardTotalLabel = document.getElementById('trat-card-total-label');
-      const elTotal = document.getElementById('trat-total');
-      const elNova = document.getElementById('trat-nova-ocorrencia');
-      const elSac = document.getElementById('trat-sac');
-      const elAtendidos = document.getElementById('trat-atendidos');
-
-      if (elCardTotalLabel) elCardTotalLabel.innerText = `Total (${TRATATIVAS_MP_DISPLAY[activeTratativasMp]})`;
-      if (elTotal) elTotal.innerText = totalMpAtual;
-      if (elNova) elNova.innerText = cNova;
-      if (elSac) elSac.innerText = cSac;
-      if (elAtendidos) elAtendidos.innerText = cAtendidos;
-
-      const elSubNova = document.getElementById('count-subtab-trat-nova');
-      const elSubSac = document.getElementById('count-subtab-trat-sac');
-      const elSubAtendidos = document.getElementById('count-subtab-trat-atendidos');
-
-      if (elSubNova) elSubNova.innerText = cNova;
-      if (elSubSac) elSubSac.innerText = cSac;
-      if (elSubAtendidos) elSubAtendidos.innerText = cAtendidos;
-
-      const transpSel = document.getElementById('filter-transp-trat-unificado');
-      if (transpSel) {
-        const currentVal = transpSel.value || 'TODAS';
-        const transpSet = new Set();
-        list.forEach(item => {
-          if (resolveTratativaSubTab(item) && resolveTratativaMarketplace(item) === activeMpCanonical) {
-            const t = cleanVal(item.transportadora);
-            if (t) transpSet.add(t);
-          }
-        });
-        transpSel.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
-        Array.from(transpSet).sort().forEach(t => {
-          transpSel.innerHTML += `<option value="${escapeHtmlAttr(t)}">${escapeHtmlText(t)}</option>`;
-        });
-        if (Array.from(transpSet).includes(currentVal)) {
-          transpSel.value = currentVal;
-        }
+      if (mpCanonical === 'MERCADO LIVRE') {
+        const url = `https://vendedores.mercadolivre.com.br/vendas/${encodedPed}/detalhe`;
+        return `<a href="${url}" target="_blank" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} no Mercado Livre">
+          <img src="${ML_LOGO_URL}" class="ml-logo-img" alt="ML">
+          <span>${safePed}</span>
+        </a>`;
       }
+      if (mpCanonical === 'AMAZON') {
+        const url = `https://sellercentral.amazon.com/orders-v3/order/${encodedPed}`;
+        return `<a href="${url}" target="_blank" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} na Amazon">
+          <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" alt="Amazon">
+          <span>${safePed}</span>
+        </a>`;
+      }
+      if (mpCanonical === 'VIA') {
+        return `<span class="order-link-box" title="Pedido VIA (Casas Bahia): ${escapeHtmlAttr(pedidoId)}">
+          <img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      if (mpCanonical === 'SHOPEE') {
+        return `<span class="order-link-box" title="Pedido Shopee: ${escapeHtmlAttr(pedidoId)}">
+          <img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      if (mpCanonical === 'MAGAZINE LUIZA') {
+        return `<span class="order-link-box" title="Pedido Magazine Luiza: ${escapeHtmlAttr(pedidoId)}">
+          <img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine Luiza">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      return `<span class="order-link-box"><span>${safePed}</span></span>`;
+    }
 
-      renderTratativasTable();
+    function getClassificacaoBadgeHtml(classificacao) {
+      const c = classificacao || 'Outros';
+      const norm = normalizeText(c);
+      if (norm.includes('RECUSA')) {
+        return `<span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:700; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;">🚫 ${escapeHtmlText(c)}</span>`;
+      }
+      if (norm.includes('AUSENTE')) {
+        return `<span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:700; background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">🏠 ${escapeHtmlText(c)}</span>`;
+      }
+      if (norm.includes('CONTATO') || norm.includes('ENDERECO')) {
+        return `<span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:700; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc;">📍 ${escapeHtmlText(c)}</span>`;
+      }
+      return `<span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:700; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">📋 ${escapeHtmlText(c)}</span>`;
     }
 
     function renderTratativasTable() {
@@ -6064,348 +6155,481 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp];
+      atualizarContadoresTratativas();
+
+      const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp] || 'MERCADO LIVRE';
+      const mpDisplay = TRATATIVAS_MP_DISPLAY[activeTratativasMp] || 'Mercado Livre';
+
       const query = normalizeText(document.getElementById('search-trat-unificado')?.value || '');
+      const statusSacFilter = document.getElementById('filter-status-sac-trat')?.value || 'TODOS';
+      const classificacaoFilter = document.getElementById('filter-classificacao-trat-unificado')?.value || 'TODAS';
       const transpFilter = document.getElementById('filter-transp-trat-unificado')?.value || 'TODAS';
-      const classifFilter = document.getElementById('filter-classificacao-trat-unificado')?.value || 'TODAS';
 
-      let filtered = (rawDataTratativas || []).filter(item => {
-        return resolveTratativaMarketplace(item) === mpCanonical &&
-               resolveTratativaSubTab(item) === activeTratativasSubTab;
-      });
+      let list = getBaseTratativasList().filter(item =>
+        resolveTratativaMarketplace(item) === mpCanonical &&
+        getTratativaEtapa(item) === activeTratativasSubTab
+      );
 
-      filtered.forEach(item => {
-        if (activeTratativasSubTab === 'NOVA_OCORRENCIA') {
-          ensureFalhaEntregaClassificada(item);
-        } else if (!cleanVal(item.classificacao)) {
-          item.classificacao = cleanVal(item.classificacao_raw) || classificarDescricaoFalhaEntregaJS(item.descricao);
-        }
-      });
+      if (statusSacFilter !== 'TODOS') {
+        list = list.filter(item => {
+          const statusSac = getStatusSacSalvoFalha(getPedidoId(item));
+          if (statusSacFilter === 'TRATADO') return statusSac.tratado;
+          if (statusSacFilter === 'PENDENTE') return !statusSac.tratado;
+          return true;
+        });
+      }
 
-      if (classifFilter !== 'TODAS') {
-        filtered = filtered.filter(item => normalizeText(item.classificacao) === normalizeText(classifFilter));
+      if (classificacaoFilter !== 'TODAS') {
+        list = list.filter(item => {
+          const clf = item.classificacao || classificarDescricaoFalhaEntregaJS(item.descricao);
+          return normalizeText(clf) === normalizeText(classificacaoFilter);
+        });
       }
 
       if (transpFilter !== 'TODAS') {
-        filtered = filtered.filter(item => cleanVal(item.transportadora) === transpFilter);
+        list = list.filter(item => (item.transportadora || '') === transpFilter);
       }
 
       if (query) {
-        filtered = filtered.filter(item => {
+        list = list.filter(item => {
+          const ped = getPedidoId(item);
+          const solucaoSalva = getSolucaoSalvaFalha(ped);
+          const clf = item.classificacao || classificarDescricaoFalhaEntregaJS(item.descricao);
           const allText = [
-            item.pedido,
+            ped,
             item.comprador,
             item.transportadora,
             item.nf,
-            item.classificacao,
-            item.descricao
+            clf,
+            item.descricao,
+            item.data_mudanca,
+            solucaoSalva
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
       }
 
-      const subTabLabelMap = {
-        'NOVA_OCORRENCIA': 'Nova Ocorrência',
-        'SAC': 'SAC',
-        'ATENDIDOS': 'Atendidos'
-      };
-
-      if (!filtered.length) {
-        const subLabel = subTabLabelMap[activeTratativasSubTab] || activeTratativasSubTab;
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado na sub-aba ${subLabel} para ${TRATATIVAS_MP_DISPLAY[activeTratativasMp]}.</td></tr>`;
+      if (!list.length) {
+        const subNames = {
+          NOVA_OCORRENCIA: 'Nova Ocorrência',
+          SAC: 'SAC',
+          ATENDIDOS: 'Atendidos'
+        };
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado em ${mpDisplay} &rsaquo; ${subNames[activeTratativasSubTab] || ''}.</td></tr>`;
         return;
       }
 
-      filtered.forEach((item, idx) => {
-        const pedidoId = cleanVal(item.pedido);
+      list.forEach((item, idx) => {
+        const pedidoId = getPedidoId(item);
         const nfVal = cleanVal(item.nf);
-        const statusElemId = `trat-status-${activeTratativasMp}-${idx}`;
-        const pedidoHtml = getTratativasPedidoLinkHtml(activeTratativasMp, pedidoId);
-
-        const nfHtml = nfVal
-          ? `<span class="badge-count nf-copy-badge" data-nf="${escapeHtmlAttr(nfVal)}" title="Clique para copiar a NF ${escapeHtmlAttr(nfVal)}" onclick="copyNfToClipboard('${escapeHtmlAttr(nfVal)}', this)">${escapeHtmlText(nfVal)}</span>`
-          : '<span style="color:#94a3b8;">-</span>';
-
-        const subTabAtual = resolveTratativaSubTab(item);
+        const etapaAtual = getTratativaEtapa(item);
+        const statusElId = `trat-act-status-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
+        const solucaoStatusId = `solucao-status-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
         const safePedidoAttr = escapeHtmlAttr(pedidoId);
         const safeNfAttr = escapeHtmlAttr(nfVal);
+        const classificacaoTxt = item.classificacao || classificarDescricaoFalhaEntregaJS(item.descricao);
 
-        let actionButtonsHtml = '';
-        if (subTabAtual === 'NOVA_OCORRENCIA') {
-          actionButtonsHtml = `
-            <button type="button" class="trat-action-btn btn-sac" title="Mover para SAC" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'SAC', '${statusElemId}')">🎧</button>
-            <button type="button" class="trat-action-btn btn-finalizar" title="Marcar como Atendido" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'Atendido', '${statusElemId}')">✓</button>
-          `;
-        } else if (subTabAtual === 'SAC') {
-          actionButtonsHtml = `
-            <button type="button" class="trat-action-btn btn-finalizar" title="Marcar como Atendido" onclick="updateTratativaAcao('${safePedidoAttr}', '${safeNfAttr}', 'Atendido', '${statusElemId}')">✓</button>
-          `;
-        } else if (subTabAtual === 'ATENDIDOS') {
-          actionButtonsHtml = `<span class="badge-count" style="background:#dcfce7; color:#15803d;">✓ Atendido</span>`;
-        }
+        const solucaoSalva = getSolucaoSalvaFalha(pedidoId);
+        const statusSac = getStatusSacSalvoFalha(pedidoId);
+        const rowClass = statusSac.tratado ? 'row-sac-tratado' : '';
 
-        const classificacaoVal = cleanVal(item.classificacao) || 'Outros';
-        const descricaoVal = cleanVal(item.descricao);
-        const isOutros = normalizeText(classificacaoVal) === 'OUTROS';
-        const classificacaoBadgeHtml = getClassificacaoBadgeHtml(classificacaoVal);
-        const descricaoHtml = isOutros
-          ? `<div style="margin-top:6px; font-size:0.82rem; color:#334155; line-height:1.35;">${escapeHtmlText(descricaoVal || '-')}</div>`
+        const nfHtml = nfVal
+          ? `<button type="button" class="badge-count nf-copy-badge" onclick="copyTextToClipboard('${safeNfAttr}', this)" title="Clique para copiar a NF ${safeNfAttr}">📋 ${escapeHtmlText(nfVal)}</button>`
+          : '<span class="no-comments">-</span>';
+
+        const dataMudancaHtml = item.data_mudanca
+          ? `<span class="trat-data-mudanca">🕒 ${escapeHtmlText(item.data_mudanca)}</span>`
           : '';
 
-        const dataMudancaHtml = cleanVal(item.data_mudanca)
-          ? `<span class="trat-data-mudanca">Atualizado: ${escapeHtmlText(item.data_mudanca)}</span>`
+        const btnSacHtml = etapaAtual !== 'SAC'
+          ? `<button type="button" class="trat-action-btn btn-sac" title="Mover para SAC (Contato feito pelo SAC)" onclick="moverEtapaTratativa('${safePedidoAttr}', 'SAC', '${statusElId}')">🎧</button>`
           : '';
 
-        tbody.innerHTML += `<tr>
-          <td><div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">${pedidoHtml}${getIdEmailBellHtml(item)}</div></td>
-          <td><strong>${escapeHtmlText(cleanVal(item.comprador) || '-')}</strong></td>
-          <td>${escapeHtmlText(cleanVal(item.transportadora) || '-')}</td>
+        const btnFinalizarHtml = etapaAtual !== 'ATENDIDOS'
+          ? `<button type="button" class="trat-action-btn btn-finalizar" title="Finalizar (Mover para Atendidos)" onclick="moverEtapaTratativa('${safePedidoAttr}', 'ATENDIDO', '${statusElId}')">✓</button>`
+          : '';
+
+        const reabrirHtml = etapaAtual === 'ATENDIDOS'
+          ? `<button type="button" class="trat-action-btn btn-sac" title="Reabrir para SAC" onclick="moverEtapaTratativa('${safePedidoAttr}', 'SAC', '${statusElId}')">🎧</button>`
+          : '';
+
+        const sacCheckboxHtml = pedidoId
+          ? `<label class="sac-checkbox-label" title="Marcar se a falha de entrega já foi vista/tratada pelo SAC">
+              <input
+                type="checkbox"
+                class="sac-checkbox-input"
+                ${statusSac.tratado ? 'checked' : ''}
+                onchange="alternarVistoSacFalha('${safePedidoAttr}', this.checked)"
+              />
+              <span class="sac-status-pill ${statusSac.tratado ? 'tratado' : 'pendente'}">
+                ${statusSac.tratado ? '✓ Tratado' : 'Pendente'}
+              </span>
+              ${statusSac.dataHora ? `<span class="sac-detalhe-data">${escapeHtmlText(statusSac.dataHora)}</span>` : ''}
+            </label>`
+          : '<span class="no-comments">-</span>';
+
+        const solucaoHtml = pedidoId
+          ? `<div class="note-box-wrapper">
+              <textarea
+                class="note-textarea"
+                placeholder="Descreva a solução aplicada (ex: reenvio, contato com cliente, ajuste de endereço)..."
+                onchange="salvarSolucaoFalha('${safePedidoAttr}', this.value, '${solucaoStatusId}')"
+              >${escapeHtmlText(solucaoSalva)}</textarea>
+              <span id="${solucaoStatusId}" class="note-status"></span>
+            </div>`
+          : '<span class="no-comments">Sem Nº Pedido</span>';
+
+        tbody.innerHTML += `<tr class="${rowClass}">
+          <td>${getPedidoLinkHtmlTratativa(pedidoId, mpCanonical)}</td>
+          <td><strong>${escapeHtmlText(item.comprador || '-')}</strong></td>
+          <td>${escapeHtmlText(item.transportadora || '-')}</td>
           <td>${nfHtml}</td>
           <td>
-            <div>${classificacaoBadgeHtml}</div>
-            ${descricaoHtml}
+            <div style="margin-bottom:5px;">${getClassificacaoBadgeHtml(classificacaoTxt)}</div>
+            <div style="font-size:0.81rem; color:#334155; line-height:1.35;">${escapeHtmlText(item.descricao || '-')}</div>
           </td>
+          <td>${solucaoHtml}</td>
+          <td style="text-align:center;">${sacCheckboxHtml}</td>
           <td>
-            <div class="trat-actions-group">${actionButtonsHtml}</div>
+            <div class="trat-actions-group">
+              ${btnSacHtml}
+              ${btnFinalizarHtml}
+              ${reabrirHtml}
+            </div>
             ${dataMudancaHtml}
-            <span id="${statusElemId}" class="trat-action-status"></span>
+            <span id="${statusElId}" class="trat-action-status"></span>
           </td>
         </tr>`;
       });
     }
 
+    async function moverEtapaTratativa(pedidoId, novaEtapa, statusElemId) {
+      if (!pedidoId) return;
+      const statusEl = document.getElementById(statusElemId);
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Salvando...';
+      }
+
+      const dataHoraAtual = formatarDataHoraAtualPlanilha();
+      const targetNorm = normalizeText(pedidoId);
+      let updatedLocal = false;
+
+      (rawDataTratativas || []).forEach(item => {
+        if (normalizeText(getPedidoId(item)) === targetNorm) {
+          item.acao = novaEtapa;
+          item.acao_raw = novaEtapa;
+          item.data_mudanca = dataHoraAtual;
+          updatedLocal = true;
+        }
+      });
+
+      const payload = {
+        action: 'update_tratativa_acao',
+        pedido: pedidoId,
+        acao: novaEtapa,
+        data_mudanca: dataHoraAtual
+      };
+
+      try {
+        await fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== TRATATIVAS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+
+        if (statusEl) {
+          statusEl.className = 'trat-action-status saved';
+          statusEl.innerText = '✓ Atualizado!';
+        }
+
+        if (updatedLocal) {
+          setTimeout(() => {
+            renderAllTratativasClientes();
+          }, 350);
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao atualizar';
+        }
+      }
+    }
+
     // ================= OCORRÊNCIAS DE ENTREGAS: ATRASOS =================
-    const ATRASOS_SCRIPT_URL = TRATATIVAS_SCRIPT_URL;
+    function resolveAtrasoMarketplace(item) {
+      if (!item) return 'OUTROS';
+      if (item.marketplace && ['MERCADO LIVRE', 'AMAZON', 'SHOPEE', 'MAGAZINE LUIZA', 'VIA'].includes(item.marketplace)) {
+        return item.marketplace;
+      }
+      return mapMarketplaceLiveJS(item.marketplace_raw || item.marketplace || '');
+    }
 
-    function resolveAtrasoSubTab(item) {
+    function getAtrasoEtapa(item) {
       const statusNorm = normalizeText(item.status || item.status_raw || '');
-      const acaoNorm = normalizeText(item.acao || item.acao_raw || '');
+      if (statusNorm === 'ENTREGUE') return 'FINALIZADOS';
 
-      // Exceto quando Status esteja como Entregue -> vai para Finalizados
-      if (statusNorm === 'ENTREGUE') {
-        return 'FINALIZADOS';
-      }
-      // Segue estritamente o que está escrito na Coluna Ação
-      if (acaoNorm === 'ATRASO COBRADO' || acaoNorm.includes('ATRASO COBRADO')) {
-        return 'ATRASOS_COBRADOS';
-      }
-      if (acaoNorm === 'NOVA PREVISAO' || acaoNorm.includes('NOVA PREVISAO')) {
-        return 'COM_NOVA_PREVISAO';
-      }
+      const acaoNorm = mapAcaoAtrasoLiveJS(item.acao || item.acao_raw || '');
+      if (acaoNorm === 'NOVA PREVISAO') return 'COM_NOVA_PREVISAO';
+      if (acaoNorm === 'ATRASO COBRADO') return 'ATRASOS_COBRADOS';
       return 'NOVOS_ATRASOS';
     }
 
-    function toggleNovaPrevisaoBox(boxId) {
-      const box = document.getElementById(boxId);
-      if (!box) return;
-      const isOpen = box.classList.contains('open');
-      document.querySelectorAll('.nova-prev-inline-box.open').forEach(el => el.classList.remove('open'));
-      if (!isOpen) {
-        box.classList.add('open');
-        const input = box.querySelector('input');
-        if (input) input.focus();
-      }
+    function getBaseAtrasosList() {
+      return (rawDataNotionTratsAtrasos || []).filter(item => {
+        const statusNorm = normalizeText(item.status || item.status_raw || '');
+        const isValidStatus = statusNorm === 'ATRASO' || statusNorm === 'ATRASADO' || statusNorm === 'ENTREGUE';
+        if (!isValidStatus) return false;
+        return Boolean(getPedidoId(item) || item.nf || item.descricao);
+      });
     }
 
-    function normalizeInputDateToBR(rawVal) {
-      const s = cleanVal(rawVal);
-      if (!s) return '';
-      // Se vier YYYY-MM-DD do input date
-      const mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-      if (mIso) {
-        return `${mIso[3].padStart(2, '0')}/${mIso[2].padStart(2, '0')}/${mIso[1]}`;
+    function isPrevisaoDescumpridaFlag(val) {
+      const norm = normalizeText(val);
+      return ['SIM', 'TRUE', '1', 'YES', 'DESCUMPRIDA', 'S'].includes(norm);
+    }
+
+    function getRastreioLinkUrl(transportadora, nfVal) {
+      const nf = cleanVal(nfVal);
+      if (!nf) return '';
+      const transpNorm = normalizeText(transportadora);
+      if (!transpNorm) return '';
+
+      if (transpNorm.includes('JADLOG')) {
+        return `https://www.jadlog.com.br/siteInstitucional/tracking.jad?cte=${encodeURIComponent(nf)}`;
       }
-      // Se o usuário digitar DD/MM/AAAA ou DD/MM/AA ou DD/MM
-      const mBrFull = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
-      if (mBrFull) {
-        const ano = mBrFull[3].length === 2 ? '20' + mBrFull[3] : mBrFull[3];
-        return `${mBrFull[1].padStart(2, '0')}/${mBrFull[2].padStart(2, '0')}/${ano}`;
+      if (transpNorm.includes('TOTAL EXPRESS') || transpNorm.includes('TOTALEXPRESS')) {
+        return `https://totalexpress.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
       }
-      const mBrShort = s.match(/^(\d{1,2})\/(\d{1,2})$/);
-      if (mBrShort) {
-        const anoAtual = new Date().getFullYear();
-        return `${mBrShort[1].padStart(2, '0')}/${mBrShort[2].padStart(2, '0')}/${anoAtual}`;
+      if (transpNorm.includes('BRASPRESS')) {
+        return `https://blue.braspress.com/site/w/tracking/find?document=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('RODONAVES') || transpNorm.includes('RTE')) {
+        return `https://www.rte.com.br/rastreamento?notaFiscal=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('JAMEF')) {
+        return `https://www.jamef.com.br/rastreamento?notaFiscal=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('LOGGI')) {
+        return `https://www.loggi.com/rastreador/${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('SEQUOIA')) {
+        return `https://www.sequoialog.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('CORREIOS')) {
+        return `https://rastreamento.correios.com.br/app/index.php?objeto=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('REDE SUL') || transpNorm.includes('REDESUL')) {
+        return `https://www.redesul.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('PATRUS')) {
+        return `https://patrus.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('ALFA')) {
+        return `https://www.alfatransportes.com.br/rastreamento/?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('BAUER')) {
+        return `https://www.bauerexpress.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('TNT') || transpNorm.includes('FEDEX')) {
+        return `https://www.fedex.com/fedextrack/?trknbr=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('AZUL CARGO') || transpNorm.includes('AZULCARGO')) {
+        return `https://www.azulcargoexpress.com.br/Rastreio/Rastreio?awb=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MOVVI')) {
+        return `https://www.movvi.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('KANGU')) {
+        return `https://www.kangu.com.br/rastreio/?codigo=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MELHOR ENVIO')) {
+        return `https://www.melhorrastreio.com.br/rastreio/${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('DOMINALOG')) {
+        return `https://www.dominalog.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('FM TRANSPORTES') || transpNorm.includes('FMTRANSPORTES')) {
+        return `https://www.fmtransportes.com.br/rastreamento?nf=${encodeURIComponent(nf)}`;
+      }
+      if (transpNorm.includes('MANDA')) {
+        return `https://rastreae.com.br/resultado/${encodeURIComponent(nf)}`;
       }
       return '';
     }
 
-    async function cobrarAtrasoPedido(pedidoId, nfVal, statusElemId) {
-      const cleanPed = cleanVal(pedidoId);
-      const cleanNf = cleanVal(nfVal);
-      if (!cleanPed && !cleanNf) return;
+    function formatPrevisaoDateWithDays(dateStr) {
+      const formatted = formatDisplayDate(dateStr);
+      if (!formatted) return '<span>-</span>';
+      const ts = parseDateToTimestamp(formatted);
+      if (!ts) return `<strong>${escapeHtmlText(formatted)}</strong>`;
 
-      const dataAcaoAgora = formatTodayDateTimeBR();
-      const statusEl = document.getElementById(statusElemId);
-      if (statusEl) {
-        statusEl.className = 'trat-action-status saving';
-        statusEl.innerText = 'Atualizando na planilha...';
-      }
+      const todayTs = getTodayTimestamp();
+      const diffDays = Math.round((todayTs - ts) / 86400000);
 
-      const item = (rawDataNotionTratsAtrasos || []).find(r =>
-        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
-        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
-      );
-      if (item) {
-        item.acao = 'ATRASO COBRADO';
-        item.acao_raw = 'Atraso Cobrado';
-        item.data_acao = dataAcaoAgora;
-      }
-
-      try {
-        await fetch(ATRASOS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            tipo: 'ATRASOS',
-            pedido: cleanPed,
-            nf: cleanNf,
-            acao: 'Atraso Cobrado',
-            data_acao: dataAcaoAgora
-          })
-        });
-        renderAllAtrasos();
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'trat-action-status error';
-          statusEl.innerText = 'Erro ao salvar na planilha.';
-        }
-      }
-    }
-
-    async function confirmarNovaPrevisaoPedido(pedidoId, nfVal, inputId, statusElemId) {
-      const cleanPed = cleanVal(pedidoId);
-      const cleanNf = cleanVal(nfVal);
-      const inputEl = document.getElementById(inputId);
-      const statusEl = document.getElementById(statusElemId);
-      const rawDate = inputEl ? inputEl.value : '';
-      const novaPrevBR = normalizeInputDateToBR(rawDate);
-
-      if (!novaPrevBR) {
-        if (statusEl) {
-          statusEl.className = 'trat-action-status error';
-          statusEl.innerText = 'Informe uma data válida (DD/MM/AAAA).';
-        }
-        if (inputEl) inputEl.focus();
-        return;
-      }
-
-      const dataAcaoAgora = formatTodayDateTimeBR();
-      if (statusEl) {
-        statusEl.className = 'trat-action-status saving';
-        statusEl.innerText = 'Salvando Nova Previsão...';
-      }
-
-      const item = (rawDataNotionTratsAtrasos || []).find(r =>
-        (cleanPed && cleanVal(r.pedido) === cleanPed) ||
-        (!cleanPed && cleanNf && cleanVal(r.nf) === cleanNf)
-      );
-      if (item) {
-        item.acao = 'NOVA PREVISAO';
-        item.acao_raw = 'Nova Previsão';
-        item.nova_previsao = novaPrevBR;
-        item.data_acao = dataAcaoAgora;
-      }
-
-      try {
-        await fetch(ATRASOS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            tipo: 'ATRASOS',
-            pedido: cleanPed,
-            nf: cleanNf,
-            acao: 'Nova Previsão',
-            nova_previsao: novaPrevBR,
-            data_acao: dataAcaoAgora
-          })
-        });
-        renderAllAtrasos();
-      } catch (err) {
-        if (statusEl) {
-          statusEl.className = 'trat-action-status error';
-          statusEl.innerText = 'Erro ao salvar Nova Previsão.';
-        }
-      }
-    }
-
-    function isAtrasoAtivo(item) {
-      return resolveAtrasoSubTab(item) !== 'FINALIZADOS';
-    }
-
-    const TRANSPORTADORA_TRACKING_URLS = {
-      'ALFA TRANSPORTE': 'https://areadocliente.alfatransportes.com.br/',
-      'ALFA TRANSPORTES': 'https://areadocliente.alfatransportes.com.br/',
-      'ALFA': 'https://areadocliente.alfatransportes.com.br/',
-      'TRILOG EXPRESS': 'https://cliente.trilogccmexpress.com.br/dashboard',
-      'TRILOG': 'https://cliente.trilogccmexpress.com.br/dashboard',
-      'TOTAL EXPRESS': 'https://totalconecta.totalexpress.com.br/',
-      'TOTAL': 'https://totalconecta.totalexpress.com.br/',
-      'BRASIL WEB STANDARD': 'https://cliente.brasilweb.log.br/inicio',
-      'BRASIL WEB': 'https://cliente.brasilweb.log.br/inicio',
-      'TECMAR': 'https://smonet.tecmartransportes.com.br/smonet/#/notas-fiscais',
-      'ATUAL CARGAS': 'https://cliente.atualcargas.com.br/inicio',
-      'RIO EXPRESS CARGAS': 'https://cliente.rioexpresscargas.com.br/dashboard',
-      'RIO EXPRESS': 'https://cliente.rioexpresscargas.com.br/dashboard',
-      'CORREIOS': 'https://rastreamento.correios.com.br/app/index.php',
-      'JADLOG': 'https://www.jadlog.com.br/siteInstitucional/tracking.jad',
-      'LOGGI': 'https://www.loggi.com/rastreador/',
-      'SEQUOIA': 'https://www.sequoialog.com.br/rastreamento',
-      'BRASPRESS': 'https://www.braspress.com/rastreie-sua-encomenda/',
-      'JAMEF': 'https://www.jamef.com.br/#rastreamento',
-      'AZUL CARGO': 'https://www.azulcargoexpress.com.br/Rastreio/Rastreio',
-      'AZUL': 'https://www.azulcargoexpress.com.br/Rastreio/Rastreio',
-      'LATAM CARGO': 'https://www.latamcargo.com/pt/rastrear',
-      'LATAM': 'https://www.latamcargo.com/pt/rastrear',
-      'BUSLOG': 'https://www.buslog.com.br/rastreamento',
-      'PATRUS': 'https://www.patrus.com.br/rastreamento/',
-      'RODONAVES': 'https://www.rte.com.br/rastreamento',
-      'RTE': 'https://www.rte.com.br/rastreamento',
-      'TNT': 'https://www.fedex.com/pt-br/tracking.html',
-      'FEDEX': 'https://www.fedex.com/pt-br/tracking.html',
-      'DHL': 'https://www.dhl.com/br-pt/home/rastreamento.html',
-      'JT EXPRESS': 'https://www.jtexpress.com.br/trajectoryQuery',
-      'J&T EXPRESS': 'https://www.jtexpress.com.br/trajectoryQuery',
-      'J&T': 'https://www.jtexpress.com.br/trajectoryQuery',
-      'ANJUN': 'https://www.anjunexpress.com.br/rastreamento',
-      'REDE SUL': 'https://www.redesul.com.br/rastreamento',
-      'MOVVI': 'https://www.movvi.com.br/rastreamento',
-      'CARRIERS': 'https://www.carriers.com.br/rastreamento',
-      'DIALOGO': 'https://www.dialogologistica.com.br/rastreamento',
-      'DIÁLOGO': 'https://www.dialogologistica.com.br/rastreamento',
-      'GFL': 'https://www.gfl.com.br/rastreamento',
-      'TEX': 'https://totalconecta.totalexpress.com.br/'
-    };
-
-    function getTransportadoraLinkHtml(transpName) {
-      const cleanName = cleanVal(transpName);
-      if (!cleanName) return '<span style="color:#94a3b8;">-</span>';
-      const norm = normalizeText(cleanName);
-
-      let matchedUrl = '';
-      for (const [key, url] of Object.entries(TRANSPORTADORA_TRACKING_URLS)) {
-        if (norm === key || norm.includes(key)) {
-          matchedUrl = url;
-          break;
-        }
-      }
-
-      if (!matchedUrl) {
-        matchedUrl = `https://www.google.com/search?q=${encodeURIComponent(cleanName + ' rastreamento')}`;
-      }
-
-      return `<a href="${matchedUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir rastreamento / site da ${escapeHtmlAttr(cleanName)}">${escapeHtmlText(cleanName)} ↗</a>`;
-    }
-
-    function toggleAtrasoTranspFilter(transpName) {
-      const sel = document.getElementById('filter-transp-atrasos');
-      if (!sel) return;
-      if (sel.value === transpName) {
-        sel.value = 'TODAS';
+      let badgeHtml = '';
+      if (diffDays > 0) {
+        const label = diffDays === 1 ? '1 dia atrasado' : `${diffDays} dias atrasados`;
+        badgeHtml = `<span class="prev-days-badge prev-days-atrasado">${label}</span>`;
+      } else if (diffDays === 0) {
+        badgeHtml = `<span class="prev-days-badge prev-days-hoje">Vence hoje</span>`;
       } else {
-        sel.value = transpName;
+        const faltam = Math.abs(diffDays);
+        const label = faltam === 1 ? 'Falta 1 dia' : `Faltam ${faltam} dias`;
+        badgeHtml = `<span class="prev-days-badge prev-days-faltam">${label}</span>`;
       }
+
+      return `<div class="previsao-cell-stack">
+        <strong>${escapeHtmlText(formatted)}</strong>
+        ${badgeHtml}
+      </div>`;
+    }
+
+    function formatNovaPrevisaoPillWithDays(dateStr) {
+      const formatted = formatDisplayDate(dateStr);
+      if (!formatted) return '<span class="no-comments">-</span>';
+      const ts = parseDateToTimestamp(formatted);
+      if (!ts) return `<span class="nova-previsao-pill">📅 ${escapeHtmlText(formatted)}</span>`;
+
+      const todayTs = getTodayTimestamp();
+      const diffDays = Math.round((todayTs - ts) / 86400000);
+
+      let badgeHtml = '';
+      if (diffDays > 0) {
+        const label = diffDays === 1 ? '1 dia atrasado' : `${diffDays} dias atrasados`;
+        badgeHtml = `<span class="prev-days-badge prev-days-atrasado">${label}</span>`;
+      } else if (diffDays === 0) {
+        badgeHtml = `<span class="prev-days-badge prev-days-hoje">Vence hoje</span>`;
+      } else {
+        const faltam = Math.abs(diffDays);
+        const label = faltam === 1 ? 'Falta 1 dia' : `Faltam ${faltam} dias`;
+        badgeHtml = `<span class="prev-days-badge prev-days-faltam">${label}</span>`;
+      }
+
+      return `<div class="previsao-cell-stack">
+        <span class="nova-previsao-pill">📅 ${escapeHtmlText(formatted)}</span>
+        ${badgeHtml}
+      </div>`;
+    }
+
+    function getAtrasosActiveMpCanonical() {
+      const mapKeys = {
+        ml: 'MERCADO LIVRE',
+        amz: 'AMAZON',
+        shopee: 'SHOPEE',
+        magalu: 'MAGAZINE LUIZA',
+        via: 'VIA'
+      };
+      return mapKeys[activeAtrasosMp] || 'MERCADO LIVRE';
+    }
+
+    function atualizarContadoresAtrasos() {
+      const baseList = getBaseAtrasosList();
+      const activeList = baseList.filter(item => getAtrasoEtapa(item) !== 'FINALIZADOS');
+      const counts = { ml: 0, amz: 0, shopee: 0, magalu: 0, via: 0 };
+
+      activeList.forEach(item => {
+        const mp = resolveAtrasoMarketplace(item);
+        if (mp === 'MERCADO LIVRE') counts.ml++;
+        else if (mp === 'AMAZON') counts.amz++;
+        else if (mp === 'SHOPEE') counts.shopee++;
+        else if (mp === 'MAGAZINE LUIZA') counts.magalu++;
+        else if (mp === 'VIA') counts.via++;
+      });
+
+      const totalGeral = activeList.length;
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      };
+
+      setTxt('atrasos-total-geral', totalGeral);
+      setTxt('atrasos-mp-ml', counts.ml);
+      setTxt('atrasos-mp-amz', counts.amz);
+      setTxt('atrasos-mp-shopee', counts.shopee);
+      setTxt('atrasos-mp-magalu', counts.magalu);
+      setTxt('atrasos-mp-via', counts.via);
+
+      setTxt('count-tab-atrasos-ml', counts.ml);
+      setTxt('count-tab-atrasos-amz', counts.amz);
+      setTxt('count-tab-atrasos-shopee', counts.shopee);
+      setTxt('count-tab-atrasos-magalu', counts.magalu);
+      setTxt('count-tab-atrasos-via', counts.via);
+
+      const mpCanonical = getAtrasosActiveMpCanonical();
+      const mpList = baseList.filter(item => resolveAtrasoMarketplace(item) === mpCanonical);
+
+      const qtdNovos = mpList.filter(item => getAtrasoEtapa(item) === 'NOVOS_ATRASOS').length;
+      const qtdCobrados = mpList.filter(item => getAtrasoEtapa(item) === 'ATRASOS_COBRADOS').length;
+      const qtdNovaPrev = mpList.filter(item => getAtrasoEtapa(item) === 'COM_NOVA_PREVISAO').length;
+      const qtdFinalizados = mpList.filter(item => getAtrasoEtapa(item) === 'FINALIZADOS').length;
+
+      setTxt('count-subtab-atrasos-novos', qtdNovos);
+      setTxt('count-subtab-atrasos-cobrados', qtdCobrados);
+      setTxt('count-subtab-atrasos-novaprev', qtdNovaPrev);
+      setTxt('count-subtab-atrasos-finalizados', qtdFinalizados);
+
+      const subTabNames = {
+        NOVOS_ATRASOS: 'Novos Atrasos',
+        ATRASOS_COBRADOS: 'Atrasos Cobrados',
+        COM_NOVA_PREVISAO: 'Com Nova Previsão',
+        FINALIZADOS: 'Finalizados'
+      };
+      const subTabCounts = {
+        NOVOS_ATRASOS: qtdNovos,
+        ATRASOS_COBRADOS: qtdCobrados,
+        COM_NOVA_PREVISAO: qtdNovaPrev,
+        FINALIZADOS: qtdFinalizados
+      };
+
+      const mpDisplay = ATRASOS_MP_DISPLAY[activeAtrasosMp] || 'Mercado Livre';
+      setTxt('atrasos-aba-card-label', `${subTabNames[activeAtrasosSubTab] || 'Atrasos'} (${mpDisplay})`);
+      setTxt('atrasos-aba-count', subTabCounts[activeAtrasosSubTab] ?? 0);
+      setTxt('atrasos-aba-total-ref', totalGeral);
+    }
+
+    function populateAtrasosTranspFilter() {
+      const transpSelect = document.getElementById('filter-transp-atrasos');
+      if (!transpSelect) return;
+
+      const mpCanonical = getAtrasosActiveMpCanonical();
+      const prevVal = transpSelect.value;
+
+      const baseList = getBaseAtrasosList().filter(item =>
+        resolveAtrasoMarketplace(item) === mpCanonical &&
+        getAtrasoEtapa(item) === activeAtrasosSubTab
+      );
+      const transpSet = new Set();
+      baseList.forEach(item => {
+        if (item.transportadora) transpSet.add(item.transportadora);
+      });
+
+      transpSelect.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
+      Array.from(transpSet).sort().forEach(t => {
+        transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${escapeHtmlText(t)}</option>`;
+      });
+
+      if (Array.from(transpSet).includes(prevVal)) {
+        transpSelect.value = prevVal;
+      } else {
+        transpSelect.value = 'TODAS';
+      }
+    }
+
+    function renderAllAtrasos() {
+      atualizarContadoresAtrasos();
+      populateAtrasosTranspFilter();
       renderAtrasosTable();
     }
 
@@ -6416,215 +6640,282 @@
       renderAllAtrasos();
     }
 
-    function switchSubTabAtrasos(subTabKey, btn) {
-      activeAtrasosSubTab = subTabKey;
+    function switchSubTabAtrasos(subKey, btn) {
+      activeAtrasosSubTab = subKey;
       document.querySelectorAll('#atrasos-sub-tabs .sub-tab-btn').forEach(el => el.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      renderAllAtrasos();
+      populateAtrasosTranspFilter();
+      renderAtrasosTable();
     }
 
-    function renderAllAtrasos() {
-      const list = rawDataNotionTratsAtrasos || [];
-      const activeMpCanonical = TRATATIVAS_MP_MAP[activeAtrasosMp];
-
-      const mpTotals = {
-        'MERCADO LIVRE': 0,
-        'AMAZON': 0,
-        'SHOPEE': 0,
-        'MAGAZINE LUIZA': 0,
-        'VIA': 0
-      };
-
-      let totalAtrasadosGeral = 0;
-
-      list.forEach(item => {
-        if (!isAtrasoAtivo(item)) return;
-        totalAtrasadosGeral++;
-        const mp = resolveTratativaMarketplace(item);
-        if (mpTotals[mp] !== undefined) {
-          mpTotals[mp]++;
-        }
-      });
-
-      const fmtValWithPct = (qtd) => {
-        const pct = totalAtrasadosGeral > 0 ? ((qtd / totalAtrasadosGeral) * 100).toFixed(1).replace('.', ',') : '0,0';
-        return `${qtd} <span class="mp-pct-sub">(${pct}%)</span>`;
-      };
-
-      const elTotalGeral = document.getElementById('atrasos-total-geral');
-      const elCardMl = document.getElementById('atrasos-mp-ml');
-      const elCardAmz = document.getElementById('atrasos-mp-amz');
-      const elCardShopee = document.getElementById('atrasos-mp-shopee');
-      const elCardMagalu = document.getElementById('atrasos-mp-magalu');
-      const elCardVia = document.getElementById('atrasos-mp-via');
-
-      if (elTotalGeral) elTotalGeral.innerText = totalAtrasadosGeral;
-      if (elCardMl) elCardMl.innerHTML = fmtValWithPct(mpTotals['MERCADO LIVRE']);
-      if (elCardAmz) elCardAmz.innerHTML = fmtValWithPct(mpTotals['AMAZON']);
-      if (elCardShopee) elCardShopee.innerHTML = fmtValWithPct(mpTotals['SHOPEE']);
-      if (elCardMagalu) elCardMagalu.innerHTML = fmtValWithPct(mpTotals['MAGAZINE LUIZA']);
-      if (elCardVia) elCardVia.innerHTML = fmtValWithPct(mpTotals['VIA']);
-
-      const elTabMl = document.getElementById('count-tab-atrasos-ml');
-      const elTabAmz = document.getElementById('count-tab-atrasos-amz');
-      const elTabShopee = document.getElementById('count-tab-atrasos-shopee');
-      const elTabMagalu = document.getElementById('count-tab-atrasos-magalu');
-      const elTabVia = document.getElementById('count-tab-atrasos-via');
-
-      if (elTabMl) elTabMl.innerText = mpTotals['MERCADO LIVRE'];
-      if (elTabAmz) elTabAmz.innerText = mpTotals['AMAZON'];
-      if (elTabShopee) elTabShopee.innerText = mpTotals['SHOPEE'];
-      if (elTabMagalu) elTabMagalu.innerText = mpTotals['MAGAZINE LUIZA'];
-      if (elTabVia) elTabVia.innerText = mpTotals['VIA'];
-
-      // Contagem das 4 sub-abas dentro do Marketplace selecionado
-      const mpAllItems = list.filter(item => resolveTratativaMarketplace(item) === activeMpCanonical);
-      let cNovos = 0, cCobrados = 0, cNovaPrev = 0, cFinalizados = 0;
-
-      mpAllItems.forEach(item => {
-        const sub = resolveAtrasoSubTab(item);
-        if (sub === 'NOVOS_ATRASOS') cNovos++;
-        else if (sub === 'ATRASOS_COBRADOS') cCobrados++;
-        else if (sub === 'COM_NOVA_PREVISAO') cNovaPrev++;
-        else if (sub === 'FINALIZADOS') cFinalizados++;
-      });
-
-      const elSubNovos = document.getElementById('count-subtab-atrasos-novos');
-      const elSubCobrados = document.getElementById('count-subtab-atrasos-cobrados');
-      const elSubNovaPrev = document.getElementById('count-subtab-atrasos-novaprev');
-      const elSubFinalizados = document.getElementById('count-subtab-atrasos-finalizados');
-
-      if (elSubNovos) elSubNovos.innerText = cNovos;
-      if (elSubCobrados) elSubCobrados.innerText = cCobrados;
-      if (elSubNovaPrev) elSubNovaPrev.innerText = cNovaPrev;
-      if (elSubFinalizados) elSubFinalizados.innerText = cFinalizados;
-
-      // Itens da sub-aba ativa dentro do Marketplace selecionado
-      const subTabItems = mpAllItems.filter(item => resolveAtrasoSubTab(item) === activeAtrasosSubTab);
-
-      const subTabLabelsMap = {
-        'NOVOS_ATRASOS': 'Novos Atrasos',
-        'ATRASOS_COBRADOS': 'Atrasos Cobrados',
-        'COM_NOVA_PREVISAO': 'Com Nova Previsão',
-        'FINALIZADOS': 'Finalizados'
-      };
-
-      const elAbaCardLabel = document.getElementById('atrasos-aba-card-label');
-      const elAbaCount = document.getElementById('atrasos-aba-count');
-      const elAbaTotalRef = document.getElementById('atrasos-aba-total-ref');
-
-      if (elAbaCardLabel) {
-        elAbaCardLabel.innerText = `${subTabLabelsMap[activeAtrasosSubTab]} (${ATRASOS_MP_DISPLAY[activeAtrasosMp]})`;
+    function toggleAtrasosTranspFilter(transpName) {
+      const transpSelect = document.getElementById('filter-transp-atrasos');
+      if (!transpSelect) return;
+      if (transpSelect.value === transpName) {
+        transpSelect.value = 'TODAS';
+      } else {
+        transpSelect.value = transpName;
       }
-      if (elAbaCount) elAbaCount.innerText = subTabItems.length;
-      if (elAbaTotalRef) elAbaTotalRef.innerText = totalAtrasadosGeral;
-
-      const transpSel = document.getElementById('filter-transp-atrasos');
-      if (transpSel) {
-        const currentVal = transpSel.value || 'TODAS';
-        const transpSet = new Set();
-        subTabItems.forEach(item => {
-          const t = cleanVal(item.transportadora);
-          if (t) transpSet.add(t);
-        });
-        transpSel.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
-        Array.from(transpSet).sort().forEach(t => {
-          transpSel.innerHTML += `<option value="${escapeHtmlAttr(t)}">${escapeHtmlText(t)}</option>`;
-        });
-        if (Array.from(transpSet).includes(currentVal)) {
-          transpSel.value = currentVal;
-        }
-      }
-
       renderAtrasosTable();
+    }
+
+    function renderAtrasosTableHeader() {
+      const thead = document.getElementById('thead-atrasos');
+      if (!thead) return;
+
+      if (activeAtrasosSubTab === 'NOVOS_ATRASOS') {
+        thead.innerHTML = `<tr>
+          <th style="width:18%">N° Pedido</th>
+          <th style="width:11%">NF</th>
+          <th style="width:18%">Transportadora</th>
+          <th style="width:13%">Previsão Trans.</th>
+          <th style="width:13%">Previsão MKT.</th>
+          <th style="width:13%">Data do Status</th>
+          <th style="width:14%">Ação</th>
+        </tr>`;
+      } else if (activeAtrasosSubTab === 'ATRASOS_COBRADOS') {
+        thead.innerHTML = `<tr>
+          <th style="width:17%">N° Pedido</th>
+          <th style="width:11%">NF</th>
+          <th style="width:17%">Transportadora</th>
+          <th style="width:13%">Previsão Trans.</th>
+          <th style="width:13%">Previsão MKT.</th>
+          <th style="width:13%">Data da Ação</th>
+          <th style="width:16%">Ação</th>
+        </tr>`;
+      } else if (activeAtrasosSubTab === 'COM_NOVA_PREVISAO') {
+        thead.innerHTML = `<tr>
+          <th style="width:18%">N° Pedido</th>
+          <th style="width:12%">NF</th>
+          <th style="width:18%">Transportadora</th>
+          <th style="width:14%">Previsão Trans.</th>
+          <th style="width:14%">Previsão MKT.</th>
+          <th style="width:14%" class="col-nova-prev-highlight">Nova Previsão</th>
+          <th style="width:10%">Ação</th>
+        </tr>`;
+      } else {
+        thead.innerHTML = `<tr>
+          <th style="width:19%">N° Pedido</th>
+          <th style="width:12%">NF</th>
+          <th style="width:19%">Transportadora</th>
+          <th style="width:14%">Previsão Trans.</th>
+          <th style="width:14%">Previsão MKT.</th>
+          <th style="width:14%">Data da Ação</th>
+          <th style="width:8%">Status</th>
+        </tr>`;
+      }
+    }
+
+    function openNovaPrevisaoInput(boxId, inputId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.classList.add('open');
+      const inp = document.getElementById(inputId);
+      if (inp) {
+        if (!inp.value) {
+          const tomorrow = new Date(Date.now() + 86400000);
+          inp.value = tomorrow.toISOString().slice(0, 10);
+        }
+        inp.focus();
+      }
+    }
+
+    function closeNovaPrevisaoInput(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.remove('open');
+    }
+
+    async function enviarEmailCobrancaAtraso(pedidoId, idEmail, btnElem, statusElemId) {
+      if (!idEmail) return;
+      const statusEl = statusElemId ? document.getElementById(statusElemId) : null;
+      const origBtnHtml = btnElem ? btnElem.innerHTML : '🔔';
+
+      if (btnElem) {
+        btnElem.disabled = true;
+        btnElem.innerHTML = '⏳';
+      }
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Disparando cobrança...';
+      }
+
+      const payload = {
+        action: 'cobrar_atraso_email',
+        pedido: pedidoId || '',
+        id_email: idEmail
+      };
+
+      try {
+        await fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== TRATATIVAS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+
+        if (btnElem) {
+          btnElem.innerHTML = '✅';
+          setTimeout(() => {
+            btnElem.disabled = false;
+            btnElem.innerHTML = origBtnHtml;
+          }, 2500);
+        }
+        if (statusEl) {
+          statusEl.className = 'trat-action-status saved';
+          statusEl.innerText = '✓ E-mail de cobrança disparado!';
+          setTimeout(() => {
+            if (statusEl) statusEl.innerText = '';
+          }, 3000);
+        }
+      } catch (err) {
+        if (btnElem) {
+          btnElem.disabled = false;
+          btnElem.innerHTML = origBtnHtml;
+        }
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao disparar e-mail';
+        }
+      }
+    }
+
+    async function registrarAcaoAtraso(pedidoId, nfVal, novaAcao, statusElemId, novaPrevisaoIso = '') {
+      const targetPedido = cleanVal(pedidoId);
+      const targetNf = cleanVal(nfVal);
+      if (!targetPedido && !targetNf) return;
+
+      const statusEl = document.getElementById(statusElemId);
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Salvando...';
+      }
+
+      const dataHoraAtual = formatarDataHoraAtualPlanilha();
+      const novaPrevisaoFmt = novaPrevisaoIso ? formatDisplayDate(novaPrevisaoIso) : '';
+      let updatedLocal = false;
+
+      (rawDataNotionTratsAtrasos || []).forEach(item => {
+        const matchPed = targetPedido && normalizeText(getPedidoId(item)) === normalizeText(targetPedido);
+        const matchNf = !targetPedido && targetNf && normalizeText(item.nf) === normalizeText(targetNf);
+        if (matchPed || matchNf) {
+          item.acao = novaAcao;
+          item.acao_raw = novaAcao;
+          item.data_acao = dataHoraAtual;
+          if (novaAcao === 'NOVA PREVISAO' && novaPrevisaoFmt) {
+            item.nova_previsao = novaPrevisaoFmt;
+          }
+          updatedLocal = true;
+        }
+      });
+
+      const payload = {
+        action: 'update_atraso_acao',
+        pedido: targetPedido,
+        nf: targetNf,
+        acao: novaAcao,
+        data_acao: dataHoraAtual,
+        nova_previsao: novaPrevisaoFmt
+      };
+
+      try {
+        await fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== TRATATIVAS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+
+        if (statusEl) {
+          statusEl.className = 'trat-action-status saved';
+          statusEl.innerText = '✓ Atualizado!';
+        }
+
+        if (updatedLocal) {
+          setTimeout(() => {
+            renderAllAtrasos();
+          }, 350);
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao salvar';
+        }
+      }
+    }
+
+    function confirmNovaPrevisao(pedidoId, nfVal, inputId, statusElemId) {
+      const inp = document.getElementById(inputId);
+      const valIso = inp ? inp.value : '';
+      const statusEl = document.getElementById(statusElemId);
+      if (!valIso) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Selecione a data!';
+        }
+        return;
+      }
+      registrarAcaoAtraso(pedidoId, nfVal, 'NOVA PREVISAO', statusElemId, valIso);
     }
 
     function renderAtrasosTable() {
       const tbody = document.querySelector('#tabela-atrasos tbody');
-      const thead = document.getElementById('thead-atrasos');
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const isNovosAtrasosTab = activeAtrasosSubTab === 'NOVOS_ATRASOS';
-      const isAtrasosCobradosTab = activeAtrasosSubTab === 'ATRASOS_COBRADOS';
-      const isNovaPrevisaoTab = activeAtrasosSubTab === 'COM_NOVA_PREVISAO';
-      const showAcaoColumn = isNovosAtrasosTab || isAtrasosCobradosTab || isNovaPrevisaoTab;
+      renderAtrasosTableHeader();
+      atualizarContadoresAtrasos();
 
-      let colSpanCount = 6;
-      if (isNovaPrevisaoTab) colSpanCount = 8;
-      else if (showAcaoColumn) colSpanCount = 7;
+      const mpCanonical = getAtrasosActiveMpCanonical();
+      const mpDisplay = ATRASOS_MP_DISPLAY[activeAtrasosMp] || 'Mercado Livre';
 
-      if (thead) {
-        if (isNovaPrevisaoTab) {
-          thead.innerHTML = `
-            <tr>
-              <th style="width:15%">N° Pedido</th>
-              <th style="width:9%">NF</th>
-              <th style="width:16%">Transportadora</th>
-              <th style="width:12%">Previsão Trans.</th>
-              <th style="width:12%">Previsão MKT.</th>
-              <th style="width:13%" class="col-nova-prev-highlight">⭐ Nova Previsão</th>
-              <th style="width:10%">Data do Status</th>
-              <th style="width:13%">Ação / Data</th>
-            </tr>
-          `;
-        } else if (showAcaoColumn) {
-          thead.innerHTML = `
-            <tr>
-              <th style="width:16%">N° Pedido</th>
-              <th style="width:10%">NF</th>
-              <th style="width:18%">Transportadora</th>
-              <th style="width:13%">Previsão Trans.</th>
-              <th style="width:13%">Previsão MKT.</th>
-              <th style="width:11%">Data do Status</th>
-              <th style="width:19%">Ação</th>
-            </tr>
-          `;
-        } else {
-          thead.innerHTML = `
-            <tr>
-              <th style="width:20%">N° Pedido</th>
-              <th style="width:13%">NF</th>
-              <th style="width:22%">Transportadora</th>
-              <th style="width:15%">Previsão Trans.</th>
-              <th style="width:15%">Previsão MKT.</th>
-              <th style="width:15%">Data do Status</th>
-            </tr>
-          `;
-        }
-      }
-
-      const mpCanonical = TRATATIVAS_MP_MAP[activeAtrasosMp];
-      const query = normalizeText(document.getElementById('search-atrasos')?.value || '');
-      const transpFilter = document.getElementById('filter-transp-atrasos')?.value || 'TODAS';
-
-      const subTabItems = (rawDataNotionTratsAtrasos || []).filter(item =>
-        resolveTratativaMarketplace(item) === mpCanonical &&
-        resolveAtrasoSubTab(item) === activeAtrasosSubTab
+      const subList = getBaseAtrasosList().filter(item =>
+        resolveAtrasoMarketplace(item) === mpCanonical &&
+        getAtrasoEtapa(item) === activeAtrasosSubTab
       );
 
-      // Atualiza pills de transportadoras com destaque na selecionada
+      const transpFilter = document.getElementById('filter-transp-atrasos')?.value || 'TODAS';
+      const transpCounts = {};
+      subList.forEach(item => {
+        const t = cleanVal(item.transportadora) || 'NÃO INFORMADA';
+        transpCounts[t] = (transpCounts[t] || 0) + 1;
+      });
+
       const elTranspWrap = document.getElementById('atrasos-transp-breakdown');
       if (elTranspWrap) {
-        const transpCounts = {};
-        subTabItems.forEach(item => {
-          const tName = cleanVal(item.transportadora) || 'NÃO INFORMADA';
-          transpCounts[tName] = (transpCounts[tName] || 0) + 1;
-        });
-        const transpEntries = Object.entries(transpCounts).sort((a, b) => b[1] - a[1]);
-        if (transpEntries.length > 0) {
-          elTranspWrap.innerHTML = transpEntries
+        const entries = Object.entries(transpCounts).sort((a, b) => b[1] - a[1]);
+        if (entries.length > 0) {
+          elTranspWrap.innerHTML = entries
             .map(([t, qtd]) => {
-              const isActive = transpFilter === t ? 'active' : '';
-              return `<span class="transp-stat-pill clickable ${isActive}" title="Clique para filtrar por ${escapeHtmlAttr(t)}" onclick="toggleAtrasoTranspFilter('${escapeHtmlAttr(t)}')">${escapeHtmlText(t)} <strong>${qtd}</strong></span>`;
+              const isActive = transpFilter === t;
+              const safeAttr = escapeHtmlAttr(t);
+              return `<span class="transp-stat-pill clickable ${isActive ? 'active' : ''}" onclick="toggleAtrasosTranspFilter('${safeAttr}')" title="${isActive ? 'Clique para limpar o filtro' : 'Clique para filtrar por ' + safeAttr}">${escapeHtmlText(t)} <strong>${qtd}</strong></span>`;
             })
             .join('');
         } else {
-          elTranspWrap.innerHTML = '<span class="no-comments">Sem dados nesta subaba</span>';
+          elTranspWrap.innerHTML = '<span class="no-comments">Sem atrasos nesta sub-aba</span>';
         }
       }
 
-      let filtered = [...subTabItems];
+      const query = normalizeText(document.getElementById('search-atrasos')?.value || '');
+      let filtered = [...subList];
 
       if (transpFilter !== 'TODAS') {
         filtered = filtered.filter(item => (cleanVal(item.transportadora) || 'NÃO INFORMADA') === transpFilter);
@@ -6633,141 +6924,165 @@
       if (query) {
         filtered = filtered.filter(item => {
           const allText = [
-            item.pedido,
+            getPedidoId(item),
             item.nf,
             item.transportadora,
             item.previsao_trans,
             item.previsao_mkt,
             item.nova_previsao,
+            item.data_acao,
             item.data_status
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
       }
 
-      // Ordenar pela Previsão do Marketplace (Coluna Previsão MKT.) em ordem cronológica (mais antiga/atrasada primeiro)
       filtered.sort((a, b) => {
-        const tA = parseDateToTimestamp(a.previsao_mkt);
-        const tB = parseDateToTimestamp(b.previsao_mkt);
+        const tA = parseDateToTimestamp(a.previsao_mkt || a.previsao_trans || a.data_status);
+        const tB = parseDateToTimestamp(b.previsao_mkt || b.previsao_trans || b.data_status);
         if (tA === null && tB === null) return 0;
         if (tA === null) return 1;
         if (tB === null) return -1;
         return tA - tB;
       });
 
+      const subNames = {
+        NOVOS_ATRASOS: 'Novos Atrasos',
+        ATRASOS_COBRADOS: 'Atrasos Cobrados',
+        COM_NOVA_PREVISAO: 'Com Nova Previsão',
+        FINALIZADOS: 'Finalizados'
+      };
+
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" style="text-align:center; color:#94a3b8;">Nenhum pedido encontrado nesta subaba para ${ATRASOS_MP_DISPLAY[activeAtrasosMp]}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado em ${mpDisplay} &rsaquo; ${subNames[activeAtrasosSubTab] || ''}.</td></tr>`;
         return;
       }
 
-      const todayTs = getTodayTimestamp();
-      const isFinalizadosTab = activeAtrasosSubTab === 'FINALIZADOS';
-
-      const formatPrevisaoComDias = (rawDateVal) => {
-        const cleanDate = cleanVal(rawDateVal);
-        if (!cleanDate) return '<span style="color:#94a3b8;">-</span>';
-        const formatted = formatDisplayDate(cleanDate);
-        const ts = parseDateToTimestamp(cleanDate);
-        if (ts === null || isFinalizadosTab) {
-          return `<strong>${escapeHtmlText(formatted)}</strong>`;
-        }
-        const diffDays = Math.round((ts - todayTs) / 86400000);
-        let badgeHtml = '';
-        if (diffDays < 0) {
-          const diasAtraso = Math.abs(diffDays);
-          badgeHtml = `<span class="prev-days-badge prev-days-atrasado">${diasAtraso} ${diasAtraso === 1 ? 'dia atrasado' : 'dias atrasados'}</span>`;
-        } else if (diffDays === 0) {
-          badgeHtml = `<span class="prev-days-badge prev-days-hoje">Vence hoje</span>`;
-        } else {
-          badgeHtml = `<span class="prev-days-badge prev-days-faltam">${diffDays === 1 ? 'Falta 1 dia' : `Faltam ${diffDays} dias`}</span>`;
-        }
-        return `<div class="previsao-cell-stack"><strong>${escapeHtmlText(formatted)}</strong>${badgeHtml}</div>`;
-      };
-
       filtered.forEach((item, idx) => {
-        const pedidoId = cleanVal(item.pedido);
+        const pedidoId = getPedidoId(item);
         const nfVal = cleanVal(item.nf);
-        const pedidoHtml = getTratativasPedidoLinkHtml(activeAtrasosMp, pedidoId);
+        const idEmailVal = cleanVal(item.id_email);
+        const safePedAttr = escapeHtmlAttr(pedidoId);
+        const safeNfAttr = escapeHtmlAttr(nfVal);
+        const safeIdEmailAttr = escapeHtmlAttr(idEmailVal);
+        const statusElId = `atraso-act-status-${activeAtrasosMp}-${activeAtrasosSubTab}-${idx}`;
 
         const nfHtml = nfVal
-          ? `<span class="badge-count nf-copy-badge" data-nf="${escapeHtmlAttr(nfVal)}" title="Clique para copiar a NF ${escapeHtmlAttr(nfVal)}" onclick="copyNfToClipboard('${escapeHtmlAttr(nfVal)}', this)">${escapeHtmlText(nfVal)}</span>`
-          : '<span style="color:#94a3b8;">-</span>';
+          ? `<button type="button" class="badge-count nf-copy-badge" onclick="copyTextToClipboard('${safeNfAttr}', this)" title="Clique para copiar a NF ${safeNfAttr}">📋 ${escapeHtmlText(nfVal)}</button>`
+          : '<span class="no-comments">-</span>';
 
-        const transpLinkHtml = getTransportadoraLinkHtml(item.transportadora);
-        const prevTransCellHtml = formatPrevisaoComDias(item.previsao_trans);
-        const prevMktCellHtml = formatPrevisaoComDias(item.previsao_mkt);
-        const novaPrevStr = cleanVal(item.nova_previsao) ? formatDisplayDate(item.nova_previsao) : 'Não informada';
-        const novaPrevDescumpridaStr = cleanVal(item.nova_previsao_descumprida);
-        const descumpridaAlertHtml = novaPrevDescumpridaStr
-          ? `<span class="descumprida-alert-badge" title="Transportadora já descumpriu nova previsão anterior (${escapeHtmlAttr(novaPrevDescumpridaStr)})">!</span>`
+        const transpDisplay = item.transportadora || '-';
+        const rastreioUrl = getRastreioLinkUrl(item.transportadora, nfVal);
+        const transpCellHtml = rastreioUrl
+          ? `<a href="${rastreioUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir rastreamento na ${escapeHtmlAttr(transpDisplay)} (NF: ${safeNfAttr})">${escapeHtmlText(transpDisplay)} ↗</a>`
+          : `<span>${escapeHtmlText(transpDisplay)}</span>`;
+
+        const prevTransHtml = formatPrevisaoDateWithDays(item.previsao_trans);
+        const prevMktHtml = formatPrevisaoDateWithDays(item.previsao_mkt);
+
+        const isDescumprida = isPrevisaoDescumpridaFlag(item.nova_previsao_descumprida);
+        const descumpridaExclHtml = isDescumprida
+          ? `<span class="descumprida-alert-badge" title="Nova Previsão Descumprida pela Transportadora!">!</span>`
           : '';
-        const dataStatusStr = cleanVal(item.data_status) ? formatDisplayDate(item.data_status) : '-';
-        const dataAcaoStr = cleanVal(item.data_acao);
 
-        const novaPrevisaoTdHtml = isNovaPrevisaoTab
-          ? `<td class="col-nova-prev-highlight"><span class="nova-previsao-pill">📅 ${escapeHtmlText(novaPrevStr)}</span></td>`
+        const bellBtnHtml = idEmailVal
+          ? `<button type="button" class="id-email-bell-btn" title="Cobrar por E-mail (ID E-mail: ${safeIdEmailAttr})" onclick="enviarEmailCobrancaAtraso('${safePedAttr}', '${safeIdEmailAttr}', this, '${statusElId}')">🔔</button>`
           : '';
 
-        let acaoTdHtml = '';
-        if (showAcaoColumn) {
-          const safePedAttr = escapeHtmlAttr(pedidoId);
-          const safeNfAttr = escapeHtmlAttr(nfVal);
-          const statusElemId = `atraso-acao-status-${activeAtrasosMp}-${idx}`;
-          const dataAcaoHtml = dataAcaoStr
-            ? `<span class="atraso-data-acao-label">🕒 ${escapeHtmlText(dataAcaoStr)}</span>`
-            : '';
+        const pedidoCellContentHtml = `<div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">
+          ${getPedidoLinkHtmlTratativa(pedidoId, mpCanonical)}
+          ${bellBtnHtml}
+          ${descumpridaExclHtml}
+        </div>`;
 
-          if (isNovosAtrasosTab) {
-            acaoTdHtml = `
-              <td>
-                <div class="atraso-action-wrap">
-                  <button type="button" class="btn-atraso-action btn-atraso-cobrar" title="Marcar Ação como Atraso Cobrado" onclick="cobrarAtrasoPedido('${safePedAttr}', '${safeNfAttr}', '${statusElemId}')">📢 Atraso Cobrado</button>
-                  ${dataAcaoHtml}
-                  <span id="${statusElemId}" class="trat-action-status"></span>
-                </div>
-              </td>
-            `;
-          } else if (isAtrasosCobradosTab) {
-            const boxId = `nova-prev-box-${activeAtrasosMp}-${idx}`;
-            const inputId = `nova-prev-input-${activeAtrasosMp}-${idx}`;
-            acaoTdHtml = `
-              <td>
-                <div class="atraso-action-wrap">
-                  <button type="button" class="btn-atraso-action btn-atraso-novaprev" title="Informar Nova Previsão de entrega" onclick="toggleNovaPrevisaoBox('${boxId}')">📅 Adicionar Nova Previsão</button>
-                  <div id="${boxId}" class="nova-prev-inline-box">
-                    <input type="text" id="${inputId}" class="nova-prev-date-input" placeholder="DD/MM/AAAA" maxlength="10" onkeydown="if(event.key==='Enter') confirmarNovaPrevisaoPedido('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElemId}')">
-                    <div class="nova-prev-inline-btns">
-                      <button type="button" class="btn-confirm-novaprev" onclick="confirmarNovaPrevisaoPedido('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElemId}')">Confirmar</button>
-                      <button type="button" class="btn-cancel-novaprev" onclick="toggleNovaPrevisaoBox('${boxId}')">Cancelar</button>
-                    </div>
+        if (activeAtrasosSubTab === 'NOVOS_ATRASOS') {
+          const dataStatusHtml = item.data_status
+            ? `<span class="badge-count">${escapeHtmlText(item.data_status)}</span>`
+            : '<span class="no-comments">-</span>';
+
+          tbody.innerHTML += `<tr>
+            <td>${pedidoCellContentHtml}</td>
+            <td>${nfHtml}</td>
+            <td>${transpCellHtml}</td>
+            <td>${prevTransHtml}</td>
+            <td>${prevMktHtml}</td>
+            <td>${dataStatusHtml}</td>
+            <td>
+              <div class="atraso-action-wrap">
+                <button type="button" class="btn-atraso-action btn-atraso-cobrar" onclick="registrarAcaoAtraso('${safePedAttr}', '${safeNfAttr}', 'ATRASO COBRADO', '${statusElId}')" title="Marcar atraso como cobrado">📢 Cobrar</button>
+                <span id="${statusElId}" class="trat-action-status"></span>
+              </div>
+            </td>
+          </tr>`;
+        } else if (activeAtrasosSubTab === 'ATRASOS_COBRADOS') {
+          const boxId = `nova-prev-box-${activeAtrasosMp}-${idx}`;
+          const inputId = `nova-prev-inp-${activeAtrasosMp}-${idx}`;
+          const dataAcaoHtml = item.data_acao
+            ? `<span class="atraso-data-acao-label">🕒 ${escapeHtmlText(item.data_acao)}</span>`
+            : '<span class="no-comments">-</span>';
+
+          tbody.innerHTML += `<tr>
+            <td>${pedidoCellContentHtml}</td>
+            <td>${nfHtml}</td>
+            <td>${transpCellHtml}</td>
+            <td>${prevTransHtml}</td>
+            <td>${prevMktHtml}</td>
+            <td>${dataAcaoHtml}</td>
+            <td>
+              <div class="atraso-action-wrap">
+                <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Informar nova previsão de entrega">📅 Nova Previsão</button>
+                <div id="${boxId}" class="nova-prev-inline-box">
+                  <input type="date" id="${inputId}" class="nova-prev-date-input">
+                  <div class="nova-prev-inline-btns">
+                    <button type="button" class="btn-confirm-novaprev" onclick="confirmNovaPrevisao('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElId}')">Salvar</button>
+                    <button type="button" class="btn-cancel-novaprev" onclick="closeNovaPrevisaoInput('${boxId}')">✕</button>
                   </div>
-                  ${dataAcaoHtml}
-                  <span id="${statusElemId}" class="trat-action-status"></span>
                 </div>
-              </td>
-            `;
-          } else if (isNovaPrevisaoTab) {
-            acaoTdHtml = `
-              <td>
-                <div class="atraso-action-wrap">
-                  <span class="badge-count" style="background:#dbeafe; color:#1e40af;">Nova Previsão</span>
-                  ${dataAcaoHtml}
-                </div>
-              </td>
-            `;
-          }
-        }
+                <span id="${statusElId}" class="trat-action-status"></span>
+              </div>
+            </td>
+          </tr>`;
+        } else if (activeAtrasosSubTab === 'COM_NOVA_PREVISAO') {
+          const boxId = `edit-nova-prev-box-${activeAtrasosMp}-${idx}`;
+          const inputId = `edit-nova-prev-inp-${activeAtrasosMp}-${idx}`;
+          const novaPrevHtml = formatNovaPrevisaoPillWithDays(item.nova_previsao);
 
-        tbody.innerHTML += `<tr>
-          <td><div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">${pedidoHtml}${descumpridaAlertHtml}${getIdEmailBellHtml(item)}</div></td>
-          <td>${nfHtml}</td>
-          <td>${transpLinkHtml}</td>
-          <td>${prevTransCellHtml}</td>
-          <td>${prevMktCellHtml}</td>
-          ${novaPrevisaoTdHtml}
-          <td>${escapeHtmlText(dataStatusStr)}</td>
-          ${acaoTdHtml}
-        </tr>`;
+          tbody.innerHTML += `<tr>
+            <td>${pedidoCellContentHtml}</td>
+            <td>${nfHtml}</td>
+            <td>${transpCellHtml}</td>
+            <td>${prevTransHtml}</td>
+            <td>${prevMktHtml}</td>
+            <td class="col-nova-prev-highlight">${novaPrevHtml}</td>
+            <td>
+              <div class="atraso-action-wrap">
+                <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Alterar nova previsão">✏️ Alterar</button>
+                <div id="${boxId}" class="nova-prev-inline-box">
+                  <input type="date" id="${inputId}" class="nova-prev-date-input">
+                  <div class="nova-prev-inline-btns">
+                    <button type="button" class="btn-confirm-novaprev" onclick="confirmNovaPrevisao('${safePedAttr}', '${safeNfAttr}', '${inputId}', '${statusElId}')">Salvar</button>
+                    <button type="button" class="btn-cancel-novaprev" onclick="closeNovaPrevisaoInput('${boxId}')">✕</button>
+                  </div>
+                </div>
+                <span id="${statusElId}" class="trat-action-status"></span>
+              </div>
+            </td>
+          </tr>`;
+        } else {
+          const dataAcaoHtml = item.data_acao
+            ? `<span class="atraso-data-acao-label">🕒 ${escapeHtmlText(item.data_acao)}</span>`
+            : (item.data_status ? `<span class="atraso-data-acao-label">${escapeHtmlText(item.data_status)}</span>` : '<span class="no-comments">-</span>');
+
+          tbody.innerHTML += `<tr>
+            <td>${pedidoCellContentHtml}</td>
+            <td>${nfHtml}</td>
+            <td>${transpCellHtml}</td>
+            <td>${prevTransHtml}</td>
+            <td>${prevMktHtml}</td>
+            <td>${dataAcaoHtml}</td>
+            <td><span class="status-prazo-badge status-prazo-noprazo">✅ Entregue</span></td>
+          </tr>`;
+        }
       });
     }
   </script>
