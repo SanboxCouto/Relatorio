@@ -711,6 +711,38 @@
     .nova-prev-inline-box.open {
       display: flex;
     }
+    .solucao-inline-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 6px;
+      width: 240px;
+      max-width: 100%;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .solucao-inline-box.open {
+      display: flex;
+    }
+    .solucao-inline-textarea {
+      width: 100%;
+      min-height: 60px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #0f172a;
+      background: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+    .solucao-inline-textarea:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+    }
     .nova-prev-date-input {
       width: 100%;
       padding: 5px 8px;
@@ -2020,16 +2052,15 @@
       </div>
 
       <table id="tabela-trat-unificado">
-        <thead>
+        <thead id="thead-trat-unificado">
           <tr>
             <th style="width:13%">Pedido</th>
             <th style="width:14%">Comprador</th>
             <th style="width:12%">Transportadora</th>
             <th style="width:9%">Nota Fiscal</th>
-            <th style="width:18%">Classificação / Descrição</th>
-            <th style="width:15%">Solução / Nota Operacional</th>
+            <th style="width:22%">Classificação / Descrição</th>
             <th style="width:9%; text-align:center;">Visto SAC</th>
-            <th style="width:10%">Ação Rápida</th>
+            <th style="width:21%">Ação Rápida</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -6150,11 +6181,93 @@
       return `<span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:0.71rem; font-weight:700; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">📋 ${escapeHtmlText(c)}</span>`;
     }
 
+    function renderTratativasTableHeader() {
+      const thead = document.getElementById('thead-trat-unificado');
+      if (!thead) return;
+      if (activeTratativasSubTab === 'ATENDIDOS') {
+        thead.innerHTML = `<tr>
+          <th style="width:13%">Pedido</th>
+          <th style="width:14%">Comprador</th>
+          <th style="width:12%">Transportadora</th>
+          <th style="width:9%">Nota Fiscal</th>
+          <th style="width:18%">Classificação / Descrição</th>
+          <th style="width:16%">Solução Aplicada</th>
+          <th style="width:8%; text-align:center;">Visto SAC</th>
+          <th style="width:10%">Ação Rápida</th>
+        </tr>`;
+      } else {
+        thead.innerHTML = `<tr>
+          <th style="width:13%">Pedido</th>
+          <th style="width:14%">Comprador</th>
+          <th style="width:12%">Transportadora</th>
+          <th style="width:9%">Nota Fiscal</th>
+          <th style="width:22%">Classificação / Descrição</th>
+          <th style="width:9%; text-align:center;">Visto SAC</th>
+          <th style="width:21%">Ação Rápida</th>
+        </tr>`;
+      }
+    }
+
+    function openSolucaoFinalizarInput(boxId, textareaId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.classList.add('open');
+      const ta = document.getElementById(textareaId);
+      if (ta) {
+        ta.focus();
+      }
+    }
+
+    function closeSolucaoFinalizarInput(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.remove('open');
+    }
+
+    async function confirmFinalizarComSolucao(pedidoId, textareaId, boxId, statusElemId) {
+      if (!pedidoId) return;
+      const ta = document.getElementById(textareaId);
+      const solucaoTexto = ta ? ta.value.trim() : '';
+      const statusEl = document.getElementById(statusElemId);
+
+      if (!solucaoTexto) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Informe a solução!';
+        }
+        if (ta) ta.focus();
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Salvando solução...';
+      }
+
+      const chavePlanilha = `${PREFIXO_SOLUCAO}${pedidoId}`;
+      sharedNotesMap[chavePlanilha] = solucaoTexto;
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pedido: chavePlanilha, nota: solucaoTexto })
+        });
+        exibirToast(`Solução do pedido ${pedidoId} salva!`);
+      } catch (err) {
+        exibirToast('Erro ao salvar solução na planilha.', true);
+      }
+
+      closeSolucaoFinalizarInput(boxId);
+      await moverEtapaTratativa(pedidoId, 'ATENDIDO', statusElemId);
+    }
+
     function renderTratativasTable() {
       const tbody = document.querySelector('#tabela-trat-unificado tbody');
       if (!tbody) return;
       tbody.innerHTML = '';
 
+      renderTratativasTableHeader();
       atualizarContadoresTratativas();
 
       const mpCanonical = TRATATIVAS_MP_MAP[activeTratativasMp] || 'MERCADO LIVRE';
@@ -6209,13 +6322,16 @@
         });
       }
 
+      const isAtendidosTab = activeTratativasSubTab === 'ATENDIDOS';
+      const colSpanCount = isAtendidosTab ? 8 : 7;
+
       if (!list.length) {
         const subNames = {
           NOVA_OCORRENCIA: 'Nova Ocorrência',
           SAC: 'SAC',
           ATENDIDOS: 'Atendidos'
         };
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado em ${mpDisplay} &rsaquo; ${subNames[activeTratativasSubTab] || ''}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${colSpanCount}" style="text-align:center; color:#94a3b8;">Nenhum registro encontrado em ${mpDisplay} &rsaquo; ${subNames[activeTratativasSubTab] || ''}.</td></tr>`;
         return;
       }
 
@@ -6225,6 +6341,8 @@
         const etapaAtual = getTratativaEtapa(item);
         const statusElId = `trat-act-status-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
         const solucaoStatusId = `solucao-status-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
+        const solucaoBoxId = `solucao-box-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
+        const solucaoTextareaId = `solucao-ta-${activeTratativasMp}-${activeTratativasSubTab}-${idx}`;
         const safePedidoAttr = escapeHtmlAttr(pedidoId);
         const safeNfAttr = escapeHtmlAttr(nfVal);
         const classificacaoTxt = item.classificacao || classificarDescricaoFalhaEntregaJS(item.descricao);
@@ -6246,11 +6364,21 @@
           : '';
 
         const btnFinalizarHtml = etapaAtual !== 'ATENDIDOS'
-          ? `<button type="button" class="trat-action-btn btn-finalizar" title="Finalizar (Mover para Atendidos)" onclick="moverEtapaTratativa('${safePedidoAttr}', 'ATENDIDO', '${statusElId}')">✓</button>`
+          ? `<button type="button" class="trat-action-btn btn-finalizar" title="Mover para Atendidos (Finalizar)" onclick="openSolucaoFinalizarInput('${solucaoBoxId}', '${solucaoTextareaId}')">✓</button>`
           : '';
 
         const reabrirHtml = etapaAtual === 'ATENDIDOS'
           ? `<button type="button" class="trat-action-btn btn-sac" title="Reabrir para SAC" onclick="moverEtapaTratativa('${safePedidoAttr}', 'SAC', '${statusElId}')">🎧</button>`
+          : '';
+
+        const inlineSolucaoBoxHtml = etapaAtual !== 'ATENDIDOS' && pedidoId
+          ? `<div id="${solucaoBoxId}" class="solucao-inline-box">
+              <textarea id="${solucaoTextareaId}" class="solucao-inline-textarea" placeholder="Descreva a solução aplicada para finalizar...">${escapeHtmlText(solucaoSalva)}</textarea>
+              <div class="nova-prev-inline-btns">
+                <button type="button" class="btn-confirm-novaprev" onclick="confirmFinalizarComSolucao('${safePedidoAttr}', '${solucaoTextareaId}', '${solucaoBoxId}', '${statusElId}')">Salvar</button>
+                <button type="button" class="btn-cancel-novaprev" onclick="closeSolucaoFinalizarInput('${solucaoBoxId}')">✕</button>
+              </div>
+            </div>`
           : '';
 
         const sacCheckboxHtml = pedidoId
@@ -6268,16 +6396,20 @@
             </label>`
           : '<span class="no-comments">-</span>';
 
-        const solucaoHtml = pedidoId
-          ? `<div class="note-box-wrapper">
-              <textarea
-                class="note-textarea"
-                placeholder="Descreva a solução aplicada (ex: reenvio, contato com cliente, ajuste de endereço)..."
-                onchange="salvarSolucaoFalha('${safePedidoAttr}', this.value, '${solucaoStatusId}')"
-              >${escapeHtmlText(solucaoSalva)}</textarea>
-              <span id="${solucaoStatusId}" class="note-status"></span>
-            </div>`
-          : '<span class="no-comments">Sem Nº Pedido</span>';
+        const solucaoColHtml = isAtendidosTab
+          ? `<td>
+              ${pedidoId
+                ? `<div class="note-box-wrapper">
+                    <textarea
+                      class="note-textarea"
+                      placeholder="Editar solução aplicada..."
+                      onchange="salvarSolucaoFalha('${safePedidoAttr}', this.value, '${solucaoStatusId}')"
+                    >${escapeHtmlText(solucaoSalva)}</textarea>
+                    <span id="${solucaoStatusId}" class="note-status"></span>
+                  </div>`
+                : '<span class="no-comments">Sem Nº Pedido</span>'}
+            </td>`
+          : '';
 
         tbody.innerHTML += `<tr class="${rowClass}">
           <td>${getPedidoLinkHtmlTratativa(pedidoId, mpCanonical)}</td>
@@ -6288,7 +6420,7 @@
             <div style="margin-bottom:5px;">${getClassificacaoBadgeHtml(classificacaoTxt)}</div>
             <div style="font-size:0.81rem; color:#334155; line-height:1.35;">${escapeHtmlText(item.descricao || '-')}</div>
           </td>
-          <td>${solucaoHtml}</td>
+          ${solucaoColHtml}
           <td style="text-align:center;">${sacCheckboxHtml}</td>
           <td>
             <div class="trat-actions-group">
@@ -6296,6 +6428,7 @@
               ${btnFinalizarHtml}
               ${reabrirHtml}
             </div>
+            ${inlineSolucaoBoxHtml}
             ${dataMudancaHtml}
             <span id="${statusElId}" class="trat-action-status"></span>
           </td>
