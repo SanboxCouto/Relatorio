@@ -1316,6 +1316,15 @@ def processar_notion_trats_atrasos():
             "PREVISÃO DESCUMPRIDA",
         ],
     )
+    col_manual_status = encontrar_coluna_exata(
+        df,
+        [
+            "MANUAL STATUS",
+            "MANUAL_STATUS",
+            "STATUS MANUAL",
+            "STATUS_MANUAL",
+        ],
+    )
     col_id_email = encontrar_coluna_exata(
         df,
         [
@@ -1353,6 +1362,7 @@ def processar_notion_trats_atrasos():
           else ""
       )
       id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
+      manual_status_val = limpar_texto(row[col_manual_status]) if col_manual_status else ""
 
       is_atraso = status_norm in ["ATRASO", "ATRASADO"]
       is_entregue_atraso = (status_norm == "ENTREGUE") and (
@@ -1367,8 +1377,9 @@ def processar_notion_trats_atrasos():
               )
           )
       )
+      is_manual_finalizado = bool(manual_status_val)
 
-      if not is_atraso and not is_entregue_atraso:
+      if not is_atraso and not is_entregue_atraso and not is_manual_finalizado:
         continue
 
       pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
@@ -1403,6 +1414,7 @@ def processar_notion_trats_atrasos():
           "nova_previsao": nova_previsao_val,
           "nova_previsao_descumprida": nova_previsao_descumprida_val,
           "id_email": id_email_val,
+          "manual_status": manual_status_val,
           "marketplace_raw": mp_raw,
           "marketplace": mp_padrao,
       })
