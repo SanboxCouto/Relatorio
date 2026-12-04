@@ -3767,6 +3767,8 @@
         const classificacaoRaw = cellText(row, colClassificacao);
         const classificacaoFinal = classificacaoRaw || classificarDescricaoFalhaEntregaJS(descricaoVal);
 
+        const dataAcaoVal = cellText(row, colDataAcao);
+
         if ((pedidoVal || compradorVal || descricaoVal) && statusNorm === 'PROBLEMA') {
           tratativas.push({
             pedido: pedidoVal,
@@ -3782,12 +3784,12 @@
             classificacao: classificacaoFinal,
             marketplace_raw: mpRaw,
             marketplace: mpPadrao,
-            data_mudanca: dataMudancaVal,
+            data_acao: dataAcaoVal || dataMudancaVal,
+            data_mudanca: dataAcaoVal || dataMudancaVal,
             id_email: idEmailVal
           });
         }
         const acaoAtrasoNorm = mapAcaoAtrasoLiveJS(acaoRaw);
-        const dataAcaoVal = cellText(row, colDataAcao);
         const prevTransVal = formatDisplayDate(cellText(row, colPrevisaoTrans));
         const prevMktVal = formatDisplayDate(cellText(row, colPrevisaoMkt));
         const novaPrevVal = formatDisplayDate(cellText(row, colNovaPrevisao));
@@ -6335,6 +6337,7 @@
             item.nf,
             clf,
             item.descricao,
+            item.data_acao,
             item.data_mudanca,
             solucaoSalva
           ].join(' ');
@@ -6376,8 +6379,9 @@
           ? `<button type="button" class="badge-count nf-copy-badge" onclick="copyTextToClipboard('${safeNfAttr}', this)" title="Clique para copiar a NF ${safeNfAttr}">📋 ${escapeHtmlText(nfVal)}</button>`
           : '<span class="no-comments">-</span>';
 
-        const dataMudancaHtml = item.data_mudanca
-          ? `<span class="trat-data-mudanca">🕒 ${escapeHtmlText(item.data_mudanca)}</span>`
+        const dataAcaoTratVal = item.data_acao || item.data_mudanca;
+        const dataMudancaHtml = dataAcaoTratVal
+          ? `<span class="trat-data-mudanca">🕒 ${escapeHtmlText(dataAcaoTratVal)}</span>`
           : '';
 
         const btnSacHtml = etapaAtual !== 'SAC'
@@ -6473,6 +6477,7 @@
         if (normalizeText(getPedidoId(item)) === targetNorm) {
           item.acao = novaEtapa;
           item.acao_raw = novaEtapa;
+          item.data_acao = dataHoraAtual;
           item.data_mudanca = dataHoraAtual;
           updatedLocal = true;
         }
@@ -6482,6 +6487,7 @@
         action: 'update_tratativa_acao',
         pedido: pedidoId,
         acao: novaEtapa,
+        data_acao: dataHoraAtual,
         data_mudanca: dataHoraAtual
       };
 
