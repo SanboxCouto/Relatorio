@@ -15,6 +15,8 @@ URL_CSV_OCTADESK = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkQ9fL3ZJl5
 URL_CSV_TRATATIVAS_CLIENTES = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1225893524&single=true&output=csv"
 URL_CSV_NOTION_TRATS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1225893524&single=true&output=csv"
 
+OUTPUT_JSON = "impactos_ml.json"
+
 MARCAS_CADASTRADAS = [
     "Imbera",
     "Ssound",
@@ -35,7 +37,7 @@ MARCAS_CADASTRADAS = [
 
 
 def remover_acentos(texto):
-  if not texto:
+  if pd.isna(texto) or not texto:
     return ""
   return (
       "".join(
@@ -125,18 +127,9 @@ def extrair_nome_assunto(assunto):
   s = limpar_texto(assunto)
   if not s:
     return ""
-  if "|" in s:
-    partes = [p.strip() for p in s.split("|") if p.strip()]
-    if len(partes) > 1:
-      return partes[-1]
-  if " - " in s:
-    partes = [p.strip() for p in s.split(" - ") if p.strip()]
-    if len(partes) > 1:
-      return partes[-1]
-  if "-" in s:
-    partes = [p.strip() for p in s.split("-") if p.strip()]
-    if len(partes) > 1:
-      return partes[-1]
+  partes = [p.strip() for p in re.split(r"\s*[\-|]\s*", s) if p.strip()]
+  if len(partes) > 1:
+    return partes[-1]
   return s
 
 
@@ -156,6 +149,7 @@ def parse_csv_dinamico(url, palavras_chave_cabecalho, default_header_idx=1):
   csv_ajustado = "\n".join(linhas[header_idx:])
   df = pd.read_csv(io.StringIO(csv_ajustado), dtype=str)
   df.columns = [str(c).strip() for c in df.columns]
+  df = df.dropna(how="all")
   return df
 
 
@@ -197,10 +191,12 @@ def mapear_marketplace_octadesk(valor_loja):
     return "SHOPEE"
   if (
       "CASAS BAHIA" in norm
-      or "VIA VAREJO" in norm
-      or "VIA" in norm
+      or "PONTO FRIO" in norm
       or "PONTO" in norm
-      or "EXTRA" in norm
+      or "VIA VAREJO" in norm
+      or "VAREJO" in norm
+      or norm == "VIA"
+      or "VIA" in norm
   ):
     return "VIA"
   if "MAGAZINE LUIZA" in norm or "MAGALU" in norm:
@@ -209,128 +205,132 @@ def mapear_marketplace_octadesk(valor_loja):
 
 
 def processar_octadesk():
-  df = parse_csv_dinamico(
-      URL_CSV_OCTADESK,
-      [
-          "GRUPO",
-          "ASSUNTO",
-          "LOJA__MARKETPLACE",
-          "DATA CRIACAO",
-          "ULTIMA ATUALIZACAO",
-          "TRANSPORTADORA",
-      ],
-      default_header_idx=0,
-  )
-  print("COLUNAS OCTADESK:", list(df.columns))
+  try:
+    df = parse_csv_dinamico(
+        URL_CSV_OCTADESK,
+        [
+            "GRUPO",
+            "ASSUNTO",
+            "LOJA__MARKETPLACE",
+            "DATA CRIACAO",
+            "ULTIMA ATUALIZACAO",
+            "TRANSPORTADORA",
+        ],
+        default_header_idx=0,
+    )
+    print("COLUNAS OCTADESK:", list(df.columns))
 
-  col_numero = encontrar_coluna_exata(
-      df,
-      ["NUMERO", "NÚMERO"],
-      excluir_substrings=["PEDIDO", "VENDA", "RASTREIO", "TELEFONE"],
-  )
-  col_grupo = encontrar_coluna_exata(df, ["GRUPO"])
-  col_loja = encontrar_coluna_exata(
-      df, ["LOJA__MARKETPLACE", "LOJA MARKETPLACE", "MARKETPLACE", "LOJA"]
-  )
-  col_assunto = encontrar_coluna_exata(df, ["ASSUNTO"])
-  col_pedido = encontrar_coluna_exata(
-      df,
-      [
-          "numero_do_pedido",
-          "NUMERO_DO_PEDIDO",
-          "NUMERO DO PEDIDO",
-          "PEDIDO",
-          "ID_PEDIDO",
-      ],
-  )
-  col_data_criacao = encontrar_coluna_exata(
-      df, ["DATA CRIACAO", "DATA DE CRIACAO"]
-  )
-  col_ultima_atualizacao = encontrar_coluna_exata(
-      df, ["ULTIMA ATUALIZACAO"]
-  )
-  col_data_solicitacao = encontrar_coluna_exata(
-      df,
-      [
-          "data_entrada_solicita_o_devolu_o",
-          "DATA_ENTRADA_SOLICITA_O_DEVOLU_O",
-          "DATA ENTRADA SOLICITACAO DEVOLUCAO",
-          "DATA_ENTRADA_SOLICITACAO_DEVOLUCAO",
-      ],
-  )
-  col_transportadora = encontrar_coluna_exata(
-      df, ["TRANSPORTADORA", "transportadora"]
-  )
-  col_rastreio = encontrar_coluna_exata(
-      df,
-      [
-          "rastreamento_nf_dev_ou_correios",
-          "RASTREAMENTO_NF_DEV_OU_CORREIOS",
-          "RASTREAMENTO NF DEV OU CORREIOS",
-          "RASTREAMENTO",
-      ],
-  )
+    col_numero = encontrar_coluna_exata(
+        df,
+        ["NUMERO", "NÚMERO"],
+        excluir_substrings=["PEDIDO", "VENDA", "RASTREIO", "TELEFONE"],
+    )
+    col_grupo = encontrar_coluna_exata(df, ["GRUPO"])
+    col_loja = encontrar_coluna_exata(
+        df, ["LOJA__MARKETPLACE", "LOJA MARKETPLACE", "MARKETPLACE", "LOJA"]
+    )
+    col_assunto = encontrar_coluna_exata(df, ["ASSUNTO"])
+    col_pedido = encontrar_coluna_exata(
+        df,
+        [
+            "numero_do_pedido",
+            "NUMERO_DO_PEDIDO",
+            "NUMERO DO PEDIDO",
+            "PEDIDO",
+            "ID_PEDIDO",
+        ],
+    )
+    col_data_criacao = encontrar_coluna_exata(
+        df, ["DATA CRIACAO", "DATA DE CRIACAO"]
+    )
+    col_ultima_atualizacao = encontrar_coluna_exata(
+        df, ["ULTIMA ATUALIZACAO"]
+    )
+    col_data_solicitacao = encontrar_coluna_exata(
+        df,
+        [
+            "data_entrada_solicita_o_devolu_o",
+            "DATA_ENTRADA_SOLICITA_O_DEVOLU_O",
+            "DATA ENTRADA SOLICITACAO DEVOLUCAO",
+            "DATA_ENTRADA_SOLICITACAO_DEVOLUCAO",
+        ],
+    )
+    col_transportadora = encontrar_coluna_exata(
+        df, ["TRANSPORTADORA", "transportadora"]
+    )
+    col_rastreio = encontrar_coluna_exata(
+        df,
+        [
+            "rastreamento_nf_dev_ou_correios",
+            "RASTREAMENTO_NF_DEV_OU_CORREIOS",
+            "RASTREAMENTO NF DEV OU CORREIOS",
+            "RASTREAMENTO",
+        ],
+    )
 
-  registros_devolucao = []
-  registros_sac = []
-  registros_envio = []
+    registros_devolucao = []
+    registros_sac = []
+    registros_envio = []
 
-  for _, row in df.iterrows():
-    grupo_val = limpar_texto(row[col_grupo]) if col_grupo else ""
-    grupo_norm = remover_acentos(grupo_val)
+    for _, row in df.iterrows():
+      grupo_val = limpar_texto(row[col_grupo]) if col_grupo else ""
+      grupo_norm = remover_acentos(grupo_val)
 
-    is_devolucao = "SOLICITACAO DE DEVOLUCAO" in grupo_norm
-    is_sac = "ATENDIMENTO SAC" in grupo_norm
-    is_envio = "ENVIO DE PRODUTO" in grupo_norm
+      is_devolucao = "SOLICITACAO DE DEVOLUCAO" in grupo_norm
+      is_sac = "ATENDIMENTO SAC" in grupo_norm
+      is_envio = "ENVIO DE PRODUTO" in grupo_norm
 
-    if not is_devolucao and not is_sac and not is_envio:
-      continue
+      if not is_devolucao and not is_sac and not is_envio:
+        continue
 
-    loja_raw = limpar_texto(row[col_loja]) if col_loja else ""
-    mp_padrao = mapear_marketplace_octadesk(loja_raw)
-    assunto_raw = limpar_texto(row[col_assunto]) if col_assunto else ""
-    titulo_nome = extrair_nome_assunto(assunto_raw)
-    numero_val = limpar_identificador(row[col_numero]) if col_numero else ""
-    pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
+      loja_raw = limpar_texto(row[col_loja]) if col_loja else ""
+      mp_padrao = mapear_marketplace_octadesk(loja_raw)
+      assunto_raw = limpar_texto(row[col_assunto]) if col_assunto else ""
+      titulo_nome = extrair_nome_assunto(assunto_raw)
+      numero_val = limpar_identificador(row[col_numero]) if col_numero else ""
+      pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
 
-    item = {
-        "numero": numero_val,
-        "pedido": pedido_val,
-        "grupo": grupo_val,
-        "loja_raw": loja_raw,
-        "marketplace": mp_padrao,
-        "assunto_completo": assunto_raw,
-        "titulo": titulo_nome,
-        "data_criacao": (
-            limpar_texto(row[col_data_criacao]) if col_data_criacao else ""
-        ),
-        "ultima_atualizacao": (
-            limpar_texto(row[col_ultima_atualizacao])
-            if col_ultima_atualizacao
-            else ""
-        ),
-        "data_solicitacao": (
-            limpar_texto(row[col_data_solicitacao])
-            if col_data_solicitacao
-            else ""
-        ),
-        "transportadora": (
-            limpar_texto(row[col_transportadora]) if col_transportadora else ""
-        ),
-        "rastreio": limpar_texto(row[col_rastreio]) if col_rastreio else "",
-    }
+      item = {
+          "numero": numero_val,
+          "pedido": pedido_val,
+          "grupo": grupo_val,
+          "loja_raw": loja_raw,
+          "marketplace": mp_padrao,
+          "assunto_completo": assunto_raw,
+          "titulo": titulo_nome,
+          "data_criacao": (
+              limpar_texto(row[col_data_criacao]) if col_data_criacao else ""
+          ),
+          "ultima_atualizacao": (
+              limpar_texto(row[col_ultima_atualizacao])
+              if col_ultima_atualizacao
+              else ""
+          ),
+          "data_solicitacao": (
+              limpar_texto(row[col_data_solicitacao])
+              if col_data_solicitacao
+              else ""
+          ),
+          "transportadora": (
+              limpar_texto(row[col_transportadora]) if col_transportadora else ""
+          ),
+          "rastreio": limpar_texto(row[col_rastreio]) if col_rastreio else "",
+      }
 
-    if is_devolucao:
-      registros_devolucao.append(item)
-    if is_sac:
-      registros_sac.append(item)
-    if is_envio:
-      registros_envio.append(item)
+      if is_devolucao:
+        registros_devolucao.append(item)
+      if is_sac:
+        registros_sac.append(item)
+      if is_envio:
+        registros_envio.append(item)
 
-  return registros_devolucao, registros_sac, registros_envio
+    return registros_devolucao, registros_sac, registros_envio
+  except Exception as e:
+    print(f"Aviso ao ler planilha OctaDesk: {e}")
+    return [], [], []
 
 
-def carregar_historico_notas_page(caminho_json="impactos_ml.json"):
+def carregar_historico_notas_page(caminho_json=OUTPUT_JSON):
   if not os.path.exists(caminho_json):
     return []
   try:
@@ -351,96 +351,100 @@ def carregar_historico_notas_page(caminho_json="impactos_ml.json"):
 
 
 def processar_notas_page():
-  historico = carregar_historico_notas_page("impactos_ml.json")
+  historico = carregar_historico_notas_page(OUTPUT_JSON)
 
-  resp = requests.get(URL_CSV_NOTAS_PAGE, timeout=30)
-  resp.encoding = "utf-8"
-  df = pd.read_csv(io.StringIO(resp.text), header=0, dtype=str)
-  df.columns = [str(c).strip() for c in df.columns]
-  print("COLUNAS NOTAS_PAGE:", list(df.columns))
+  try:
+    resp = requests.get(URL_CSV_NOTAS_PAGE, timeout=30)
+    resp.encoding = "utf-8"
+    df = pd.read_csv(io.StringIO(resp.text), header=0, dtype=str)
+    df.columns = [str(c).strip() for c in df.columns]
+    print("COLUNAS NOTAS_PAGE:", list(df.columns))
 
-  col_data = encontrar_coluna_exata(
-      df,
-      [
-          "DATA_ATUALIZACAO",
-          "DATA ATUALIZACAO",
-          "DATA_ATUALIZAÇÃO",
-          "DATA ATUALIZAÇÃO",
-          "DATA DA ATUALIZACAO",
-          "DATA",
-          "ATUALIZACAO",
-      ],
-  )
+    col_data = encontrar_coluna_exata(
+        df,
+        [
+            "DATA_ATUALIZACAO",
+            "DATA ATUALIZACAO",
+            "DATA_ATUALIZAÇÃO",
+            "DATA ATUALIZAÇÃO",
+            "DATA DA ATUALIZACAO",
+            "DATA",
+            "ATUALIZACAO",
+        ],
+    )
 
-  mapeamento_metricas = {
-      "reclamacoes_ml": ["Reclamações ML", "Reclamacoes ML"],
-      "mediacoes_ml": ["Mediações ML", "Mediacoes ML"],
-      "vendas_canceladas_ml": ["Vendas Canceladas ML"],
-      "envios_incorretos_ml": ["Envios Incorretos ML"],
-      "pedidos_problema_amz": ["Pedidos com Problema Amazon"],
-      "problemas_envios_amz": ["Problemas Envios Amazon"],
-      "agilidade_magalu": ["Agilidade de Atendimento MagaLu"],
-      "cancelamentos_magalu": ["Cancelamentos MagaLu"],
-      "avaliacao_magalu": [
-          "Avaliação da Loja MagaLu",
-          "Avaliacao da Loja MagaLu",
-      ],
-      "reclamacoes_via": ["Reclamações VIA", "Reclamacoes VIA"],
-      "cancelamentos_via": ["Cancelamentos VIA"],
-      "nao_cumprimento_shopee": [
-          "Taxa de Não Cumprimento Shoppe",
-          "Taxa de Nao Cumprimento Shoppe",
-          "Taxa de Não Cumprimento Shopee",
-      ],
-      "taxa_resposta_shopee": ["Taxa de Resposta Shopee"],
-      "nota_shopee": ["Nota da Loja Shopee"],
-  }
+    mapeamento_metricas = {
+        "reclamacoes_ml": ["Reclamações ML", "Reclamacoes ML"],
+        "mediacoes_ml": ["Mediações ML", "Mediacoes ML"],
+        "vendas_canceladas_ml": ["Vendas Canceladas ML"],
+        "envios_incorretos_ml": ["Envios Incorretos ML"],
+        "pedidos_problema_amz": ["Pedidos com Problema Amazon"],
+        "problemas_envios_amz": ["Problemas Envios Amazon"],
+        "agilidade_magalu": ["Agilidade de Atendimento MagaLu"],
+        "cancelamentos_magalu": ["Cancelamentos MagaLu"],
+        "avaliacao_magalu": [
+            "Avaliação da Loja MagaLu",
+            "Avaliacao da Loja MagaLu",
+        ],
+        "reclamacoes_via": ["Reclamações VIA", "Reclamacoes VIA"],
+        "cancelamentos_via": ["Cancelamentos VIA"],
+        "nao_cumprimento_shopee": [
+            "Taxa de Não Cumprimento Shoppe",
+            "Taxa de Nao Cumprimento Shoppe",
+            "Taxa de Não Cumprimento Shopee",
+        ],
+        "taxa_resposta_shopee": ["Taxa de Resposta Shopee"],
+        "nota_shopee": ["Nota da Loja Shopee"],
+    }
 
-  colunas_encontradas = {}
-  for chave, cands in mapeamento_metricas.items():
-    colunas_encontradas[chave] = encontrar_coluna_exata(df, cands)
+    colunas_encontradas = {}
+    for chave, cands in mapeamento_metricas.items():
+      colunas_encontradas[chave] = encontrar_coluna_exata(df, cands)
 
-  novos_registros = []
-  for _, row in df.iterrows():
-    data_str = normalizar_data_br(row[col_data]) if col_data else ""
-    item = {"data": data_str, "valores": {}, "raw": {}}
-    tem_alguma_metrica = False
+    novos_registros = []
+    for _, row in df.iterrows():
+      data_str = normalizar_data_br(row[col_data]) if col_data else ""
+      item = {"data": data_str, "valores": {}, "raw": {}}
+      tem_alguma_metrica = False
 
-    for chave, col_nome in colunas_encontradas.items():
-      raw_val = limpar_texto(row[col_nome]) if col_nome else ""
-      num_val = extrair_numero(raw_val)
-      item["raw"][chave] = raw_val
-      item["valores"][chave] = num_val
-      if raw_val != "" or num_val is not None:
-        tem_alguma_metrica = True
+      for chave, col_nome in colunas_encontradas.items():
+        raw_val = limpar_texto(row[col_nome]) if col_nome else ""
+        num_val = extrair_numero(raw_val)
+        item["raw"][chave] = raw_val
+        item["valores"][chave] = num_val
+        if raw_val != "" or num_val is not None:
+          tem_alguma_metrica = True
 
-    if tem_alguma_metrica:
-      novos_registros.append(item)
+      if tem_alguma_metrica:
+        novos_registros.append(item)
 
-  for novo in novos_registros:
-    data_nova = novo.get("data", "").strip()
-    if data_nova:
-      idx_existente = next(
-          (i for i, h in enumerate(historico) if h.get("data") == data_nova),
-          None,
-      )
-      if idx_existente is not None:
-        historico[idx_existente] = novo
+    for novo in novos_registros:
+      data_nova = novo.get("data", "").strip()
+      if data_nova:
+        idx_existente = next(
+            (i for i, h in enumerate(historico) if h.get("data") == data_nova),
+            None,
+        )
+        if idx_existente is not None:
+          historico[idx_existente] = novo
+        else:
+          historico.append(novo)
       else:
-        historico.append(novo)
-    else:
-      if not historico or historico[-1].get("valores") != novo.get("valores"):
-        historico.append(novo)
+        if not historico or historico[-1].get("valores") != novo.get("valores"):
+          historico.append(novo)
 
-  def chave_ordenacao_data(reg):
-    d = reg.get("data", "")
-    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})$", d)
-    if m:
-      return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
-    return "0000-00-00"
+    def chave_ordenacao_data(reg):
+      d = reg.get("data", "")
+      m = re.match(r"^(\d{2})/(\d{2})/(\d{4})$", d)
+      if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+      return "0000-00-00"
 
-  historico.sort(key=chave_ordenacao_data)
-  return historico
+    historico.sort(key=chave_ordenacao_data)
+    return historico
+  except Exception as e:
+    print(f"Aviso ao ler Notas_Page: {e}")
+    return historico
 
 
 def processar_ml():
@@ -987,153 +991,7 @@ def mapear_acao_tratativas(valor_acao):
       or "ENVIADO TRANSPORTADORA" in norm
   ):
     return "DADOS ENVIADOS PARA A TRANSPORTADORA"
-  return valor_acao.strip()
-
-
-def processar_tratativas_clientes():
-  df = parse_csv_dinamico(
-      URL_CSV_TRATATIVAS_CLIENTES,
-      ["PEDIDO", "COMPRADOR", "TRANSPORTADORA", "ACAO", "MARKETPLACE"],
-      default_header_idx=0,
-  )
-  print("COLUNAS TRATATIVAS CLIENTES:", list(df.columns))
-
-  col_pedido = encontrar_coluna_exata(
-      df,
-      [
-          "N° PEDIDO",
-          "Nº PEDIDO",
-          "NO PEDIDO",
-          "N PEDIDO",
-          "NUMERO DO PEDIDO",
-          "ID DO PEDIDO",
-          "PEDIDO",
-      ],
-  )
-  col_comprador = encontrar_coluna_exata(
-      df, ["COMPRADOR", "CLIENTE", "NOME DO COMPRADOR", "NOME DO CLIENTE"]
-  )
-  col_transportadora = encontrar_coluna_exata(
-      df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
-  )
-  col_nf = encontrar_coluna_exata(
-      df,
-      [
-          "NF",
-          "NOTA FISCAL",
-          "N° NF",
-          "Nº NF",
-          "NUMERO NF",
-          "NUMERO DA NF",
-      ],
-  )
-  col_descricao = encontrar_coluna_exata(
-      df,
-      [
-          "DESCRICAO",
-          "DESCRIÇÃO",
-          "PROBLEMA",
-          "OCORRENCIA",
-          "OCORRÊNCIA",
-          "OBSERVACAO",
-          "OBSERVAÇÃO",
-      ],
-  )
-  col_status = encontrar_coluna_exata(
-      df,
-      ["STATUS", "SITUACAO", "SITUAÇÃO"],
-      excluir_substrings=["DATA"],
-  )
-  col_acao = encontrar_coluna_exata(
-      df,
-      ["ACAO", "AÇÃO", "ETAPA"],
-      excluir_substrings=["DATA"],
-  )
-  col_classificacao = encontrar_coluna_exata(
-      df,
-      [
-          "CLASSIFICACAO",
-          "CLASSIFICAÇÃO",
-          "CATEGORIA",
-          "MOTIVO CLASSIFICACAO",
-          "MOTIVO CLASSIFICAÇÃO",
-      ],
-  )
-  col_marketplace = encontrar_coluna_exata(
-      df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
-  )
-  col_data_mudanca = encontrar_coluna_exata(
-      df,
-      [
-          "DATA DE MUDANCA",
-          "DATA DE MUDANÇA",
-          "DATA MUDANCA",
-          "DATA MUDANÇA",
-          "ULTIMA ATUALIZACAO",
-          "DATA ATUALIZACAO",
-      ],
-  )
-  col_id_email = encontrar_coluna_exata(
-      df,
-      [
-          "ID EMAIL",
-          "ID E-MAIL",
-          "ID_EMAIL",
-          "ID_E_MAIL",
-      ],
-  )
-
-  registros = []
-  for _, row in df.iterrows():
-    pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
-    comprador_val = limpar_texto(row[col_comprador]) if col_comprador else ""
-    transp_val = (
-        limpar_texto(row[col_transportadora]) if col_transportadora else ""
-    )
-    nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
-    descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
-    status_raw = limpar_texto(row[col_status]) if col_status else ""
-    status_norm = remover_acentos(status_raw)
-    acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
-    classificacao_raw = (
-        limpar_texto(row[col_classificacao]) if col_classificacao else ""
-    )
-    mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
-    data_mudanca_val = (
-        limpar_texto(row[col_data_mudanca]) if col_data_mudanca else ""
-    )
-    id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
-
-    if not pedido_val and not comprador_val and not descricao_val:
-      continue
-
-    mp_padrao = mapear_marketplace_tratativas(mp_raw)
-    acao_padrao = mapear_acao_tratativas(acao_raw)
-    classificacao_final = (
-        classificacao_raw
-        if classificacao_raw
-        else classificar_descricao_falha_entrega(descricao_val)
-    )
-
-    registros.append({
-        "pedido": pedido_val,
-        "comprador": comprador_val,
-        "transportadora": transp_val,
-        "nf": nf_val,
-        "descricao": descricao_val,
-        "status_raw": status_raw,
-        "status": status_norm,
-        "acao_raw": acao_raw,
-        "acao": acao_padrao,
-        "classificacao_raw": classificacao_raw,
-        "classificacao": classificacao_final,
-        "marketplace_raw": mp_raw,
-        "marketplace": mp_padrao,
-        "data_mudanca": data_mudanca_val,
-        "id_email": id_email_val,
-    })
-
-  return registros
+  return limpar_texto(valor_acao)
 
 
 def mapear_acao_atraso(valor_acao):
@@ -1147,221 +1005,409 @@ def mapear_acao_atraso(valor_acao):
   return norm
 
 
+def processar_tratativas_clientes():
+  """
+  Lê a aba Notion_Trats e retorna apenas pedidos com Status == 'PROBLEMA'
+  (se mudar para Entregue, deixa de aparecer nas Falhas de Entregas).
+  """
+  try:
+    df = parse_csv_dinamico(
+        URL_CSV_TRATATIVAS_CLIENTES,
+        ["PEDIDO", "COMPRADOR", "TRANSPORTADORA", "ACAO", "MARKETPLACE"],
+        default_header_idx=0,
+    )
+    print("COLUNAS TRATATIVAS CLIENTES:", list(df.columns))
+
+    col_pedido = encontrar_coluna_exata(
+        df,
+        [
+            "N° PEDIDO",
+            "Nº PEDIDO",
+            "NO PEDIDO",
+            "N PEDIDO",
+            "NUMERO DO PEDIDO",
+            "ID DO PEDIDO",
+            "PEDIDO",
+        ],
+    )
+    col_comprador = encontrar_coluna_exata(
+        df, ["COMPRADOR", "CLIENTE", "NOME DO COMPRADOR", "NOME DO CLIENTE"]
+    )
+    col_transportadora = encontrar_coluna_exata(
+        df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
+    )
+    col_nf = encontrar_coluna_exata(
+        df,
+        [
+            "NF",
+            "NOTA FISCAL",
+            "N° NF",
+            "Nº NF",
+            "NUMERO NF",
+            "NUMERO DA NF",
+        ],
+    )
+    col_descricao = encontrar_coluna_exata(
+        df,
+        [
+            "DESCRICAO",
+            "DESCRIÇÃO",
+            "PROBLEMA",
+            "OCORRENCIA",
+            "OCORRÊNCIA",
+            "OBSERVACAO",
+            "OBSERVAÇÃO",
+        ],
+    )
+    col_status = encontrar_coluna_exata(
+        df,
+        ["STATUS", "SITUACAO", "SITUAÇÃO"],
+        excluir_substrings=["DATA"],
+    )
+    col_acao = encontrar_coluna_exata(
+        df,
+        ["ACAO", "AÇÃO", "ETAPA"],
+        excluir_substrings=["DATA"],
+    )
+    if not col_acao:
+      col_acao = encontrar_coluna_exata(
+          df,
+          ["ACAO", "AÇÃO", "STATUS", "ETAPA", "SITUACAO", "SITUAÇÃO"],
+          excluir_substrings=["DATA"],
+      )
+    col_classificacao = encontrar_coluna_exata(
+        df,
+        [
+            "CLASSIFICACAO",
+            "CLASSIFICAÇÃO",
+            "CATEGORIA",
+            "MOTIVO CLASSIFICACAO",
+            "MOTIVO CLASSIFICAÇÃO",
+        ],
+    )
+    col_marketplace = encontrar_coluna_exata(
+        df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
+    )
+    col_data_mudanca = encontrar_coluna_exata(
+        df,
+        [
+            "DATA DE MUDANCA",
+            "DATA DE MUDANÇA",
+            "DATA MUDANCA",
+            "DATA MUDANÇA",
+            "ULTIMA ATUALIZACAO",
+            "DATA ATUALIZACAO",
+        ],
+    )
+    col_id_email = encontrar_coluna_exata(
+        df,
+        [
+            "ID EMAIL",
+            "ID E-MAIL",
+            "ID_EMAIL",
+            "ID_E_MAIL",
+        ],
+    )
+
+    registros = []
+    for _, row in df.iterrows():
+      pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
+      comprador_val = limpar_texto(row[col_comprador]) if col_comprador else ""
+      transp_val = (
+          limpar_texto(row[col_transportadora]) if col_transportadora else ""
+      )
+      nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
+      descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
+      status_raw = limpar_texto(row[col_status]) if col_status else ""
+      status_norm = remover_acentos(status_raw)
+      acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
+      classificacao_raw = (
+          limpar_texto(row[col_classificacao]) if col_classificacao else ""
+      )
+      mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
+      data_mudanca_val = (
+          limpar_texto(row[col_data_mudanca]) if col_data_mudanca else ""
+      )
+      id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
+
+      if not pedido_val and not comprador_val and not descricao_val:
+        continue
+
+      # Regra integrada do Gerar_Impactos 2: filtrar estritamente Status == 'PROBLEMA'
+      if status_norm != "PROBLEMA":
+        continue
+
+      mp_padrao = mapear_marketplace_tratativas(mp_raw)
+      acao_padrao = mapear_acao_tratativas(acao_raw)
+      classificacao_final = (
+          classificacao_raw
+          if classificacao_raw
+          else classificar_descricao_falha_entrega(descricao_val)
+      )
+
+      registros.append({
+          "pedido": pedido_val,
+          "comprador": comprador_val,
+          "transportadora": transp_val,
+          "nf": nf_val,
+          "descricao": descricao_val,
+          "status_raw": status_raw,
+          "status": status_norm,
+          "acao_raw": acao_raw,
+          "acao": acao_padrao,
+          "classificacao_raw": classificacao_raw,
+          "classificacao": classificacao_final,
+          "marketplace_raw": mp_raw,
+          "marketplace": mp_padrao,
+          "data_mudanca": data_mudanca_val,
+          "id_email": id_email_val,
+      })
+
+    return registros
+  except Exception as e:
+    print(f"Aviso ao ler Tratativas Clientes: {e}")
+    return []
+
+
 def processar_notion_trats_atrasos():
-  df = parse_csv_dinamico(
-      URL_CSV_NOTION_TRATS,
-      ["PEDIDO", "TRANSPORTADORA", "MARKETPLACE", "STATUS"],
-      default_header_idx=0,
-  )
-  print("COLUNAS NOTION_TRATS (ATRASOS):", list(df.columns))
-
-  col_pedido = encontrar_coluna_exata(
-      df,
-      [
-          "N° PEDIDO",
-          "Nº PEDIDO",
-          "NO PEDIDO",
-          "N PEDIDO",
-          "NUMERO DO PEDIDO",
-          "ID DO PEDIDO",
-          "PEDIDO",
-      ],
-  )
-  col_nf = encontrar_coluna_exata(
-      df,
-      [
-          "NF",
-          "NOTA FISCAL",
-          "N° NF",
-          "Nº NF",
-          "NUMERO NF",
-          "NUMERO DA NF",
-      ],
-  )
-  col_transportadora = encontrar_coluna_exata(
-      df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
-  )
-  col_descricao = encontrar_coluna_exata(
-      df,
-      [
-          "DESCRICAO",
-          "DESCRIÇÃO",
-          "PROBLEMA",
-          "OCORRENCIA",
-          "OCORRÊNCIA",
-          "OBSERVACAO",
-          "OBSERVAÇÃO",
-      ],
-  )
-  col_status = encontrar_coluna_exata(
-      df,
-      ["STATUS", "SITUACAO", "SITUAÇÃO"],
-      excluir_substrings=["DATA"],
-  )
-  col_acao = encontrar_coluna_exata(
-      df,
-      ["ACAO", "AÇÃO", "ETAPA"],
-      excluir_substrings=["DATA"],
-  )
-  col_data_acao = encontrar_coluna_exata(
-      df,
-      [
-          "DATA DA ACAO",
-          "DATA DA AÇÃO",
-          "DATA ACAO",
-          "DATA AÇÃO",
-          "DATA_DA_ACAO",
-          "DATA_ACAO",
-      ],
-  )
-  col_data_status = encontrar_coluna_exata(
-      df,
-      [
-          "DATA DO STATUS",
-          "DATA STATUS",
-          "DATA_DO_STATUS",
-          "DATA_STATUS",
-          "DATA DE MUDANCA",
-          "DATA DE MUDANÇA",
-          "ULTIMA ATUALIZACAO",
-      ],
-  )
-  col_marketplace = encontrar_coluna_exata(
-      df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
-  )
-  col_previsao_trans = encontrar_coluna_exata(
-      df,
-      [
-          "PREVISAO TRANS.",
-          "PREVISAO TRANS",
-          "PREVISAO TRANSPORTADORA",
-          "PREVISAO DA TRANSPORTADORA",
-          "PREVISAO ENTREGA TRANSPORTADORA",
-          "PREV. TRANS.",
-          "PREV TRANS",
-      ],
-  )
-  col_previsao_mkt = encontrar_coluna_exata(
-      df,
-      [
-          "PREVISAO MKT.",
-          "PREVISAO MKT",
-          "PREVISAO MARKETPLACE",
-          "PREVISAO DO MARKETPLACE",
-          "PREVISAO ENTREGA MARKETPLACE",
-          "PREV. MKT.",
-          "PREV MKT",
-      ],
-  )
-  col_nova_previsao = encontrar_coluna_exata(
-      df,
-      [
-          "NOVA PREVISAO",
-          "NOVA PREVISÃO",
-          "NOVA_PREVISAO",
-          "NOVA PREV",
-          "NOVA PREV.",
-      ],
-      excluir_substrings=["DESCUMPRIDA"],
-  )
-  col_nova_previsao_descumprida = encontrar_coluna_exata(
-      df,
-      [
-          "NOVA PREVISAO DESCUMPRIDA",
-          "NOVA PREVISÃO DESCUMPRIDA",
-          "NOVA_PREVISAO_DESCUMPRIDA",
-          "PREVISAO DESCUMPRIDA",
-          "PREVISÃO DESCUMPRIDA",
-      ],
-  )
-  col_id_email = encontrar_coluna_exata(
-      df,
-      [
-          "ID EMAIL",
-          "ID E-MAIL",
-          "ID_EMAIL",
-          "ID_E_MAIL",
-      ],
-  )
-
-  registros = []
-  for _, row in df.iterrows():
-    status_raw = limpar_texto(row[col_status]) if col_status else ""
-    status_norm = remover_acentos(status_raw)
-    acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
-    acao_norm = mapear_acao_atraso(acao_raw)
-    data_acao_val = limpar_texto(row[col_data_acao]) if col_data_acao else ""
-
-    previsao_trans_val = (
-        normalizar_data_br(row[col_previsao_trans]) if col_previsao_trans else ""
+  try:
+    df = parse_csv_dinamico(
+        URL_CSV_NOTION_TRATS,
+        ["PEDIDO", "TRANSPORTADORA", "MARKETPLACE", "STATUS"],
+        default_header_idx=0,
     )
-    previsao_mkt_val = (
-        normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
-    )
-    nova_previsao_val = (
-        normalizar_data_br(row[col_nova_previsao]) if col_nova_previsao else ""
-    )
-    nova_previsao_descumprida_val = (
-        limpar_texto(row[col_nova_previsao_descumprida])
-        if col_nova_previsao_descumprida
-        else ""
-    )
-    id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
+    print("COLUNAS NOTION_TRATS (ATRASOS):", list(df.columns))
 
-    is_atraso = status_norm in ["ATRASO", "ATRASADO"]
-    is_entregue_atraso = (status_norm == "ENTREGUE") and (
-        acao_norm in ["ATRASO COBRADO", "NOVA PREVISAO"]
-        or bool(data_acao_val)
-        or (
-            not acao_raw
-            and (
-                bool(previsao_mkt_val)
-                or bool(previsao_trans_val)
-                or bool(nova_previsao_val)
-            )
-        )
+    col_pedido = encontrar_coluna_exata(
+        df,
+        [
+            "N° PEDIDO",
+            "Nº PEDIDO",
+            "NO PEDIDO",
+            "N PEDIDO",
+            "NUMERO DO PEDIDO",
+            "ID DO PEDIDO",
+            "PEDIDO",
+        ],
+    )
+    col_nf = encontrar_coluna_exata(
+        df,
+        [
+            "NF",
+            "NOTA FISCAL",
+            "N° NF",
+            "Nº NF",
+            "NUMERO NF",
+            "NUMERO DA NF",
+        ],
+    )
+    col_transportadora = encontrar_coluna_exata(
+        df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
+    )
+    col_descricao = encontrar_coluna_exata(
+        df,
+        [
+            "DESCRICAO",
+            "DESCRIÇÃO",
+            "PROBLEMA",
+            "OCORRENCIA",
+            "OCORRÊNCIA",
+            "OBSERVACAO",
+            "OBSERVAÇÃO",
+        ],
+    )
+    col_status = encontrar_coluna_exata(
+        df,
+        ["STATUS", "SITUACAO", "SITUAÇÃO"],
+        excluir_substrings=["DATA"],
+    )
+    col_acao = encontrar_coluna_exata(
+        df,
+        ["ACAO", "AÇÃO", "ETAPA"],
+        excluir_substrings=["DATA"],
+    )
+    if not col_acao:
+      col_acao = encontrar_coluna_exata(
+          df,
+          ["ACAO", "AÇÃO", "STATUS", "ETAPA", "SITUACAO", "SITUAÇÃO"],
+          excluir_substrings=["DATA"],
+      )
+    col_data_acao = encontrar_coluna_exata(
+        df,
+        [
+            "DATA DA ACAO",
+            "DATA DA AÇÃO",
+            "DATA ACAO",
+            "DATA AÇÃO",
+            "DATA_DA_ACAO",
+            "DATA_ACAO",
+        ],
+    )
+    col_data_status = encontrar_coluna_exata(
+        df,
+        [
+            "DATA DO STATUS",
+            "DATA STATUS",
+            "DATA_DO_STATUS",
+            "DATA_STATUS",
+            "DATA DE MUDANCA",
+            "DATA DE MUDANÇA",
+            "ULTIMA ATUALIZACAO",
+        ],
+    )
+    col_marketplace = encontrar_coluna_exata(
+        df, ["MARKETPLACE", "LOJA", "CANAL", "LOJA__MARKETPLACE"]
+    )
+    col_previsao_trans = encontrar_coluna_exata(
+        df,
+        [
+            "PREVISAO TRANS.",
+            "PREVISAO TRANS",
+            "PREVISAO TRANSPORTADORA",
+            "PREVISAO DA TRANSPORTADORA",
+            "PREVISAO ENTREGA TRANSPORTADORA",
+            "PREV. TRANS.",
+            "PREV TRANS",
+        ],
+    )
+    col_previsao_mkt = encontrar_coluna_exata(
+        df,
+        [
+            "PREVISAO MKT.",
+            "PREVISAO MKT",
+            "PREVISAO MARKETPLACE",
+            "PREVISAO DO MARKETPLACE",
+            "PREVISAO ENTREGA MARKETPLACE",
+            "PREV. MKT.",
+            "PREV MKT",
+        ],
+    )
+    col_nova_previsao = encontrar_coluna_exata(
+        df,
+        [
+            "NOVA PREVISAO",
+            "NOVA PREVISÃO",
+            "NOVA_PREVISAO",
+            "NOVA PREV",
+            "NOVA PREV.",
+        ],
+        excluir_substrings=["DESCUMPRIDA"],
+    )
+    col_nova_previsao_descumprida = encontrar_coluna_exata(
+        df,
+        [
+            "NOVA PREVISAO DESCUMPRIDA",
+            "NOVA PREVISÃO DESCUMPRIDA",
+            "NOVA_PREVISAO_DESCUMPRIDA",
+            "PREVISAO DESCUMPRIDA",
+            "PREVISÃO DESCUMPRIDA",
+        ],
+    )
+    col_id_email = encontrar_coluna_exata(
+        df,
+        [
+            "ID EMAIL",
+            "ID E-MAIL",
+            "ID_EMAIL",
+            "ID_E_MAIL",
+        ],
     )
 
-    if not is_atraso and not is_entregue_atraso:
-      continue
+    registros = []
+    for _, row in df.iterrows():
+      status_raw = limpar_texto(row[col_status]) if col_status else ""
+      status_norm = remover_acentos(status_raw)
+      acao_raw = limpar_texto(row[col_acao]) if col_acao else ""
+      acao_norm = mapear_acao_atraso(acao_raw)
+      data_acao_val = limpar_texto(row[col_data_acao]) if col_data_acao else ""
 
-    pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
-    nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
-    transp_val = (
-        limpar_texto(row[col_transportadora]) if col_transportadora else ""
-    )
-    descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
-    data_status_val = (
-        limpar_texto(row[col_data_status]) if col_data_status else ""
-    )
-    mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
+      previsao_trans_val = (
+          normalizar_data_br(row[col_previsao_trans])
+          if col_previsao_trans
+          else ""
+      )
+      previsao_mkt_val = (
+          normalizar_data_br(row[col_previsao_mkt]) if col_previsao_mkt else ""
+      )
+      nova_previsao_val = (
+          normalizar_data_br(row[col_nova_previsao])
+          if col_nova_previsao
+          else ""
+      )
+      nova_previsao_descumprida_val = (
+          limpar_texto(row[col_nova_previsao_descumprida])
+          if col_nova_previsao_descumprida
+          else ""
+      )
+      id_email_val = limpar_texto(row[col_id_email]) if col_id_email else ""
 
-    if not pedido_val and not nf_val and not descricao_val:
-      continue
+      is_atraso = status_norm in ["ATRASO", "ATRASADO"]
+      is_entregue_atraso = (status_norm == "ENTREGUE") and (
+          acao_norm in ["ATRASO COBRADO", "NOVA PREVISAO"]
+          or bool(data_acao_val)
+          or (
+              not acao_raw
+              and (
+                  bool(previsao_mkt_val)
+                  or bool(previsao_trans_val)
+                  or bool(nova_previsao_val)
+              )
+          )
+      )
 
-    mp_padrao = mapear_marketplace_tratativas(mp_raw)
+      if not is_atraso and not is_entregue_atraso:
+        continue
 
-    registros.append({
-        "pedido": pedido_val,
-        "nf": nf_val,
-        "transportadora": transp_val,
-        "descricao": descricao_val,
-        "status_raw": status_raw,
-        "status": status_norm,
-        "acao_raw": acao_raw,
-        "acao": acao_norm,
-        "data_acao": data_acao_val,
-        "data_status": data_status_val,
-        "previsao_trans": previsao_trans_val,
-        "previsao_mkt": previsao_mkt_val,
-        "nova_previsao": nova_previsao_val,
-        "nova_previsao_descumprida": nova_previsao_descumprida_val,
-        "id_email": id_email_val,
-        "marketplace_raw": mp_raw,
-        "marketplace": mp_padrao,
-    })
+      pedido_val = limpar_identificador(row[col_pedido]) if col_pedido else ""
+      nf_val = limpar_identificador(row[col_nf]) if col_nf else ""
+      transp_val = (
+          limpar_texto(row[col_transportadora]) if col_transportadora else ""
+      )
+      descricao_val = limpar_texto(row[col_descricao]) if col_descricao else ""
+      data_status_val = (
+          limpar_texto(row[col_data_status]) if col_data_status else ""
+      )
+      mp_raw = limpar_texto(row[col_marketplace]) if col_marketplace else ""
 
-  return registros
+      if not pedido_val and not nf_val and not descricao_val:
+        continue
+
+      mp_padrao = mapear_marketplace_tratativas(mp_raw)
+
+      registros.append({
+          "pedido": pedido_val,
+          "nf": nf_val,
+          "transportadora": transp_val,
+          "descricao": descricao_val,
+          "status_raw": status_raw,
+          "status": status_norm,
+          "acao_raw": acao_raw,
+          "acao": acao_norm,
+          "data_acao": data_acao_val,
+          "data_status": data_status_val,
+          "previsao_trans": previsao_trans_val,
+          "previsao_mkt": previsao_mkt_val,
+          "nova_previsao": nova_previsao_val,
+          "nova_previsao_descumprida": nova_previsao_descumprida_val,
+          "id_email": id_email_val,
+          "marketplace_raw": mp_raw,
+          "marketplace": mp_padrao,
+      })
+
+    return registros
+  except Exception as e:
+    print(f"Aviso ao ler Notion_Trats (Atrasos): {e}")
+    return []
+
+
+def process_notion_trats():
+  """
+  Função unificada equivalente ao process_notion_trats do Gerar_Impactos 2,
+  retornando (tratativas_clientes, notion_trats_atrasos).
+  """
+  tratativas_clientes = processar_tratativas_clientes()
+  notion_trats_atrasos = processar_notion_trats_atrasos()
+  return tratativas_clientes, notion_trats_atrasos
 
 
 if __name__ == "__main__":
@@ -1371,8 +1417,7 @@ if __name__ == "__main__":
   aval_amz_data = processar_avaliacoes_amazon()
   via_data = processar_via()
   octadesk_dev_data, octadesk_sac_data, octadesk_envio_data = processar_octadesk()
-  tratativas_clientes_data = processar_tratativas_clientes()
-  notion_trats_atrasos_data = processar_notion_trats_atrasos()
+  tratativas_clientes_data, notion_trats_atrasos_data = process_notion_trats()
 
   output = {
       "notas_page": notas_page_data,
@@ -1387,7 +1432,7 @@ if __name__ == "__main__":
       "notion_trats_atrasos": notion_trats_atrasos_data,
   }
 
-  with open("impactos_ml.json", "w", encoding="utf-8") as f:
+  with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
   print(
@@ -1396,6 +1441,6 @@ if __name__ == "__main__":
       f" {len(via_data)} VIA | {len(octadesk_dev_data)} OctaDesk Devolução |"
       f" {len(octadesk_sac_data)} OctaDesk SAC | {len(octadesk_envio_data)}"
       " OctaDesk Envio de Produto |"
-      f" {len(tratativas_clientes_data)} Tratativas Clientes |"
+      f" {len(tratativas_clientes_data)} Tratativas Clientes (Status=PROBLEMA) |"
       f" {len(notion_trats_atrasos_data)} Atrasos Notion_Trats"
   )
