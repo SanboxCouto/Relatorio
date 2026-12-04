@@ -6982,8 +6982,11 @@
       if (box) box.classList.remove('open');
     }
 
-    async function enviarEmailCobrancaAtraso(pedidoId, idEmail, btnElem, statusElemId) {
-      if (!idEmail) return;
+    async function enviarEmailCobrancaAtraso(pedidoId, nfVal, btnElem, statusElemId) {
+      const targetPedido = cleanVal(pedidoId);
+      const targetNf = cleanVal(nfVal);
+      if (!targetPedido && !targetNf) return;
+
       const statusEl = statusElemId ? document.getElementById(statusElemId) : null;
       const origBtnHtml = btnElem ? btnElem.innerHTML : '🔔';
 
@@ -6993,13 +6996,13 @@
       }
       if (statusEl) {
         statusEl.className = 'trat-action-status saving';
-        statusEl.innerText = 'Disparando cobrança...';
+        statusEl.innerText = 'Limpando ID Email...';
       }
 
       const payload = {
-        action: 'cobrar_atraso_email',
-        pedido: pedidoId || '',
-        id_email: idEmail
+        action: 'clear_id_email',
+        pedido: targetPedido,
+        nf: targetNf
       };
 
       try {
@@ -7019,20 +7022,33 @@
           }).catch(() => {});
         }
 
+        (rawDataNotionTratsAtrasos || []).forEach(item => {
+          const matchPed = targetPedido && normalizeText(getPedidoId(item)) === normalizeText(targetPedido);
+          const matchNf = !targetPedido && targetNf && normalizeText(item.nf) === normalizeText(targetNf);
+          if (matchPed || matchNf) {
+            item.id_email = '';
+          }
+        });
+
+        (rawDataTratativas || []).forEach(item => {
+          const matchPed = targetPedido && normalizeText(getPedidoId(item)) === normalizeText(targetPedido);
+          const matchNf = !targetPedido && targetNf && normalizeText(item.nf) === normalizeText(targetNf);
+          if (matchPed || matchNf) {
+            item.id_email = '';
+          }
+        });
+
         if (btnElem) {
-          btnElem.innerHTML = '✅';
-          setTimeout(() => {
-            btnElem.disabled = false;
-            btnElem.innerHTML = origBtnHtml;
-          }, 2500);
+          btnElem.remove();
         }
         if (statusEl) {
           statusEl.className = 'trat-action-status saved';
-          statusEl.innerText = '✓ E-mail de cobrança disparado!';
+          statusEl.innerText = '✓ ID Email apagado!';
           setTimeout(() => {
             if (statusEl) statusEl.innerText = '';
           }, 3000);
         }
+        exibirToast(`ID Email do pedido ${targetPedido || targetNf} apagado!`);
       } catch (err) {
         if (btnElem) {
           btnElem.disabled = false;
@@ -7040,8 +7056,9 @@
         }
         if (statusEl) {
           statusEl.className = 'trat-action-status error';
-          statusEl.innerText = 'Erro ao disparar e-mail';
+          statusEl.innerText = 'Erro ao apagar ID Email';
         }
+        exibirToast('Erro ao apagar ID Email na planilha.', true);
       }
     }
 
@@ -7342,8 +7359,8 @@
           ? `<span class="descumprida-alert-badge" title="Nova Previsão Descumprida pela Transportadora!">!</span>`
           : '';
 
-        const bellBtnHtml = idEmailVal
-          ? `<button type="button" class="id-email-bell-btn" title="Cobrar por E-mail (ID E-mail: ${safeIdEmailAttr})" onclick="enviarEmailCobrancaAtraso('${safePedAttr}', '${safeIdEmailAttr}', this, '${statusElId}')">🔔</button>`
+        const bellBtnHtml = normalizeText(idEmailVal) === 'RESPONDIDO'
+          ? `<button type="button" class="id-email-bell-btn" title="E-mail Respondido — Clique para apagar o status na Coluna ID Email" onclick="enviarEmailCobrancaAtraso('${safePedAttr}', '${safeNfAttr}', this, '${statusElId}')">🔔</button>`
           : '';
 
         const pedidoCellContentHtml = `<div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px;">
