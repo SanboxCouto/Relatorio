@@ -3350,6 +3350,7 @@
         'AUSENTE',
         'DESTINATARIO AUSENTE',
         'CLIENTE AUSENTE',
+        'DESTINATARIO NAO LOZALIZADO NO ENDEREÇO',
         'NAO HAVIA NINGUEM',
         'NINGUEM PARA RECEBER',
         'FECHADO',
@@ -3357,7 +3358,8 @@
         'LOCAL FECHADO',
         'CARTEIRO NAO ATENDIDO',
         'NAO ATENDIDO',
-        'TENTATIVA DE ENTREGA'
+        'TENTATIVA DE ENTREGA',
+        'PRIMEIRA TENTATIVA DE ENTREGA'
       ];
       if (termosAusente.some(t => norm.includes(t))) {
         return 'Cliente Ausente';
