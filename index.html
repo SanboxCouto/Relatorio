@@ -694,6 +694,16 @@
       color: #ffffff;
       box-shadow: 0 2px 5px rgba(37, 99, 235, 0.28);
     }
+    .btn-atraso-finalizar {
+      border: 1px solid #22c55e;
+      background: #f0fdf4;
+      color: #15803d;
+    }
+    .btn-atraso-finalizar:hover:not(:disabled) {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(22, 163, 74, 0.28);
+    }
     .btn-atraso-action:disabled {
       opacity: 0.55;
       cursor: not-allowed;
@@ -3350,7 +3360,6 @@
         'AUSENTE',
         'DESTINATARIO AUSENTE',
         'CLIENTE AUSENTE',
-        'DESTINATARIO NAO LOZALIZADO NO ENDEREÇO',
         'NAO HAVIA NINGUEM',
         'NINGUEM PARA RECEBER',
         'FECHADO',
@@ -3358,8 +3367,7 @@
         'LOCAL FECHADO',
         'CARTEIRO NAO ATENDIDO',
         'NAO ATENDIDO',
-        'TENTATIVA DE ENTREGA',
-        'PRIMEIRA TENTATIVA DE ENTREGA'
+        'TENTATIVA DE ENTREGA'
       ];
       if (termosAusente.some(t => norm.includes(t))) {
         return 'Cliente Ausente';
@@ -3766,6 +3774,7 @@
       const colNovaPrevisaoDescumprida = findColIdx(headers, ['NOVA PREVISAO DESCUMPRIDA', 'NOVA PREVISÃO DESCUMPRIDA', 'NOVA_PREVISAO_DESCUMPRIDA', 'PREVISAO DESCUMPRIDA', 'PREVISÃO DESCUMPRIDA']);
       const colIdEmail = findColIdx(headers, ['ID EMAIL', 'ID E-MAIL', 'ID_EMAIL', 'ID_E_MAIL']);
       const colClassificacao = findColIdx(headers, ['CLASSIFICACAO', 'CLASSIFICAÇÃO', 'CATEGORIA', 'MOTIVO CLASSIFICACAO', 'MOTIVO CLASSIFICAÇÃO']);
+      const colManualStatus = findColIdx(headers, ['MANUAL STATUS', 'MANUAL_STATUS', 'STATUS MANUAL', 'STATUS_MANUAL']);
 
       const tratativas = [];
       const atrasos = [];
@@ -3813,6 +3822,7 @@
         const prevMktVal = formatDisplayDate(cellText(row, colPrevisaoMkt));
         const novaPrevVal = formatDisplayDate(cellText(row, colNovaPrevisao));
         const novaPrevDescVal = cellText(row, colNovaPrevisaoDescumprida);
+        const manualStatusVal = cellText(row, colManualStatus);
 
         const isAtraso = statusNorm === 'ATRASO' || statusNorm === 'ATRASADO';
         const isEntregueAtraso = (statusNorm === 'ENTREGUE') && (
@@ -3820,8 +3830,9 @@
           Boolean(dataAcaoVal) ||
           (!acaoRaw && (Boolean(prevMktVal) || Boolean(prevTransVal) || Boolean(novaPrevVal)))
         );
+        const isManualFinalizado = Boolean(manualStatusVal);
 
-        if ((isAtraso || isEntregueAtraso) && (pedidoVal || nfVal || descricaoVal)) {
+        if ((isAtraso || isEntregueAtraso || isManualFinalizado) && (pedidoVal || nfVal || descricaoVal)) {
           atrasos.push({
             pedido: pedidoVal,
             nf: nfVal,
@@ -3837,6 +3848,7 @@
             previsao_mkt: prevMktVal,
             nova_previsao: novaPrevVal,
             nova_previsao_descumprida: novaPrevDescVal,
+            manual_status: manualStatusVal,
             id_email: idEmailVal,
             marketplace_raw: mpRaw,
             marketplace: mpPadrao
@@ -6617,6 +6629,9 @@
     }
 
     function getAtrasoEtapa(item) {
+      const manualStatusVal = cleanVal(item.manual_status || item.manualStatus || '');
+      if (manualStatusVal) return 'FINALIZADOS';
+
       const statusNorm = normalizeText(item.status || item.status_raw || '');
       if (statusNorm === 'ENTREGUE') return 'FINALIZADOS';
 
@@ -6629,7 +6644,8 @@
     function getBaseAtrasosList() {
       return (rawDataNotionTratsAtrasos || []).filter(item => {
         const statusNorm = normalizeText(item.status || item.status_raw || '');
-        const isValidStatus = statusNorm === 'ATRASO' || statusNorm === 'ATRASADO' || statusNorm === 'ENTREGUE';
+        const hasManualStatus = Boolean(cleanVal(item.manual_status || item.manualStatus || ''));
+        const isValidStatus = statusNorm === 'ATRASO' || statusNorm === 'ATRASADO' || statusNorm === 'ENTREGUE' || hasManualStatus;
         if (!isValidStatus) return false;
         return Boolean(getPedidoId(item) || item.nf || item.descricao);
       });
@@ -6926,23 +6942,23 @@
         </tr>`;
       } else if (activeAtrasosSubTab === 'COM_NOVA_PREVISAO') {
         thead.innerHTML = `<tr>
-          <th style="width:18%">N° Pedido</th>
-          <th style="width:12%">NF</th>
-          <th style="width:18%">Transportadora</th>
-          <th style="width:14%">Previsão Trans.</th>
-          <th style="width:14%">Previsão MKT.</th>
+          <th style="width:17%">N° Pedido</th>
+          <th style="width:11%">NF</th>
+          <th style="width:17%">Transportadora</th>
+          <th style="width:13%">Previsão Trans.</th>
+          <th style="width:13%">Previsão MKT.</th>
           <th style="width:14%" class="col-nova-prev-highlight">Nova Previsão</th>
-          <th style="width:10%">Ação</th>
+          <th style="width:15%">Ação</th>
         </tr>`;
       } else {
         thead.innerHTML = `<tr>
-          <th style="width:19%">N° Pedido</th>
-          <th style="width:12%">NF</th>
-          <th style="width:19%">Transportadora</th>
-          <th style="width:14%">Previsão Trans.</th>
-          <th style="width:14%">Previsão MKT.</th>
-          <th style="width:14%">Data da Ação</th>
-          <th style="width:8%">Status</th>
+          <th style="width:18%">N° Pedido</th>
+          <th style="width:11%">NF</th>
+          <th style="width:18%">Transportadora</th>
+          <th style="width:13%">Previsão Trans.</th>
+          <th style="width:13%">Previsão MKT.</th>
+          <th style="width:13%">Data da Ação</th>
+          <th style="width:14%">Status</th>
         </tr>`;
       }
     }
@@ -7116,6 +7132,105 @@
       registrarAcaoAtraso(pedidoId, nfVal, 'NOVA PREVISAO', statusElemId, valIso);
     }
 
+    function openFinalizarAtrasoInput(boxId, textareaId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.classList.add('open');
+      const ta = document.getElementById(textareaId);
+      if (ta) {
+        ta.focus();
+      }
+    }
+
+    function closeFinalizarAtrasoInput(boxId) {
+      const box = document.getElementById(boxId);
+      if (box) box.classList.remove('open');
+    }
+
+    async function confirmFinalizarAtraso(pedidoId, nfVal, textareaId, boxId, statusElemId) {
+      const targetPedido = cleanVal(pedidoId);
+      const targetNf = cleanVal(nfVal);
+      if (!targetPedido && !targetNf) return;
+
+      const ta = document.getElementById(textareaId);
+      const manualStatusTexto = ta ? ta.value.trim() : '';
+      const statusEl = document.getElementById(statusElemId);
+
+      if (!manualStatusTexto) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Escreva o status!';
+        }
+        if (ta) ta.focus();
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.className = 'trat-action-status saving';
+        statusEl.innerText = 'Finalizando...';
+      }
+
+      const dataHoraAtual = formatarDataHoraAtualPlanilha();
+      let updatedLocal = false;
+
+      (rawDataNotionTratsAtrasos || []).forEach(item => {
+        const matchPed = targetPedido && normalizeText(getPedidoId(item)) === normalizeText(targetPedido);
+        const matchNf = !targetPedido && targetNf && normalizeText(item.nf) === normalizeText(targetNf);
+        if (matchPed || matchNf) {
+          item.manual_status = manualStatusTexto;
+          item.data_acao = dataHoraAtual;
+          updatedLocal = true;
+        }
+      });
+
+      const payload = {
+        action: 'update_atraso_manual_status',
+        pedido: targetPedido,
+        nf: targetNf,
+        manual_status: manualStatusTexto,
+        data_acao: dataHoraAtual
+      };
+
+      try {
+        await fetch(TRATATIVAS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (APPS_SCRIPT_URL && APPS_SCRIPT_URL !== TRATATIVAS_SCRIPT_URL) {
+          fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+
+        closeFinalizarAtrasoInput(boxId);
+
+        if (statusEl) {
+          statusEl.className = 'trat-action-status saved';
+          statusEl.innerText = '✓ Finalizado!';
+        }
+
+        exibirToast(`Pedido ${targetPedido || targetNf} finalizado com status "${manualStatusTexto}"!`);
+
+        if (updatedLocal) {
+          setTimeout(() => {
+            renderAllAtrasos();
+          }, 350);
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'trat-action-status error';
+          statusEl.innerText = 'Erro ao finalizar';
+        }
+        exibirToast('Erro ao registrar Manual Status na planilha.', true);
+      }
+    }
+
     function renderAtrasosTable() {
       const tbody = document.querySelector('#tabela-atrasos tbody');
       if (!tbody) return;
@@ -7172,7 +7287,8 @@
             item.previsao_mkt,
             item.nova_previsao,
             item.data_acao,
-            item.data_status
+            item.data_status,
+            item.manual_status
           ].join(' ');
           return normalizeText(allText).includes(query);
         });
@@ -7236,6 +7352,18 @@
           ${descumpridaExclHtml}
         </div>`;
 
+        const finBoxId = `fin-atraso-box-${activeAtrasosMp}-${activeAtrasosSubTab}-${idx}`;
+        const finTaId = `fin-atraso-ta-${activeAtrasosMp}-${activeAtrasosSubTab}-${idx}`;
+        const finalizarInlineHtml = `
+          <button type="button" class="btn-atraso-action btn-atraso-finalizar" onclick="openFinalizarAtrasoInput('${finBoxId}', '${finTaId}')" title="Finalizar pedido informando um Manual Status">✅ Finalizar</button>
+          <div id="${finBoxId}" class="solucao-inline-box">
+            <textarea id="${finTaId}" class="solucao-inline-textarea" placeholder="Escreva o status (Coluna Manual Status)...">${escapeHtmlText(item.manual_status || '')}</textarea>
+            <div class="nova-prev-inline-btns">
+              <button type="button" class="btn-confirm-novaprev" onclick="confirmFinalizarAtraso('${safePedAttr}', '${safeNfAttr}', '${finTaId}', '${finBoxId}', '${statusElId}')">Salvar</button>
+              <button type="button" class="btn-cancel-novaprev" onclick="closeFinalizarAtrasoInput('${finBoxId}')">✕</button>
+            </div>
+          </div>`;
+
         if (activeAtrasosSubTab === 'NOVOS_ATRASOS') {
           const dataStatusHtml = item.data_status
             ? `<span class="badge-count">${escapeHtmlText(item.data_status)}</span>`
@@ -7250,7 +7378,10 @@
             <td>${dataStatusHtml}</td>
             <td>
               <div class="atraso-action-wrap">
-                <button type="button" class="btn-atraso-action btn-atraso-cobrar" onclick="registrarAcaoAtraso('${safePedAttr}', '${safeNfAttr}', 'ATRASO COBRADO', '${statusElId}')" title="Marcar atraso como cobrado">📢 Cobrar</button>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  <button type="button" class="btn-atraso-action btn-atraso-cobrar" onclick="registrarAcaoAtraso('${safePedAttr}', '${safeNfAttr}', 'ATRASO COBRADO', '${statusElId}')" title="Marcar atraso como cobrado">📢 Cobrar</button>
+                  ${finalizarInlineHtml}
+                </div>
                 <span id="${statusElId}" class="trat-action-status"></span>
               </div>
             </td>
@@ -7271,7 +7402,10 @@
             <td>${dataAcaoHtml}</td>
             <td>
               <div class="atraso-action-wrap">
-                <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Informar nova previsão de entrega">📅 Nova Previsão</button>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Informar nova previsão de entrega">📅 Nova Previsão</button>
+                  ${finalizarInlineHtml}
+                </div>
                 <div id="${boxId}" class="nova-prev-inline-box">
                   <input type="date" id="${inputId}" class="nova-prev-date-input">
                   <div class="nova-prev-inline-btns">
@@ -7297,7 +7431,10 @@
             <td class="col-nova-prev-highlight">${novaPrevHtml}</td>
             <td>
               <div class="atraso-action-wrap">
-                <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Alterar nova previsão">✏️ Alterar</button>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  <button type="button" class="btn-atraso-action btn-atraso-novaprev" onclick="openNovaPrevisaoInput('${boxId}', '${inputId}')" title="Alterar nova previsão">✏️ Alterar</button>
+                  ${finalizarInlineHtml}
+                </div>
                 <div id="${boxId}" class="nova-prev-inline-box">
                   <input type="date" id="${inputId}" class="nova-prev-date-input">
                   <div class="nova-prev-inline-btns">
@@ -7314,6 +7451,11 @@
             ? `<span class="atraso-data-acao-label">🕒 ${escapeHtmlText(item.data_acao)}</span>`
             : (item.data_status ? `<span class="atraso-data-acao-label">${escapeHtmlText(item.data_status)}</span>` : '<span class="no-comments">-</span>');
 
+          const manualStatusTxt = cleanVal(item.manual_status);
+          const statusFinalHtml = manualStatusTxt
+            ? `<span class="status-prazo-badge status-prazo-noprazo" title="Status registrado na coluna Manual Status">📝 ${escapeHtmlText(manualStatusTxt)}</span>`
+            : `<span class="status-prazo-badge status-prazo-noprazo">✅ Entregue</span>`;
+
           tbody.innerHTML += `<tr>
             <td>${pedidoCellContentHtml}</td>
             <td>${nfHtml}</td>
@@ -7321,7 +7463,7 @@
             <td>${prevTransHtml}</td>
             <td>${prevMktHtml}</td>
             <td>${dataAcaoHtml}</td>
-            <td><span class="status-prazo-badge status-prazo-noprazo">✅ Entregue</span></td>
+            <td>${statusFinalHtml}</td>
           </tr>`;
         }
       });
