@@ -356,6 +356,9 @@
 
     .ticket-title-link { color: #0f172a; font-weight: 700; text-decoration: none; transition: color 0.15s; }
     .ticket-title-link:hover { color: var(--primary); text-decoration: underline; }
+    .comprador-ticket-link { display: inline-flex; align-items: center; gap: 6px; color: #0f172a; font-weight: 700; text-decoration: none; transition: color 0.15s; }
+    .comprador-ticket-link:hover { color: var(--primary); text-decoration: underline; }
+    .octa-squid-badge { display: inline-flex; align-items: center; justify-content: center; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 1px 5px; font-size: 0.85rem; line-height: 1.2; flex-shrink: 0; }
     .octa-title-cell { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     /* INDICADORES POR ABA OCTADESK & ATRASOS */
@@ -2371,7 +2374,7 @@
       }
     }
 
-    let rawNotasPage = [], rawDataML = [], rawDataAMZ = [], rawDataAvalAMZ = [], rawDataVIA = [], rawDataOctadeskDev = [], rawDataOctadeskSac = [], rawDataOctadeskEnvio = [];
+    let rawNotasPage = [], rawDataML = [], rawDataAMZ = [], rawDataAvalAMZ = [], rawDataVIA = [], rawDataOctadeskDev = [], rawDataOctadeskSac = [], rawDataOctadeskEnvio = [], rawDataOctadeskTodosTickets = [];
     let rawDataTratativas = [];
     let rawDataNotionTratsAtrasos = [];
     let activeTratativasMp = 'ml';
@@ -3691,7 +3694,7 @@
       const colTransp = findColIdx(headers, ['TRANSPORTADORA', 'transportadora']);
       const colRastreio = findColIdx(headers, ['rastreamento_nf_dev_ou_correios', 'RASTREAMENTO_NF_DEV_OU_CORREIOS', 'RASTREAMENTO NF DEV OU CORREIOS', 'RASTREAMENTO']);
 
-      const dev = [], sac = [], envio = [];
+      const dev = [], sac = [], envio = [], allTickets = [];
       for (const row of rows) {
         const grupoVal = cellText(row, colGrupo);
         const grupoNorm = normalizeText(grupoVal);
@@ -3699,13 +3702,27 @@
         const isSac = grupoNorm.includes('ATENDIMENTO SAC');
         const isEnvio = grupoNorm.includes('ENVIO DE PRODUTO');
 
-        if (!isDev && !isSac && !isEnvio) continue;
-
         const lojaRaw = cellText(row, colLoja);
         const assuntoRaw = cellText(row, colAssunto);
+        const numeroVal = cellId(row, colNumero);
+        const pedidoVal = cellId(row, colPedido);
+
+        if (numeroVal && pedidoVal) {
+          allTickets.push({
+            numero: numeroVal,
+            pedido: pedidoVal,
+            grupo: grupoVal,
+            assunto_completo: assuntoRaw,
+            titulo: extractCustomerNameFromAssunto(assuntoRaw),
+            data_criacao: cellText(row, colDataCriacao)
+          });
+        }
+
+        if (!isDev && !isSac && !isEnvio) continue;
+
         const item = {
-          numero: cellId(row, colNumero),
-          pedido: cellId(row, colPedido),
+          numero: numeroVal,
+          pedido: pedidoVal,
           grupo: grupoVal,
           loja_raw: lojaRaw,
           marketplace: mapMarketplaceLiveJS(lojaRaw),
@@ -3722,7 +3739,7 @@
         if (isSac) sac.push(item);
         if (isEnvio) envio.push(item);
       }
-      return { dev, sac, envio };
+      return { dev, sac, envio, allTickets };
     }
 
     function parseNotionTratsCsvLive(csvText) {
@@ -3875,10 +3892,12 @@
         rawDataOctadeskDev = octaParsed.dev;
         rawDataOctadeskSac = octaParsed.sac;
         rawDataOctadeskEnvio = octaParsed.envio;
+        rawDataOctadeskTodosTickets = octaParsed.allTickets || [];
       } else {
         rawDataOctadeskDev = data.octadesk_devolucao || [];
         rawDataOctadeskSac = data.octadesk_sac || [];
         rawDataOctadeskEnvio = data.octadesk_envio_produto || [];
+        rawDataOctadeskTodosTickets = data.octadesk_todos_tickets || [];
       }
 
       if (notionTratsTxt) {
@@ -5900,9 +5919,10 @@
       atualizarBadgeStatusTrat("Sincronizando...", "loading");
       try {
         const bust = "&t=" + new Date().getTime();
-        const [notesResp, notionResp] = await Promise.all([
+        const [notesResp, notionResp, octaResp] = await Promise.all([
           fetch(NOTAS_CSV_URL + bust, { cache: "no-store" }),
-          fetch(SHEET_CSV_URLS.NOTION_TRATS + bust, { cache: "no-store" })
+          fetch(SHEET_CSV_URLS.NOTION_TRATS + bust, { cache: "no-store" }),
+          fetch(SHEET_CSV_URLS.OCTADESK + bust, { cache: "no-store" })
         ]);
 
         if (notesResp.ok) {
@@ -5914,6 +5934,14 @@
           const notionParsed = parseNotionTratsCsvLive(notionTxt);
           rawDataTratativas = notionParsed.tratativas;
           rawDataNotionTratsAtrasos = notionParsed.atrasos;
+        }
+        if (octaResp.ok) {
+          const octaTxt = await octaResp.text();
+          const octaParsed = parseOctadeskCsvLive(octaTxt);
+          rawDataOctadeskDev = octaParsed.dev;
+          rawDataOctadeskSac = octaParsed.sac;
+          rawDataOctadeskEnvio = octaParsed.envio;
+          rawDataOctadeskTodosTickets = octaParsed.allTickets || [];
         }
 
         renderAllTratativasClientes();
@@ -6128,6 +6156,57 @@
       if (btn) btn.classList.add('active');
       populateTratativasTranspFilter();
       renderTratativasTable();
+    }
+
+    function normalizePedidoLookupKey(val) {
+      return normalizeText(cleanVal(val)).replace(/[^A-Z0-9]/g, '');
+    }
+
+    function findOctadeskTicketByPedido(pedidoId) {
+      const targetKey = normalizePedidoLookupKey(pedidoId);
+      if (!targetKey) return null;
+
+      const pools = [
+        rawDataOctadeskTodosTickets || [],
+        rawDataOctadeskSac || [],
+        rawDataOctadeskDev || [],
+        rawDataOctadeskEnvio || []
+      ];
+
+      let bestMatch = null;
+      for (const pool of pools) {
+        for (const t of pool) {
+          const numTicket = cleanVal(t.numero);
+          if (!numTicket) continue;
+          const tPedKey = normalizePedidoLookupKey(getPedidoId(t));
+          const tAssuntoKey = normalizePedidoLookupKey(t.assunto_completo || t.titulo || '');
+          if (
+            (tPedKey && tPedKey === targetKey) ||
+            (targetKey.length >= 6 && tAssuntoKey && tAssuntoKey.includes(targetKey))
+          ) {
+            if (!bestMatch || Number(numTicket) > Number(cleanVal(bestMatch.numero))) {
+              bestMatch = t;
+            }
+          }
+        }
+        if (bestMatch) return bestMatch;
+      }
+      return null;
+    }
+
+    function getCompradorHtmlTratativa(compradorName, pedidoId) {
+      const nomeExibido = escapeHtmlText(compradorName || '-');
+      const ticket = findOctadeskTicketByPedido(pedidoId);
+      if (!ticket || !cleanVal(ticket.numero)) {
+        return `<strong>${nomeExibido}</strong>`;
+      }
+      const numTicket = cleanVal(ticket.numero);
+      const grupoInfo = ticket.grupo ? ` (${ticket.grupo})` : '';
+      const tooltip = `Abrir ticket #${numTicket} no OctaDesk${grupoInfo}`;
+      return `<a href="https://app.octadesk.com/ticket/edit/${encodeURIComponent(numTicket)}" target="_blank" class="comprador-ticket-link" title="${escapeHtmlAttr(tooltip)}">
+        <span class="octa-squid-badge" aria-hidden="true">🦑</span>
+        <span>${nomeExibido}</span>
+      </a>`;
     }
 
     function getPedidoLinkHtmlTratativa(pedidoId, mpCanonical) {
@@ -6438,7 +6517,7 @@
 
         tbody.innerHTML += `<tr class="${rowClass}">
           <td>${getPedidoLinkHtmlTratativa(pedidoId, mpCanonical)}</td>
-          <td><strong>${escapeHtmlText(item.comprador || '-')}</strong></td>
+          <td>${getCompradorHtmlTratativa(item.comprador, pedidoId)}</td>
           <td>${escapeHtmlText(item.transportadora || '-')}</td>
           <td>${nfHtml}</td>
           <td>
