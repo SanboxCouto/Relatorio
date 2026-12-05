@@ -9818,20 +9818,6 @@
       "rastreio": "4783553885"
     },
     {
-      "numero": "99918440",
-      "pedido": "702-1445282-5768229",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-1445282-5768229- Casa",
-      "titulo": "Casa",
-      "data_criacao": "13/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "13/11/2026",
-      "transportadora": "MMA",
-      "rastreio": "216801"
-    },
-    {
       "numero": "99918435",
       "pedido": "2000015361156513",
       "grupo": "Solicitação de Devolução",
@@ -12115,14 +12101,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-9039102-2607451-VALERIA APA CAPORUSSO PEREIRA",
       "titulo": "VALERIA APA CAPORUSSO PEREIRA",
-      "data_criacao": "13/11/2026"
-    },
-    {
-      "numero": "99918440",
-      "pedido": "702-1445282-5768229",
-      "grupo": "Solicitação de Devolução",
-      "assunto_completo": "702-1445282-5768229- Casa",
-      "titulo": "Casa",
       "data_criacao": "13/11/2026"
     },
     {
