@@ -9890,6 +9890,20 @@
   ],
   "octadesk_sac": [
     {
+      "numero": "99918762",
+      "pedido": "2000015843668715",
+      "grupo": "Atendimento SAC",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000015843668715 | Luana de Pontes Tachinski",
+      "titulo": "Luana de Pontes Tachinski",
+      "data_criacao": "05/12/2026",
+      "ultima_atualizacao": "05/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
       "numero": "99918730",
       "pedido": "2611221RD4VJ9G",
       "grupo": "Atendimento SAC",
@@ -10201,6 +10215,14 @@
     }
   ],
   "octadesk_todos_tickets": [
+    {
+      "numero": "99918762",
+      "pedido": "2000015843668715",
+      "grupo": "Atendimento SAC",
+      "assunto_completo": "2000015843668715 | Luana de Pontes Tachinski",
+      "titulo": "Luana de Pontes Tachinski",
+      "data_criacao": "05/12/2026"
+    },
     {
       "numero": "99918761",
       "pedido": "2000016398305197",
@@ -10831,14 +10853,6 @@
       "grupo": "Solicitação de Devolução",
       "assunto_completo": "2000016251184377 |  Bruna Rafaela Firmino",
       "titulo": "Bruna Rafaela Firmino",
-      "data_criacao": "30/11/2026"
-    },
-    {
-      "numero": "99918676",
-      "pedido": "261109SKDR7X7J",
-      "grupo": "Débitos Transportadoras",
-      "assunto_completo": "261109SKDR7X7J - Joseana Soares de Melo",
-      "titulo": "Joseana Soares de Melo",
       "data_criacao": "30/11/2026"
     },
     {
