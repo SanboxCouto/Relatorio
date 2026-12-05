@@ -9706,34 +9706,6 @@
       "rastreio": "219436"
     },
     {
-      "numero": "99918524",
-      "pedido": "701-5837750-2360218",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-5837750-2360218-DANIELLE SILVA",
-      "titulo": "DANIELLE SILVA",
-      "data_criacao": "18/11/2026",
-      "ultima_atualizacao": "24/11/2026",
-      "data_solicitacao": "18/11/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "218286"
-    },
-    {
-      "numero": "99918520",
-      "pedido": "702-8409588-2183424",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-8409588-2183424-tatiane",
-      "titulo": "tatiane",
-      "data_criacao": "18/11/2026",
-      "ultima_atualizacao": "25/11/2026",
-      "data_solicitacao": "18/11/2026",
-      "transportadora": "MMA",
-      "rastreio": "218283"
-    },
-    {
       "numero": "99918507",
       "pedido": "2000019373828264",
       "grupo": "Solicitação de Devolução",
@@ -11762,7 +11734,7 @@
     {
       "numero": "99918524",
       "pedido": "701-5837750-2360218",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-5837750-2360218-DANIELLE SILVA",
       "titulo": "DANIELLE SILVA",
       "data_criacao": "18/11/2026"
@@ -11778,7 +11750,7 @@
     {
       "numero": "99918520",
       "pedido": "702-8409588-2183424",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "702-8409588-2183424-tatiane",
       "titulo": "tatiane",
       "data_criacao": "18/11/2026"
