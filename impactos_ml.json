@@ -734,6 +734,41 @@
         "taxa_resposta_shopee": "98,64%",
         "nota_shopee": "4,88%"
       }
+    },
+    {
+      "data": "06/12/2026",
+      "valores": {
+        "reclamacoes_ml": 0.95,
+        "mediacoes_ml": 0.37,
+        "vendas_canceladas_ml": 0.4,
+        "envios_incorretos_ml": 0.26,
+        "pedidos_problema_amz": 0.81,
+        "problemas_envios_amz": 0.0,
+        "agilidade_magalu": 98.6,
+        "cancelamentos_magalu": 5.0,
+        "avaliacao_magalu": 4.1,
+        "reclamacoes_via": 3.9,
+        "cancelamentos_via": 2.7,
+        "nao_cumprimento_shopee": 1.75,
+        "taxa_resposta_shopee": 98.07,
+        "nota_shopee": 4.88
+      },
+      "raw": {
+        "reclamacoes_ml": "0,95%",
+        "mediacoes_ml": "0,37%",
+        "vendas_canceladas_ml": "0,40%",
+        "envios_incorretos_ml": "0,26%",
+        "pedidos_problema_amz": "0,81%",
+        "problemas_envios_amz": "0,00%",
+        "agilidade_magalu": "98,60%",
+        "cancelamentos_magalu": "5,00%",
+        "avaliacao_magalu": "4,1",
+        "reclamacoes_via": "3,90%",
+        "cancelamentos_via": "2,70%",
+        "nao_cumprimento_shopee": "1,75%",
+        "taxa_resposta_shopee": "98,07%",
+        "nota_shopee": "4,88%"
+      }
     }
   ],
   "ml": [
@@ -8656,6 +8691,48 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918766",
+      "pedido": "2000019769952820",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019769952820 | Renata Campos Silva",
+      "titulo": "Renata Campos Silva",
+      "data_criacao": "06/12/2026",
+      "ultima_atualizacao": "06/12/2026",
+      "data_solicitacao": "06/12/2026",
+      "transportadora": "Atual",
+      "rastreio": "220208"
+    },
+    {
+      "numero": "99918765",
+      "pedido": "2000016310912489",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000016310912489 | John Peter Machado de Azevedo",
+      "titulo": "John Peter Machado de Azevedo",
+      "data_criacao": "06/12/2026",
+      "ultima_atualizacao": "06/12/2026",
+      "data_solicitacao": "05/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "221784"
+    },
+    {
+      "numero": "99918764",
+      "pedido": "2000019826003146",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019826003146 | Clarisse Boesing Haupt Lhayqlau",
+      "titulo": "Clarisse Boesing Haupt Lhayqlau",
+      "data_criacao": "06/12/2026",
+      "ultima_atualizacao": "06/12/2026",
+      "data_solicitacao": "06/12/2026",
+      "transportadora": "Mercado Envios",
+      "rastreio": "0"
+    },
+    {
       "numero": "99918763",
       "pedido": "2000016346106395",
       "grupo": "Solicitação de Devolução",
@@ -8972,10 +9049,10 @@
       "assunto_completo": "2000019322996536 | Lucilene Krause Gomes",
       "titulo": "Lucilene Krause Gomes",
       "data_criacao": "03/12/2026",
-      "ultima_atualizacao": "03/12/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "02/12/2026",
       "transportadora": "Trilog",
-      "rastreio": "0"
+      "rastreio": "214081"
     },
     {
       "numero": "99918723",
@@ -9076,20 +9153,6 @@
       "rastreio": "224142"
     },
     {
-      "numero": "99918709",
-      "pedido": "2000019814406164",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000019814406164 | David Willian Machado Paes",
-      "titulo": "David Willian Machado Paes",
-      "data_criacao": "02/12/2026",
-      "ultima_atualizacao": "02/12/2026",
-      "data_solicitacao": "28/11/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "221265"
-    },
-    {
       "numero": "99918707",
       "pedido": "702-2218900-3411439",
       "grupo": "Solicitação de Devolução",
@@ -9112,7 +9175,7 @@
       "assunto_completo": "2000019616504538 | Lorena Zucco",
       "titulo": "Lorena Zucco",
       "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "01/12/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
@@ -9168,7 +9231,7 @@
       "assunto_completo": "2000019436208294 | Aurandes Pereira Nascimento",
       "titulo": "Aurandes Pereira Nascimento",
       "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "28/11/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
@@ -9196,8 +9259,8 @@
       "assunto_completo": "2000019316658452 | Vanderlicio Dos Reis Mariano",
       "titulo": "Vanderlicio Dos Reis Mariano",
       "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "01/12/2026",
-      "data_solicitacao": "01/12/2026",
+      "ultima_atualizacao": "06/12/2026",
+      "data_solicitacao": "05/01/2026",
       "transportadora": "Trilog",
       "rastreio": "0"
     },
@@ -9574,7 +9637,7 @@
       "assunto_completo": "2000019250948526 | Luana Toledo da Silva Aroni",
       "titulo": "Luana Toledo da Silva Aroni",
       "data_criacao": "25/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "25/11/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
@@ -9742,7 +9805,7 @@
       "assunto_completo": "2000019373828264 | Eduardo Candido da Silva",
       "titulo": "Eduardo Candido da Silva",
       "data_criacao": "18/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "18/11/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
@@ -9826,7 +9889,7 @@
       "assunto_completo": "2000015361156513 | Amanda Silveira Portela Jordao",
       "titulo": "Amanda Silveira Portela Jordao",
       "data_criacao": "12/11/2026",
-      "ultima_atualizacao": "30/11/2026",
+      "ultima_atualizacao": "06/12/2026",
       "data_solicitacao": "12/11/2026",
       "transportadora": "Trilog",
       "rastreio": "219406"
@@ -10044,20 +10107,6 @@
       "rastreio": "219856"
     },
     {
-      "numero": "99918450",
-      "pedido": "2000018992148110",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "assunto_completo": "2000018992148110 | Roginey Barbosa da Cunha",
-      "titulo": "Roginey Barbosa da Cunha",
-      "data_criacao": "13/11/2026",
-      "ultima_atualizacao": "04/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Mercado Envios",
-      "rastreio": "217638"
-    },
-    {
       "numero": "99918447",
       "pedido": "701-1091878-8675434",
       "grupo": "Atendimento SAC",
@@ -10229,6 +10278,30 @@
     }
   ],
   "octadesk_todos_tickets": [
+    {
+      "numero": "99918766",
+      "pedido": "2000019769952820",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "2000019769952820 | Renata Campos Silva",
+      "titulo": "Renata Campos Silva",
+      "data_criacao": "06/12/2026"
+    },
+    {
+      "numero": "99918765",
+      "pedido": "2000016310912489",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "2000016310912489 | John Peter Machado de Azevedo",
+      "titulo": "John Peter Machado de Azevedo",
+      "data_criacao": "06/12/2026"
+    },
+    {
+      "numero": "99918764",
+      "pedido": "2000019826003146",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "2000019826003146 | Clarisse Boesing Haupt Lhayqlau",
+      "titulo": "Clarisse Boesing Haupt Lhayqlau",
+      "data_criacao": "06/12/2026"
+    },
     {
       "numero": "99918763",
       "pedido": "2000016346106395",
@@ -10640,7 +10713,7 @@
     {
       "numero": "99918709",
       "pedido": "2000019814406164",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "2000019814406164 | David Willian Machado Paes",
       "titulo": "David Willian Machado Paes",
       "data_criacao": "02/12/2026"
@@ -12099,14 +12172,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-0626639-5230631 - Patrícia Alves da Silva",
       "titulo": "Patrícia Alves da Silva",
-      "data_criacao": "13/11/2026"
-    },
-    {
-      "numero": "99918450",
-      "pedido": "2000018992148110",
-      "grupo": "Atendimento SAC",
-      "assunto_completo": "2000018992148110 | Roginey Barbosa da Cunha",
-      "titulo": "Roginey Barbosa da Cunha",
       "data_criacao": "13/11/2026"
     },
     {
@@ -16771,8 +16836,8 @@
       "descricao": "Houve uma rotina de fiscalização com parada temporária da carga. Continuação normal do fluxo postal com possível pagamento de impostos adicionais pela transportadora.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
       "marketplace_raw": "Mercado Livre",
@@ -17077,8 +17142,8 @@
       "descricao": "AUSENTE EM 03/12/26 10:59H.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Mercado Livre",
