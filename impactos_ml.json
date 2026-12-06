@@ -17237,23 +17237,6 @@
       "id_email": ""
     },
     {
-      "pedido": "1589470113367035",
-      "comprador": "Ana Beatriz Barros Cardoso",
-      "transportadora": "Total",
-      "nf": "219919",
-      "descricao": "DUAS OU MAIS VEZES AUSENTE/FECHADO",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
-      "classificacao_raw": "Cliente Ausente",
-      "classificacao": "Cliente Ausente",
-      "marketplace_raw": "Magalu",
-      "marketplace": "MAGAZINE LUIZA",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "701-8729162-4808225",
       "comprador": "sandra cruz",
       "transportadora": "Brasil Web Standard",
@@ -20555,6 +20538,26 @@
       "manual_status": "",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA"
+    },
+    {
+      "pedido": "1589470113367035",
+      "nf": "219919",
+      "transportadora": "Total",
+      "descricao": "DUAS OU MAIS VEZES AUSENTE/FECHADO",
+      "status_raw": "Entregue",
+      "status": "ENTREGUE",
+      "acao_raw": "",
+      "acao": "",
+      "data_acao": "",
+      "data_status": "06/12/2026",
+      "previsao_trans": "14/12/2026",
+      "previsao_mkt": "10/12/2026",
+      "nova_previsao": "",
+      "nova_previsao_descumprida": "",
+      "id_email": "",
+      "manual_status": "",
+      "marketplace_raw": "Magalu",
+      "marketplace": "MAGAZINE LUIZA"
     },
     {
       "pedido": "527838221",
