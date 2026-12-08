@@ -9036,6 +9036,34 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918820",
+      "pedido": "261121V51J0BNC",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261121V51J0BNC - Kamila Teixeira de Sousa",
+      "titulo": "Kamila Teixeira de Sousa",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "219107"
+    },
+    {
+      "numero": "99918819",
+      "pedido": "261128EWUSSVDD",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261128EWUSSVDD - Sônia Lopes",
+      "titulo": "Sônia Lopes",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Shopee Xpress",
+      "rastreio": "221856"
+    },
+    {
       "numero": "99918816",
       "pedido": "52806738201",
       "grupo": "Solicitação de Devolução",
@@ -10030,20 +10058,6 @@
       "rastreio": "221167"
     },
     {
-      "numero": "99918689",
-      "pedido": "701-1320455-3973853",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-1320455-3973853-João Paulo José Barbosa- RMA",
-      "titulo": "RMA",
-      "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "04/12/2026",
-      "data_solicitacao": "01/12/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "223996"
-    },
-    {
       "numero": "99918688",
       "pedido": "701-2054211-0785058",
       "grupo": "Solicitação de Devolução",
@@ -10706,6 +10720,20 @@
   ],
   "octadesk_envio_produto": [
     {
+      "numero": "99918817",
+      "pedido": "2000019837874152",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019837874152 | Nayara De Almeida Costa",
+      "titulo": "Nayara De Almeida Costa",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Correios",
+      "rastreio": "0"
+    },
+    {
       "numero": "99918771",
       "pedido": "1590970114763869",
       "grupo": "Envio de Produto",
@@ -10861,6 +10889,30 @@
     }
   ],
   "octadesk_todos_tickets": [
+    {
+      "numero": "99918820",
+      "pedido": "261121V51J0BNC",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261121V51J0BNC - Kamila Teixeira de Sousa",
+      "titulo": "Kamila Teixeira de Sousa",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918819",
+      "pedido": "261128EWUSSVDD",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261128EWUSSVDD - Sônia Lopes",
+      "titulo": "Sônia Lopes",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918817",
+      "pedido": "2000019837874152",
+      "grupo": "Envio de Produto",
+      "assunto_completo": "2000019837874152 | Nayara De Almeida Costa",
+      "titulo": "Nayara De Almeida Costa",
+      "data_criacao": "08/12/2026"
+    },
     {
       "numero": "99918816",
       "pedido": "52806738201",
@@ -11792,7 +11844,7 @@
     {
       "numero": "99918689",
       "pedido": "701-1320455-3973853",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-1320455-3973853-João Paulo José Barbosa- RMA",
       "titulo": "RMA",
       "data_criacao": "01/12/2026"
@@ -17993,8 +18045,8 @@
       "descricao": "PRIMEIRA TENTATIVA DE ENTREGA EM 03/12/26 23:59H (OPC 038). 1A TENTATIVA DE ENTREGA OCORREU EM 03/12/26. (SMS).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
       "marketplace_raw": "Amazon",
@@ -20765,13 +20817,13 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "Atraso Cobrado",
-      "acao": "ATRASO COBRADO",
-      "data_acao": "04/12/2026",
+      "acao_raw": "Nova Previsão",
+      "acao": "NOVA PREVISAO",
+      "data_acao": "08/12/2026 16:13",
       "data_status": "03/12/2026",
       "previsao_trans": "16/12/2026",
       "previsao_mkt": "02/12/2026",
-      "nova_previsao": "",
+      "nova_previsao": "15/12/2026",
       "nova_previsao_descumprida": "",
       "id_email": "",
       "manual_status": "",
@@ -21983,12 +22035,12 @@
       "nf": "224025",
       "transportadora": "Atual Cargas",
       "descricao": "",
-      "status_raw": "Atrasado",
-      "status": "ATRASADO",
+      "status_raw": "Entregue",
+      "status": "ENTREGUE",
       "acao_raw": "Nova Previsão",
       "acao": "NOVA PREVISAO",
       "data_acao": "08/12/2026 08:19",
-      "data_status": "04/12/2026",
+      "data_status": "08/12/2026",
       "previsao_trans": "15/12/2026",
       "previsao_mkt": "03/12/2026",
       "nova_previsao": "08/12/2026",
