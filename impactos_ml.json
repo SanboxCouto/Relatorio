@@ -9036,6 +9036,34 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918811",
+      "pedido": "2611123YH0EMY4",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "2611123YH0EMY4 - William Breve Camargo da Silva",
+      "titulo": "William Breve Camargo da Silva",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Total Express",
+      "rastreio": "216332"
+    },
+    {
+      "numero": "99918810",
+      "pedido": "261201PHWYCRXR",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261201PHWYCRXR - Wiliam Soares de Araujo",
+      "titulo": "Wiliam Soares de Araujo",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Shopee Xpress",
+      "rastreio": "223746"
+    },
+    {
       "numero": "99918809",
       "pedido": "2000019241231648",
       "grupo": "Solicitação de Devolução",
@@ -9272,6 +9300,20 @@
       "data_solicitacao": "07/12/2026",
       "transportadora": "Brasil Web",
       "rastreio": "223225"
+    },
+    {
+      "numero": "99918785",
+      "pedido": "701-1259500-4463412",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-1259500-4463412 - Elaine Rocha",
+      "titulo": "Elaine Rocha",
+      "data_criacao": "07/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "225438"
     },
     {
       "numero": "99918784",
@@ -9566,20 +9608,6 @@
       "data_solicitacao": "01/12/2026",
       "transportadora": "Tecmar",
       "rastreio": "215735"
-    },
-    {
-      "numero": "99918746",
-      "pedido": "701-0882695-9868263",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-0882695-9868263 - Adriana Martins",
-      "titulo": "Adriana Martins",
-      "data_criacao": "03/12/2026",
-      "ultima_atualizacao": "03/12/2026",
-      "data_solicitacao": "03/12/2026",
-      "transportadora": "Total Express",
-      "rastreio": "219162"
     },
     {
       "numero": "99918745",
@@ -10490,37 +10518,9 @@
       "data_solicitacao": "30/11/2026",
       "transportadora": "Trilog",
       "rastreio": "210011"
-    },
-    {
-      "numero": "99917545",
-      "pedido": "701-4321000-4412238",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-4321000-4412238 /Felipe Pedroso",
-      "titulo": "4412238 /Felipe Pedroso",
-      "data_criacao": "08/09/2026",
-      "ultima_atualizacao": "04/12/2026",
-      "data_solicitacao": "08/09/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "204771"
     }
   ],
   "octadesk_sac": [
-    {
-      "numero": "99918785",
-      "pedido": "701-1259500-4463412",
-      "grupo": "Atendimento SAC",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "701-1259500-4463412 - Elaine Rocha",
-      "titulo": "Elaine Rocha",
-      "data_criacao": "07/12/2026",
-      "ultima_atualizacao": "07/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Brasil Web",
-      "rastreio": "223100"
-    },
     {
       "numero": "99918730",
       "pedido": "2611221RD4VJ9G",
@@ -10806,6 +10806,22 @@
   ],
   "octadesk_todos_tickets": [
     {
+      "numero": "99918811",
+      "pedido": "2611123YH0EMY4",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "2611123YH0EMY4 - William Breve Camargo da Silva",
+      "titulo": "William Breve Camargo da Silva",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918810",
+      "pedido": "261201PHWYCRXR",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261201PHWYCRXR - Wiliam Soares de Araujo",
+      "titulo": "Wiliam Soares de Araujo",
+      "data_criacao": "08/12/2026"
+    },
+    {
       "numero": "99918809",
       "pedido": "2000019241231648",
       "grupo": "Solicitação de Devolução",
@@ -10992,7 +11008,7 @@
     {
       "numero": "99918785",
       "pedido": "701-1259500-4463412",
-      "grupo": "Atendimento SAC",
+      "grupo": "Solicitação de Devolução",
       "assunto_completo": "701-1259500-4463412 - Elaine Rocha",
       "titulo": "Elaine Rocha",
       "data_criacao": "07/12/2026"
@@ -11264,7 +11280,7 @@
     {
       "numero": "99918746",
       "pedido": "701-0882695-9868263",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-0882695-9868263 - Adriana Martins",
       "titulo": "Adriana Martins",
       "data_criacao": "03/12/2026"
@@ -14320,7 +14336,7 @@
     {
       "numero": "99917545",
       "pedido": "701-4321000-4412238",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-4321000-4412238 /Felipe Pedroso",
       "titulo": "4412238 /Felipe Pedroso",
       "data_criacao": "08/09/2026"
@@ -18823,8 +18839,8 @@
       "descricao": "PRIMEIRA TENTATIVA DE ENTREGA (SSWMOBILE).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
       "marketplace_raw": "Amazon",
@@ -20947,9 +20963,9 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "",
-      "acao": "",
-      "data_acao": "07/12/2026 12:07",
+      "acao_raw": "ATRASO COBRADO",
+      "acao": "ATRASO COBRADO",
+      "data_acao": "08/12/2026 12:14",
       "data_status": "03/12/2026",
       "previsao_trans": "09/12/2026",
       "previsao_mkt": "24/11/2026",
@@ -23587,9 +23603,9 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "",
-      "acao": "",
-      "data_acao": "",
+      "acao_raw": "ATRASO COBRADO",
+      "acao": "ATRASO COBRADO",
+      "data_acao": "08/12/2026 12:10",
       "data_status": "08/12/2026",
       "previsao_trans": "03/12/2026",
       "previsao_mkt": "07/12/2026",
@@ -23607,9 +23623,9 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "",
-      "acao": "",
-      "data_acao": "",
+      "acao_raw": "ATRASO COBRADO",
+      "acao": "ATRASO COBRADO",
+      "data_acao": "08/12/2026 12:05",
       "data_status": "08/12/2026",
       "previsao_trans": "07/12/2026",
       "previsao_mkt": "07/12/2026",
@@ -23787,9 +23803,9 @@
       "descricao": "",
       "status_raw": "Atrasado",
       "status": "ATRASADO",
-      "acao_raw": "",
-      "acao": "",
-      "data_acao": "",
+      "acao_raw": "ATRASO COBRADO",
+      "acao": "ATRASO COBRADO",
+      "data_acao": "08/12/2026 12:00",
       "data_status": "08/12/2026",
       "previsao_trans": "03/12/2026",
       "previsao_mkt": "30/11/2026",
