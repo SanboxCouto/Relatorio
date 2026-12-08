@@ -10932,6 +10932,22 @@
   ],
   "octadesk_todos_tickets": [
     {
+      "numero": "99918827",
+      "pedido": "702-4075932-6062627",
+      "grupo": "Débitos Transportadoras",
+      "assunto_completo": "702-4075932-6062627 Wemerson Paula de Araujo",
+      "titulo": "6062627 Wemerson Paula de Araujo",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918826",
+      "pedido": "701-2517850-1104201",
+      "grupo": "Débitos Transportadoras",
+      "assunto_completo": "701-2517850-1104201 Eder Junio da Silva",
+      "titulo": "1104201 Eder Junio da Silva",
+      "data_criacao": "08/12/2026"
+    },
+    {
       "numero": "99918825",
       "pedido": "702-0022621-0989857",
       "grupo": "Solicitação de Devolução",
@@ -17971,7 +17987,7 @@
       "comprador": "Isabella",
       "transportadora": "Brasil Web Standard",
       "nf": "222118",
-      "descricao": "AUSENTE (SSWMOBILE).",
+      "descricao": "NINGUEM PARA RECEBER (SSWMOBILE) (SMS).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "SAC",
@@ -19578,6 +19594,23 @@
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-9373958-0477040",
+      "comprador": "Raquel Sidreira da Rocha",
+      "transportadora": "Brasil Web Standard",
+      "nf": "223229",
+      "descricao": "PRIMEIRA TENTATIVA DE ENTREGA (SSWMOBILE) (SMS).",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
     }
