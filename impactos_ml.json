@@ -9036,6 +9036,62 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99918825",
+      "pedido": "702-0022621-0989857",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-0022621-0989857-Camila Campos",
+      "titulo": "Camila Campos",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918824",
+      "pedido": "702-6571412-6568229",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-6571412-6568229 - Silvia Rodrigues Gomes conegundes",
+      "titulo": "Silvia Rodrigues Gomes conegundes",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "225444"
+    },
+    {
+      "numero": "99918823",
+      "pedido": "701-0303212-8677005",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-0303212-8677005-Rojane Ritter",
+      "titulo": "Rojane Ritter",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Total Express",
+      "rastreio": "225443"
+    },
+    {
+      "numero": "99918822",
+      "pedido": "702-2071077-8310649",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-2071077-8310649-Karen Simoes Monteiro",
+      "titulo": "Karen Simoes Monteiro",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "225441"
+    },
+    {
       "numero": "99918820",
       "pedido": "261121V51J0BNC",
       "grupo": "Solicitação de Devolução",
@@ -9048,20 +9104,6 @@
       "data_solicitacao": "08/12/2026",
       "transportadora": "Rio Express",
       "rastreio": "219107"
-    },
-    {
-      "numero": "99918819",
-      "pedido": "261128EWUSSVDD",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "assunto_completo": "261128EWUSSVDD - Sônia Lopes",
-      "titulo": "Sônia Lopes",
-      "data_criacao": "08/12/2026",
-      "ultima_atualizacao": "08/12/2026",
-      "data_solicitacao": "08/12/2026",
-      "transportadora": "Shopee Xpress",
-      "rastreio": "221856"
     },
     {
       "numero": "99918816",
@@ -9772,10 +9814,10 @@
       "assunto_completo": "1590270114024103 | Cintia aparecida Alves de Oliveira",
       "titulo": "Cintia aparecida Alves de Oliveira",
       "data_criacao": "03/12/2026",
-      "ultima_atualizacao": "03/12/2026",
+      "ultima_atualizacao": "08/12/2026",
       "data_solicitacao": "03/12/2026",
       "transportadora": "Alfa Transportes",
-      "rastreio": "224558"
+      "rastreio": "225442"
     },
     {
       "numero": "99918728",
@@ -9958,20 +10000,6 @@
       "data_solicitacao": "01/12/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
-    },
-    {
-      "numero": "99918704",
-      "pedido": "702-2841420-2941068",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-2841420-2941068 | Nilzete Ferreira Lira",
-      "titulo": "Nilzete Ferreira Lira",
-      "data_criacao": "01/12/2026",
-      "ultima_atualizacao": "04/12/2026",
-      "data_solicitacao": "01/12/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "217734"
     },
     {
       "numero": "99918702",
@@ -10720,6 +10748,20 @@
   ],
   "octadesk_envio_produto": [
     {
+      "numero": "99918819",
+      "pedido": "261128EWUSSVDD",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261128EWUSSVDD - Sônia Lopes",
+      "titulo": "Sônia Lopes",
+      "data_criacao": "08/12/2026",
+      "ultima_atualizacao": "08/12/2026",
+      "data_solicitacao": "08/12/2026",
+      "transportadora": "Shopee Xpress",
+      "rastreio": "221856"
+    },
+    {
       "numero": "99918817",
       "pedido": "2000019837874152",
       "grupo": "Envio de Produto",
@@ -10890,6 +10932,38 @@
   ],
   "octadesk_todos_tickets": [
     {
+      "numero": "99918825",
+      "pedido": "702-0022621-0989857",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-0022621-0989857-Camila Campos",
+      "titulo": "Camila Campos",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918824",
+      "pedido": "702-6571412-6568229",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-6571412-6568229 - Silvia Rodrigues Gomes conegundes",
+      "titulo": "Silvia Rodrigues Gomes conegundes",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918823",
+      "pedido": "701-0303212-8677005",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "701-0303212-8677005-Rojane Ritter",
+      "titulo": "Rojane Ritter",
+      "data_criacao": "08/12/2026"
+    },
+    {
+      "numero": "99918822",
+      "pedido": "702-2071077-8310649",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-2071077-8310649-Karen Simoes Monteiro",
+      "titulo": "Karen Simoes Monteiro",
+      "data_criacao": "08/12/2026"
+    },
+    {
       "numero": "99918821",
       "pedido": "261120QDVDA9HV",
       "grupo": "Acareação",
@@ -10908,7 +10982,7 @@
     {
       "numero": "99918819",
       "pedido": "261128EWUSSVDD",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Envio de Produto",
       "assunto_completo": "261128EWUSSVDD - Sônia Lopes",
       "titulo": "Sônia Lopes",
       "data_criacao": "08/12/2026"
@@ -11756,7 +11830,7 @@
     {
       "numero": "99918704",
       "pedido": "702-2841420-2941068",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "702-2841420-2941068 | Nilzete Ferreira Lira",
       "titulo": "Nilzete Ferreira Lira",
       "data_criacao": "01/12/2026"
@@ -18811,23 +18885,6 @@
       "id_email": ""
     },
     {
-      "pedido": "701-8429583-7081848",
-      "comprador": "Leia",
-      "transportadora": "Rio Express Cargas",
-      "nf": "220515",
-      "descricao": "HORARIO EM 05/12/26 10:08H.",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Outros",
-      "classificacao": "Outros",
-      "marketplace_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "702-2930865-2838610",
       "comprador": "Sara Carolinne",
       "transportadora": "Rio Express Cargas",
@@ -22617,7 +22674,7 @@
       "acao": "ATRASO COBRADO",
       "data_acao": "07/12/2026",
       "data_status": "05/12/2026",
-      "previsao_trans": "02/12/2026",
+      "previsao_trans": "16/12/2026",
       "previsao_mkt": "04/12/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
@@ -23127,6 +23184,26 @@
       "marketplace": "AMAZON"
     },
     {
+      "pedido": "701-8429583-7081848",
+      "nf": "220515",
+      "transportadora": "Rio Express Cargas",
+      "descricao": "HORARIO EM 05/12/26 10:08H.",
+      "status_raw": "Entregue",
+      "status": "ENTREGUE",
+      "acao_raw": "SAC",
+      "acao": "SAC",
+      "data_acao": "08/12/2026 09:41",
+      "data_status": "08/12/2026",
+      "previsao_trans": "03/12/2026",
+      "previsao_mkt": "07/12/2026",
+      "nova_previsao": "",
+      "nova_previsao_descumprida": "",
+      "id_email": "",
+      "manual_status": "",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON"
+    },
+    {
       "pedido": "701-1550724-7530652",
       "nf": "220117",
       "transportadora": "Alfa Transportes",
@@ -23511,8 +23588,8 @@
       "nf": "221311",
       "transportadora": "Rio Express Cargas",
       "descricao": "",
-      "status_raw": "Atrasado",
-      "status": "ATRASADO",
+      "status_raw": "Entregue",
+      "status": "ENTREGUE",
       "acao_raw": "ATRASO COBRADO",
       "acao": "ATRASO COBRADO",
       "data_acao": "08/12/2026 17:10",
@@ -23797,7 +23874,7 @@
       "acao": "ATRASO COBRADO",
       "data_acao": "08/12/2026",
       "data_status": "08/12/2026",
-      "previsao_trans": "26/11/2026",
+      "previsao_trans": "14/12/2026",
       "previsao_mkt": "26/11/2026",
       "nova_previsao": "",
       "nova_previsao_descumprida": "",
