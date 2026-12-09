@@ -445,7 +445,7 @@
 
     function normalizeText(str) {
       if (!str) return '';
-      return String(str).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
+      return String(str).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
     }
 
     function cleanVal(val) {
@@ -543,18 +543,13 @@
           } else if (c === ',') {
             row.push(field);
             field = '';
-          } else if (c === '
-' || (c === '
-' && next === '
-')) {
+                    } else if (c === '\n' || (c === '\r' && next === '\n')) {
             row.push(field);
             rows.push(row);
             row = [];
             field = '';
-            if (c === '
-') i++;
-          } else if (c === '
-') {
+            if (c === '\r') i++;
+          } else if (c === '\r') {
             row.push(field);
             rows.push(row);
             row = [];
