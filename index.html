@@ -2366,6 +2366,20 @@
     let detalhesByNfMap = {};
     let detalhesCarregados = false;
 
+    function normalizePedidoForDetalhes(pedidoVal, marketplaceCanonical = '') {
+      let s = cleanVal(pedidoVal);
+      if (!s) return '';
+      const mpNorm = normalizeText(marketplaceCanonical);
+      if (mpNorm === 'MAGAZINE LUIZA' || mpNorm.includes('MAGALU')) {
+        s = s.replace(/^LU-/i, '').trim();
+      } else if (mpNorm === 'VIA' || mpNorm.includes('CASAS BAHIA') || mpNorm.includes('PONTO')) {
+        if (s.length > 2) {
+          s = s.slice(0, -2);
+        }
+      }
+      return normalizePedidoLookupKey(s);
+    }
+
     function buildDetalhesIndexes(listaDetalhes) {
       detalhesByPedidoMap = {};
       detalhesByNfMap = {};
@@ -2378,14 +2392,18 @@
           idnotafiscal: cleanVal(item.idnotafiscal || item.id_nota_fiscal || item.id_nf || item.IDNOTAFISCAL),
           cliente_telefone: cleanVal(item.cliente_telefone || item.telefone || item.CLIENTE_TELEFONE),
           cliente_nome: cleanVal(item.cliente_nome || item.nome_cliente || item.comprador || item.CLIENTE_NOME),
-          pedido: cleanVal(item.pedido || item.numero_pedido || item.n_pedido || item.PEDIDO),
+          pedido: cleanVal(item.ecommerce_numeropedidoecommerce || item.ECOMMERCE_NUMEROPEDIDOECOMMERCE || item.pedido || item.numero_pedido || item.n_pedido || item.PEDIDO),
           nf: cleanVal(item.nf || item.nota_fiscal || item.numero_nf || item.NF)
         };
 
-        const pedKey = normalizePedidoLookupKey(reg.pedido);
+        const pedKeyRaw = normalizePedidoLookupKey(reg.pedido);
+        const pedKeyNoLu = normalizePedidoLookupKey(reg.pedido.replace(/^LU-/i, ''));
         const nfKey = normalizePedidoLookupKey(reg.nf);
-        if (pedKey) {
-          detalhesByPedidoMap[pedKey] = reg;
+        if (pedKeyRaw) {
+          detalhesByPedidoMap[pedKeyRaw] = reg;
+        }
+        if (pedKeyNoLu && !detalhesByPedidoMap[pedKeyNoLu]) {
+          detalhesByPedidoMap[pedKeyNoLu] = reg;
         }
         if (nfKey) {
           detalhesByNfMap[nfKey] = reg;
@@ -2426,10 +2444,11 @@
       return false;
     }
 
-    function getDetalhesPedidoInfo(pedidoId, nfVal, fallbackClienteNome = '') {
-      const pedKey = normalizePedidoLookupKey(pedidoId);
+    function getDetalhesPedidoInfo(pedidoId, nfVal, fallbackClienteNome = '', marketplaceCanonical = '') {
+      const pedKeyMp = normalizePedidoForDetalhes(pedidoId, marketplaceCanonical);
+      const pedKeyRaw = normalizePedidoLookupKey(pedidoId);
       const nfKey = normalizePedidoLookupKey(nfVal);
-      const found = (pedKey && detalhesByPedidoMap[pedKey]) || (nfKey && detalhesByNfMap[nfKey]) || null;
+      const found = (pedKeyMp && detalhesByPedidoMap[pedKeyMp]) || (pedKeyRaw && detalhesByPedidoMap[pedKeyRaw]) || (nfKey && detalhesByNfMap[nfKey]) || null;
 
       return {
         id: found ? cleanVal(found.id) : '',
@@ -2439,8 +2458,8 @@
       };
     }
 
-    function buildMaisInfoExpandRowHtml(rowDomId, colSpan, pedidoId, nfVal, fallbackClienteNome = '') {
-      const info = getDetalhesPedidoInfo(pedidoId, nfVal, fallbackClienteNome);
+    function buildMaisInfoExpandRowHtml(rowDomId, colSpan, pedidoId, nfVal, fallbackClienteNome = '', marketplaceCanonical = '') {
+      const info = getDetalhesPedidoInfo(pedidoId, nfVal, fallbackClienteNome, marketplaceCanonical);
 
       const vBtnHtml = info.id
         ? `<a href="https://erp.olist.com/vendas#edit/${encodeURIComponent(info.id)}" target="_blank" rel="noopener noreferrer" class="olist-shortcut-btn olist-shortcut-v" title="Abrir venda #${escapeHtmlAttr(info.id)} no Olist ERP">V</a>`
@@ -6830,7 +6849,7 @@
             <span id="${statusElId}" class="trat-action-status"></span>
           </td>
         </tr>
-        ${buildMaisInfoExpandRowHtml(detailsRowId, colSpanCount, pedidoId, nfVal, item.comprador || '')}`;
+        ${buildMaisInfoExpandRowHtml(detailsRowId, colSpanCount, pedidoId, nfVal, item.comprador || '', mpCanonical)}`;
       });
     }
 
@@ -7627,7 +7646,7 @@
             </div>
           </div>`;
 
-        const atrasoDetailsExpandHtml = buildMaisInfoExpandRowHtml(atrasoDetailsRowId, 7, pedidoId, nfVal, item.comprador || '');
+        const atrasoDetailsExpandHtml = buildMaisInfoExpandRowHtml(atrasoDetailsRowId, 7, pedidoId, nfVal, item.comprador || '', mpCanonical);
 
         if (activeAtrasosSubTab === 'NOVOS_ATRASOS') {
           const dataStatusHtml = item.data_status
