@@ -1046,6 +1046,9 @@ def processar_tratativas_clientes():
     col_comprador = encontrar_coluna_exata(
         df, ["COMPRADOR", "CLIENTE", "NOME DO COMPRADOR", "NOME DO CLIENTE"]
     )
+    col_comprador = encontrar_coluna_exata(
+        df, ["COMPRADOR", "CLIENTE", "NOME DO COMPRADOR", "NOME DO CLIENTE"]
+    )
     col_transportadora = encontrar_coluna_exata(
         df, ["TRANSPORTADORA", "TRANSP", "LOGISTICA", "ENVIO"]
     )
@@ -1400,6 +1403,7 @@ def processar_notion_trats_atrasos():
 
       registros.append({
           "pedido": pedido_val,
+          "comprador": limpar_texto(row[col_comprador]) if col_comprador else "",
           "nf": nf_val,
           "transportadora": transp_val,
           "descricao": descricao_val,
