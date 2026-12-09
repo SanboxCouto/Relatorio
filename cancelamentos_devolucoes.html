@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Operacional - Cancelamentos e Devoluções</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --bg-body: #f1f5f9;
+      --bg-sidebar: #0f172a;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --sidebar-width: 260px;
+      --sidebar-collapsed-width: 68px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg-body); color: var(--text-main); display: flex; min-height: 100vh; overflow-x: hidden; }
+
+    /* SIDEBAR */
+    .sidebar { width: var(--sidebar-width); background: var(--bg-sidebar); color: #f8fafc; position: fixed; top: 0; left: 0; height: 100vh; display: flex; flex-direction: column; z-index: 100; transition: width 0.25s ease; }
+    .sidebar.collapsed { width: var(--sidebar-collapsed-width); }
+    .sidebar-header { padding: 20px; border-bottom: 1px solid #1e293b; display: flex; align-items: center; justify-content: space-between; min-height: 75px; }
+    .sidebar.collapsed .sidebar-header { justify-content: center; padding: 20px 10px; }
+    .sidebar-title-group { overflow: hidden; white-space: nowrap; transition: opacity 0.2s; }
+    .sidebar.collapsed .sidebar-title-group { display: none; }
+    .sidebar-header h2 { font-size: 1.05rem; font-weight: 700; color: #38bdf8; }
+    .sidebar-header p { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
+    .toggle-sidebar-btn { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; width: 30px; height: 30px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; transition: all 0.2s; }
+    .toggle-sidebar-btn:hover { background: #334155; color: #fff; }
+    .menu-section { padding: 15px 10px; flex: 1; overflow-y: auto; }
+    .menu-category { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; color: #64748b; padding: 10px 12px 6px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+    .sidebar.collapsed .menu-category { text-align: center; font-size: 0.6rem; padding: 10px 2px 6px; }
+    .menu-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; color: #cbd5e1; text-decoration: none; border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.15s; margin-bottom: 4px; white-space: nowrap; overflow: hidden; }
+    .sidebar.collapsed .menu-item { justify-content: center; padding: 12px 0; }
+    .menu-item-icon { font-size: 1.15rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 24px; }
+    .sidebar.collapsed .menu-item-text { display: none; }
+    .menu-item:hover { background: #1e293b; color: #fff; }
+    .menu-item.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    /* MAIN CONTENT */
+    .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 24px 32px; transition: margin-left 0.25s ease; width: calc(100% - var(--sidebar-width)); }
+    .sidebar.collapsed ~ .main-content { margin-left: var(--sidebar-collapsed-width); width: calc(100% - var(--sidebar-collapsed-width)); }
+
+    /* HEADER BAR */
+    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 15px; background: var(--bg-card); padding: 18px 24px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .header-bar h1 { font-size: 1.4rem; color: #0f172a; }
+    .filter-controls-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn-sync-refresh {
+      padding: 7px 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-sync-refresh:hover { background: #1d4ed8; }
+
+    /* METRICS CARDS */
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .metric-card { background: var(--bg-card); padding: 18px 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .metric-card h3 { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.4px; }
+    .metric-card .val { font-size: 1.75rem; font-weight: 800; }
+    .val-danger { color: #dc2626; }
+    .val-warning { color: #d97706; }
+    .val-success { color: #16a34a; }
+    .val-info { color: #0284c7; }
+    .val-dark { color: #0f172a; }
+
+    /* NAV TABS */
+    .nav-tabs { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 18px; border: none; background: transparent; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 6px; transition: all 0.2s; }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text-main); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    /* SUB-TABS */
+    .sub-nav-tabs { display: flex; gap: 6px; margin-bottom: 18px; background: #e2e8f0; padding: 5px; border-radius: 8px; flex-wrap: wrap; width: fit-content; }
+    .sub-tab-btn { padding: 7px 14px; border: none; background: transparent; color: #475569; font-size: 0.82rem; font-weight: 600; cursor: pointer; border-radius: 6px; transition: all 0.2s; }
+    .sub-tab-btn:hover { color: #0f172a; background: rgba(255,255,255,0.55); }
+    .sub-tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-weight: 700; }
+
+    /* TOOLBAR & SEARCH */
+    .table-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .search-box-wrapper { position: relative; width: 100%; max-width: 420px; }
+    .search-input { width: 100%; padding: 9px 14px 9px 36px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; color: #1e293b; background: #fff; outline: none; transition: border-color 0.2s; }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+    .search-icon-inside { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 0.9rem; pointer-events: none; }
+    .select-filter { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; color: #1e293b; background: #fff; font-weight: 600; cursor: pointer; outline: none; }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid var(--border); table-layout: fixed; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.85rem; vertical-align: middle; word-wrap: break-word; }
+    th { background: #f8fafc; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 0.72rem; }
+    tr:hover { background: #f8fafc; }
+
+    .badge-count { background: #e2e8f0; color: #0f172a; padding: 3px 9px; border-radius: 12px; font-weight: 700; font-size: 0.78rem; display: inline-block; }
+
+    .order-link-box { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0f172a; font-weight: 700; background: #f8fafc; border: 1px solid #e2e8f0; padding: 5px 10px; border-radius: 6px; transition: all 0.15s; flex-shrink: 0; }
+    .order-link-box:hover { background: #eff6ff; border-color: #93c5fd; color: var(--primary); }
+    .amazon-logo-img { height: 15px; width: auto; display: block; margin-top: 2px; }
+    .ml-logo-img { height: 16px; width: auto; display: block; }
+    .mp-logo-img { height: 15px; max-width: 24px; object-fit: contain; display: block; }
+
+    .comprador-ticket-link { display: inline-flex; align-items: center; gap: 6px; color: #0f172a; font-weight: 700; text-decoration: none; transition: color 0.15s; }
+    .comprador-ticket-link:hover { color: var(--primary); text-decoration: underline; }
+    .octa-squid-badge { display: inline-flex; align-items: center; justify-content: center; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 1px 5px; font-size: 0.85rem; line-height: 1.2; flex-shrink: 0; }
+
+    .transp-external-link { color: #1d4ed8; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color 0.15s; }
+    .transp-external-link:hover { color: #1e40af; text-decoration: underline; }
+
+    .nf-copy-badge { cursor: pointer; transition: all 0.15s; border: 1px solid #cbd5e1; background: #f8fafc; }
+    .nf-copy-badge:hover { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; transform: scale(1.03); }
+    .nf-copy-badge.copied { background: #dcfce7; border-color: #86efac; color: #15803d; }
+
+    .no-comments { color: #94a3b8; font-size: 0.78rem; font-style: italic; }
+
+    /* STATUS & SITUAÇÃO TINY PILLS */
+    .status-pill-cancelado { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 800; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .status-pill-devolucao { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 800; background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .situacao-tiny-pill { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    /* DROPDOWN MAIS INFORMAÇÕES */
+    .btn-mais-info-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      padding: 0;
+      line-height: 1;
+    }
+    .btn-mais-info-toggle:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .btn-mais-info-toggle.open {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .btn-mais-info-toggle .arrow-icon {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    .btn-mais-info-toggle.open .arrow-icon {
+      transform: rotate(180deg);
+    }
+    tr.details-expand-row {
+      display: none;
+      background: #f8fafc;
+    }
+    tr.details-expand-row.open {
+      display: table-row;
+    }
+    tr.details-expand-row > td {
+      padding: 12px 16px;
+      border-bottom: 2px solid #cbd5e1;
+      background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+    }
+    .details-expand-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.81rem;
+      color: #1e293b;
+    }
+    .olist-shortcut-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .olist-shortcut-v {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+    .olist-shortcut-v:hover {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .olist-shortcut-nf {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .olist-shortcut-nf:hover {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+    .olist-shortcut-disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border: 1px solid #e2e8f0;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .details-info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .details-info-label {
+      font-weight: 700;
+      color: #64748b;
+      font-size: 0.74rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title-group">
+        <h2>Reputação & Ops</h2>
+        <p>Monitoramento Marketplaces</p>
+      </div>
+      <button class="toggle-sidebar-btn" id="toggle-sidebar-btn" onclick="toggleSidebar()" title="Expandir / Recolher menu">
+        <span id="toggle-icon">◀</span>
+      </button>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-category">Visão Geral</div>
+      <a class="menu-item" href="index.html" title="Reputação Geral">
+        <span class="menu-item-icon">📊</span>
+        <span class="menu-item-text">Reputação Geral</span>
+      </a>
+
+      <div class="menu-category">Mercado Livre</div>
+      <a class="menu-item" href="index.html" title="Reclamações Mercado Livre">
+        <span class="menu-item-icon">⚠️</span>
+        <span class="menu-item-text">Reclamações ML</span>
+      </a>
+
+      <div class="menu-category">Amazon</div>
+      <a class="menu-item" href="index.html" title="Garantia de A a Z">
+        <span class="menu-item-icon">🛡️</span>
+        <span class="menu-item-text">Garantia de A a Z</span>
+      </a>
+      <a class="menu-item" href="index.html" title="Avaliações com Impacto">
+        <span class="menu-item-icon">⭐</span>
+        <span class="menu-item-text">Avaliações com Impacto</span>
+      </a>
+
+      <div class="menu-category">VIA (Casas Bahia)</div>
+      <a class="menu-item" href="index.html" title="Reclamações VIA">
+        <span class="menu-item-icon">🏬</span>
+        <span class="menu-item-text">Reclamações VIA</span>
+      </a>
+
+      <div class="menu-category">OctaDesk</div>
+      <a class="menu-item" href="index.html" title="Solicitação de Devolução">
+        <span class="menu-item-icon">📦</span>
+        <span class="menu-item-text">Solicitação de Devolução</span>
+      </a>
+      <a class="menu-item" href="index.html" title="Atendimento SAC">
+        <span class="menu-item-icon">🎧</span>
+        <span class="menu-item-text">Atendimento SAC</span>
+      </a>
+      <a class="menu-item" href="index.html" title="Envio de Produto">
+        <span class="menu-item-icon">🚚</span>
+        <span class="menu-item-text">Envio de Produto</span>
+      </a>
+
+      <div class="menu-category">Agentes</div>
+      <a class="menu-item" href="index.html" title="Wendell Couto">
+        <span class="menu-item-icon">👤</span>
+        <span class="menu-item-text">Wendell Couto</span>
+      </a>
+
+      <div class="menu-category">Ocorrências de Entregas</div>
+      <a class="menu-item" href="index.html" title="Falhas de Entregas">
+        <span class="menu-item-icon">📍</span>
+        <span class="menu-item-text">Falhas de Entregas</span>
+      </a>
+      <a class="menu-item" href="index.html" title="Atrasos">
+        <span class="menu-item-icon">⏱️</span>
+        <span class="menu-item-text">Atrasos</span>
+      </a>
+      <a class="menu-item active" href="cancelamentos_devolucoes.html" title="Cancelamentos e Devoluções">
+        <span class="menu-item-icon">↩️</span>
+        <span class="menu-item-text">Cancelamentos e Devoluções</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content" id="main-wrapper">
+    <div class="header-bar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <h1>Ocorrências de Entregas &mdash; Cancelamentos e Devoluções</h1>
+      </div>
+      <div class="filter-controls-group">
+        <button type="button" class="btn-sync-refresh" onclick="initCancelamentosDevolucoes()" title="Recarregar dados das planilhas">
+          🔄 Atualizar Dados
+        </button>
+      </div>
+    </div>
+
+    <!-- CARDS DE QUANTIDADE -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <h3>Total Geral</h3>
+        <div class="val val-dark" id="cd-total-geral">0</div>
+      </div>
+      <div class="metric-card">
+        <h3>Cancelados</h3>
+        <div class="val val-danger" id="cd-total-cancelados">0</div>
+      </div>
+      <div class="metric-card">
+        <h3>Devoluções</h3>
+        <div class="val val-warning" id="cd-total-devolucoes">0</div>
+      </div>
+      <div class="metric-card">
+        <h3 id="cd-mp-card-label">Total (Todos os Canais)</h3>
+        <div class="val val-info" id="cd-total-aba">0</div>
+      </div>
+    </div>
+
+    <!-- ABAS POR MARKETPLACE -->
+    <div class="nav-tabs" id="cd-mp-tabs">
+      <button class="tab-btn active" onclick="switchTabCdMp('TODOS', this)">
+        <span>Todos (<span id="count-tab-cd-todos">0</span>)</span>
+      </button>
+      <button class="tab-btn" onclick="switchTabCdMp('MERCADO LIVRE', this)" style="display:inline-flex; align-items:center; gap:7px;">
+        <img src="https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png" class="mp-logo-img" alt="ML">
+        <span>Mercado Livre (<span id="count-tab-cd-ml">0</span>)</span>
+      </button>
+      <button class="tab-btn" onclick="switchTabCdMp('AMAZON', this)" style="display:inline-flex; align-items:center; gap:7px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="mp-logo-img" alt="Amazon">
+        <span>Amazon (<span id="count-tab-cd-amz">0</span>)</span>
+      </button>
+      <button class="tab-btn" onclick="switchTabCdMp('SHOPEE', this)" style="display:inline-flex; align-items:center; gap:7px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" class="mp-logo-img" alt="Shopee">
+        <span>Shopee (<span id="count-tab-cd-shopee">0</span>)</span>
+      </button>
+      <button class="tab-btn" onclick="switchTabCdMp('MAGAZINE LUIZA', this)" style="display:inline-flex; align-items:center; gap:7px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png" class="mp-logo-img" alt="Magazine Luiza">
+        <span>Magazine Luiza (<span id="count-tab-cd-magalu">0</span>)</span>
+      </button>
+      <button class="tab-btn" onclick="switchTabCdMp('VIA', this)" style="display:inline-flex; align-items:center; gap:7px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg" class="mp-logo-img" alt="VIA">
+        <span>VIA (<span id="count-tab-cd-via">0</span>)</span>
+      </button>
+    </div>
+
+    <!-- SUB-ABAS DE STATUS (TODOS / CANCELADO / DEVOLUÇÃO) -->
+    <div class="sub-nav-tabs" id="cd-status-tabs">
+      <button class="sub-tab-btn active" onclick="switchSubTabCdStatus('TODOS', this)">Todos (<span id="count-subtab-cd-todos">0</span>)</button>
+      <button class="sub-tab-btn" onclick="switchSubTabCdStatus('CANCELADO', this)">Cancelado (<span id="count-subtab-cd-cancelado">0</span>)</button>
+      <button class="sub-tab-btn" onclick="switchSubTabCdStatus('DEVOLUCAO', this)">Devolução (<span id="count-subtab-cd-devolucao">0</span>)</button>
+    </div>
+
+    <!-- BARRA DE PESQUISA E FILTROS -->
+    <div class="table-toolbar">
+      <div class="search-box-wrapper">
+        <span class="search-icon-inside">🔍</span>
+        <input type="text" id="search-cd" class="search-input" placeholder="Pesquisar por N° Pedido, Comprador, NF, Transportadora, Situação Tiny ou Detalhes..." oninput="renderCancelamentosDevolucoesTable()">
+      </div>
+      <select id="filter-situacao-tiny-cd" class="select-filter" onchange="renderCancelamentosDevolucoesTable()">
+        <option value="TODAS">Todas as Situações Tiny</option>
+      </select>
+      <select id="filter-transp-cd" class="select-filter" onchange="renderCancelamentosDevolucoesTable()">
+        <option value="TODAS">Todas as Transportadoras</option>
+      </select>
+    </div>
+
+    <!-- TABELA PRINCIPAL -->
+    <table id="tabela-cancelamentos-devolucoes">
+      <thead>
+        <tr>
+          <th style="width:21%">N° Pedido</th>
+          <th style="width:23%">Comprador</th>
+          <th style="width:14%">NF</th>
+          <th style="width:20%">Transportadora</th>
+          <th style="width:22%">Situação Tiny</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script>
+    const TRATATIVAS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqGjoPZQUYQhb_r2OyLqMwcnw_vws7L6HUOZ9pRrgn3hn64QNxsJRvPKoyS-5N8ZIm/exec";
+    const DETALHES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQjvBm5YPxcepiUfMZcw81QXorxBB9MAkkf52JTm7dgaDIpjanZxF8bRs1h1UNTi3b0g/exec";
+
+    const SHEET_CSV_URLS = {
+      NOTION_TRATS: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRWr2yKLLA3zpokmqfZAeHeqUCgK_rtKYX7Fceb0FBI0YqNqYWHOcVklVccOiVvQAYU39T6glLbgK7D/pub?gid=1225893524&single=true&output=csv",
+      OCTADESK: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRkQ9fL3ZJl5crZCKc_yrwkm4enTZbZD-eydm6s-NFgvzFDm0qEVAHsELLiQUwku12F39QBo-b7FCx0/pub?gid=0&single=true&output=csv"
+    };
+
+    const AMAZON_LOGO_URL = 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg';
+    const ML_LOGO_URL = 'https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__small@2x.png';
+    const SHOPEE_LOGO_URL = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg';
+    const VIA_LOGO_URL = 'https://upload.wikimedia.org/wikipedia/commons/1/1e/Casas_Bahia_logo_2020.svg';
+    const MAGALU_LOGO_URL = 'https://upload.wikimedia.org/wikipedia/commons/1/1b/Magalu_-_novo_logo.png';
+
+    let rawDataCancelamentosDevolucoes = [];
+    let rawDataOctadeskTodosTickets = [];
+    let detalhesByPedidoMap = {};
+    let detalhesByNfMap = {};
+
+    let activeCdMpTab = 'TODOS';
+    let activeCdStatusTab = 'TODOS';
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const toggleIcon = document.getElementById('toggle-icon');
+      sidebar.classList.toggle('collapsed');
+      toggleIcon.innerText = sidebar.classList.contains('collapsed') ? '▶' : '◀';
+    }
+
+    function normalizeText(str) {
+      if (!str) return '';
+      return String(str).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim();
+    }
+
+    function cleanVal(val) {
+      if (!val || String(val).trim() === '' || String(val).toUpperCase() === 'NAN') return '';
+      return String(val).trim().replace(/\.0$/, '');
+    }
+
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeHtmlAttr(str) {
+      return escapeHtmlText(str).replace(/`/g, '&#96;');
+    }
+
+    function normalizePedidoLookupKey(val) {
+      return normalizeText(cleanVal(val)).replace(/[^A-Z0-9]/g, '');
+    }
+
+    function normalizePedidoForDetalhes(pedidoVal, marketplaceCanonical = '') {
+      let s = cleanVal(pedidoVal);
+      if (!s) return '';
+      const mpNorm = normalizeText(marketplaceCanonical);
+      if (mpNorm === 'MAGAZINE LUIZA' || mpNorm.includes('MAGALU')) {
+        s = s.replace(/^LU-/i, '').trim();
+      } else if (mpNorm === 'VIA' || mpNorm.includes('CASAS BAHIA') || mpNorm.includes('PONTO')) {
+        if (s.length > 2) {
+          s = s.slice(0, -2);
+        }
+      }
+      return normalizePedidoLookupKey(s);
+    }
+
+    function parseDateToTimestamp(dateStr) {
+      if (!dateStr) return null;
+      const cleanStr = String(dateStr).trim().split(' ')[0];
+      if (cleanStr.includes('-')) {
+        const isoParts = cleanStr.split('-');
+        if (isoParts.length === 3 && isoParts[0].length === 4) {
+          return new Date(parseInt(isoParts[0]), parseInt(isoParts[1]) - 1, parseInt(isoParts[2])).getTime();
+        }
+      }
+      const parts = cleanStr.split('/');
+      if (parts.length === 3) {
+        const year = parts[2].length === 2 ? '20' + parts[2] : parts[2];
+        return new Date(parseInt(year), parseInt(parts[1]) - 1, parseInt(parts[0])).getTime();
+      }
+      return null;
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '';
+      const cleanStr = String(dateStr).trim().split(' ')[0];
+      if (cleanStr.includes('-')) {
+        const p = cleanStr.split('-');
+        if (p.length === 3 && p[0].length === 4) {
+          return `${p[2].padStart(2, '0')}/${p[1].padStart(2, '0')}/${p[0]}`;
+        }
+      }
+      const parts = cleanStr.split('/');
+      if (parts.length === 3) {
+        const year = parts[2].length === 2 ? '20' + parts[2] : parts[2];
+        return `${parts[0].padStart(2, '0')}/${parts[1].padStart(2, '0')}/${year}`;
+      }
+      return cleanStr;
+    }
+
+    function parseRawCsvGrid(csvText) {
+      const rows = [];
+      if (!csvText) return rows;
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const c = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (c === '"') {
+            inQuotes = false;
+          } else {
+            field += c;
+          }
+        } else {
+          if (c === '"') {
+            inQuotes = true;
+          } else if (c === ',') {
+            row.push(field);
+            field = '';
+          } else if (c === '
+' || (c === '
+' && next === '
+')) {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+            if (c === '
+') i++;
+          } else if (c === '
+') {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += c;
+          }
+        }
+      }
+      if (field || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function parseCsvWithDynamicHeader(csvText, keywords, defaultHeaderIdx = 0) {
+      const grid = parseRawCsvGrid(csvText);
+      if (!grid.length) return { headers: [], rows: [] };
+
+      let headerIdx = defaultHeaderIdx;
+      const limit = Math.min(25, grid.length);
+      for (let i = 0; i < limit; i++) {
+        const rowNorm = normalizeText(grid[i].join(' '));
+        let matches = 0;
+        for (const kw of keywords) {
+          if (rowNorm.includes(normalizeText(kw))) matches++;
+        }
+        if (matches >= 2) {
+          headerIdx = i;
+          break;
+        }
+      }
+
+      if (headerIdx >= grid.length) headerIdx = 0;
+      const headers = grid[headerIdx].map(h => String(h || '').trim());
+      const rows = [];
+      for (let r = headerIdx + 1; r < grid.length; r++) {
+        if (grid[r].every(cell => !String(cell || '').trim())) continue;
+        rows.push(grid[r]);
+      }
+      return { headers, rows };
+    }
+
+    function findColIdx(headers, candidates, excludeSubstrings = []) {
+      const exclNorm = excludeSubstrings.map(normalizeText);
+      const normHeaders = headers.map(h => normalizeText(h));
+
+      for (const cand of candidates) {
+        const candNorm = normalizeText(cand);
+        for (let i = 0; i < normHeaders.length; i++) {
+          const hNorm = normHeaders[i];
+          if (!hNorm) continue;
+          if (exclNorm.some(ex => hNorm.includes(ex))) continue;
+          if (hNorm === candNorm) return i;
+        }
+      }
+      for (const cand of candidates) {
+        const candNorm = normalizeText(cand);
+        for (let i = 0; i < normHeaders.length; i++) {
+          const hNorm = normHeaders[i];
+          if (!hNorm) continue;
+          if (exclNorm.some(ex => hNorm.includes(ex))) continue;
+          if (hNorm.includes(candNorm)) return i;
+        }
+      }
+      return -1;
+    }
+
+    function cellText(row, idx) {
+      if (idx === -1 || idx === undefined || !row || row[idx] === undefined || row[idx] === null) return '';
+      const s = String(row[idx]).trim();
+      if (['NAN', 'NONE', 'NAT', '-'].includes(s.toUpperCase())) return '';
+      return s;
+    }
+
+    function cellId(row, idx) {
+      const s = cellText(row, idx);
+      return s.endsWith('.0') ? s.slice(0, -2) : s;
+    }
+
+    function mapMarketplaceLiveJS(val) {
+      const norm = normalizeText(val);
+      if (!norm) return 'OUTROS';
+      if (norm.includes('MERCADO LIVRE') || norm.includes('MERCADOLIVRE') || norm === 'ML') return 'MERCADO LIVRE';
+      if (norm.includes('AMAZON') || norm === 'AMZ') return 'AMAZON';
+      if (norm.includes('SHOPEE') || norm.includes('SHOPPE')) return 'SHOPEE';
+      if (norm.includes('CASAS BAHIA') || norm.includes('PONTO FRIO') || norm.includes('PONTO') || norm.includes('VIA VAREJO') || norm.includes('VAREJO') || norm === 'VIA' || norm.includes('VIA')) return 'VIA';
+      if (norm.includes('MAGAZINE LUIZA') || norm.includes('MAGALU')) return 'MAGAZINE LUIZA';
+      return 'OUTROS';
+    }
+
+    function extractCustomerNameFromAssunto(assuntoStr) {
+      const s = cleanVal(assuntoStr);
+      if (!s) return '';
+      const parts = s.split(/\s*[\-|]\s*/).map(p => p.trim()).filter(Boolean);
+      return parts.length > 1 ? parts[parts.length - 1] : s;
+    }
+
+    function parseOctadeskCsvLive(csvText) {
+      const { headers, rows } = parseCsvWithDynamicHeader(csvText, ['GRUPO', 'ASSUNTO', 'LOJA__MARKETPLACE', 'DATA CRIACAO', 'ULTIMA ATUALIZACAO', 'TRANSPORTADORA'], 0);
+      const colNumero = findColIdx(headers, ['NUMERO', 'NÚMERO'], ['PEDIDO', 'VENDA', 'RASTREIO', 'TELEFONE']);
+      const colGrupo = findColIdx(headers, ['GRUPO']);
+      const colAssunto = findColIdx(headers, ['ASSUNTO']);
+      const colPedido = findColIdx(headers, ['numero_do_pedido', 'NUMERO_DO_PEDIDO', 'NUMERO DO PEDIDO', 'PEDIDO', 'ID_PEDIDO']);
+      const colDataCriacao = findColIdx(headers, ['DATA CRIACAO', 'DATA DE CRIACAO']);
+
+      const allTickets = [];
+      for (const row of rows) {
+        const numeroVal = cellId(row, colNumero);
+        const pedidoVal = cellId(row, colPedido);
+        const assuntoRaw = cellText(row, colAssunto);
+        const grupoVal = cellText(row, colGrupo);
+
+        if (numeroVal && (pedidoVal || assuntoRaw)) {
+          allTickets.push({
+            numero: numeroVal,
+            pedido: pedidoVal,
+            grupo: grupoVal,
+            assunto_completo: assuntoRaw,
+            titulo: extractCustomerNameFromAssunto(assuntoRaw),
+            data_criacao: cellText(row, colDataCriacao)
+          });
+        }
+      }
+      return allTickets;
+    }
+
+    function classifyCancelamentoDevolucaoStatus(statusStr) {
+      const norm = normalizeText(statusStr);
+      if (!norm) return '';
+      if (norm === 'CANCELADO' || norm === 'CANCELADA' || norm === 'CANCELADOS' || norm === 'CANCELADAS') {
+        return 'CANCELADO';
+      }
+      if (norm === 'DEVOLUCAO' || norm === 'DEVOLUÇÃO' || norm === 'DEVOLUCOES' || norm === 'DEVOLUÇÕES' || norm === 'DEVOLVIDO' || norm === 'DEVOLVIDA') {
+        return 'DEVOLUCAO';
+      }
+      return '';
+    }
+
+    function parseCancelamentosDevolucoesCsv(csvText) {
+      const { headers, rows } = parseCsvWithDynamicHeader(csvText, ['PEDIDO', 'TRANSPORTADORA', 'MARKETPLACE', 'STATUS'], 0);
+      const colPedido = findColIdx(headers, ['N° PEDIDO', 'Nº PEDIDO', 'NO PEDIDO', 'N PEDIDO', 'NUMERO DO PEDIDO', 'ID DO PEDIDO', 'PEDIDO']);
+      const colComprador = findColIdx(headers, ['COMPRADOR', 'CLIENTE', 'NOME DO COMPRADOR', 'NOME DO CLIENTE']);
+      const colNf = findColIdx(headers, ['NF', 'NOTA FISCAL', 'N° NF', 'Nº NF', 'NUMERO NF', 'NUMERO DA NF']);
+      const colTransp = findColIdx(headers, ['TRANSPORTADORA', 'TRANSP', 'LOGISTICA', 'ENVIO']);
+      const colSituacaoTiny = findColIdx(headers, ['SITUACAO TINY', 'SITUAÇÃO TINY', 'SITUACAO_TINY', 'SITUAÇÃO_TINY', 'TINY']);
+      const colStatus = findColIdx(headers, ['STATUS', 'SITUACAO', 'SITUAÇÃO'], ['DATA', 'TINY', 'MANUAL']);
+      const colDetalhes = findColIdx(headers, ['DETALHES', 'DETALHE', 'DESCRICAO', 'DESCRIÇÃO', 'OBSERVACAO', 'OBSERVAÇÃO', 'OBS']);
+      const colDataStatus = findColIdx(headers, ['DATA DO STATUS', 'DATA STATUS', 'DATA_DO_STATUS', 'DATA_STATUS', 'DATA DE MUDANCA', 'DATA DE MUDANÇA', 'ULTIMA ATUALIZACAO']);
+      const colMarketplace = findColIdx(headers, ['MARKETPLACE', 'LOJA', 'CANAL', 'LOJA__MARKETPLACE']);
+
+      const lista = [];
+      for (const row of rows) {
+        const statusRaw = cellText(row, colStatus);
+        const statusTipo = classifyCancelamentoDevolucaoStatus(statusRaw);
+        if (!statusTipo) continue;
+
+        const pedidoVal = cellId(row, colPedido);
+        const compradorVal = cellText(row, colComprador);
+        const nfVal = cellId(row, colNf);
+        const transpVal = cellText(row, colTransp);
+        const situacaoTinyVal = cellText(row, colSituacaoTiny);
+        const detalhesVal = cellText(row, colDetalhes);
+        const dataStatusVal = cellText(row, colDataStatus);
+        const mpRaw = cellText(row, colMarketplace);
+        const mpPadrao = mapMarketplaceLiveJS(mpRaw);
+
+        if (!pedidoVal && !compradorVal && !nfVal) continue;
+
+        lista.push({
+          pedido: pedidoVal,
+          comprador: compradorVal,
+          nf: nfVal,
+          transportadora: transpVal,
+          situacao_tiny: situacaoTinyVal,
+          status_raw: statusRaw,
+          status_tipo: statusTipo,
+          detalhes: detalhesVal,
+          data_status: dataStatusVal,
+          marketplace_raw: mpRaw,
+          marketplace: mpPadrao
+        });
+      }
+      return lista;
+    }
+
+    function buildDetalhesIndexes(listaDetalhes) {
+      detalhesByPedidoMap = {};
+      detalhesByNfMap = {};
+      if (!Array.isArray(listaDetalhes)) return;
+
+      listaDetalhes.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        const reg = {
+          id: cleanVal(item.id || item.ID || item.id_venda || item.id_pedido),
+          idnotafiscal: cleanVal(item.idnotafiscal || item.id_nota_fiscal || item.id_nf || item.IDNOTAFISCAL),
+          cliente_telefone: cleanVal(item.cliente_telefone || item.telefone || item.CLIENTE_TELEFONE),
+          cliente_nome: cleanVal(item.cliente_nome || item.nome_cliente || item.comprador || item.CLIENTE_NOME),
+          pedido: cleanVal(item.ecommerce_numeropedidoecommerce || item.ECOMMERCE_NUMEROPEDIDOECOMMERCE || item.pedido || item.numero_pedido || item.n_pedido || item.PEDIDO),
+          nf: cleanVal(item.nf || item.nota_fiscal || item.numero_nf || item.NF)
+        };
+
+        const pedKeyRaw = normalizePedidoLookupKey(reg.pedido);
+        const pedKeyNoLu = normalizePedidoLookupKey(reg.pedido.replace(/^LU-/i, ''));
+        const nfKey = normalizePedidoLookupKey(reg.nf);
+        if (pedKeyRaw) detalhesByPedidoMap[pedKeyRaw] = reg;
+        if (pedKeyNoLu && !detalhesByPedidoMap[pedKeyNoLu]) detalhesByPedidoMap[pedKeyNoLu] = reg;
+        if (nfKey) detalhesByNfMap[nfKey] = reg;
+      });
+    }
+
+    async function fetchDetalhesPlanilha() {
+      const urlsToTry = [];
+      if (DETALHES_SCRIPT_URL && !DETALHES_SCRIPT_URL.includes('COLE_AQUI')) {
+        urlsToTry.push(DETALHES_SCRIPT_URL);
+      }
+      if (TRATATIVAS_SCRIPT_URL) {
+        urlsToTry.push(TRATATIVAS_SCRIPT_URL);
+      }
+
+      for (const baseUrl of urlsToTry) {
+        try {
+          const sep = baseUrl.includes('?') ? '&' : '?';
+          const resp = await fetch(`${baseUrl}${sep}action=get_detalhes&t=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (!resp.ok) continue;
+          const json = await resp.json();
+          const lista = Array.isArray(json)
+            ? json
+            : (Array.isArray(json.detalhes) ? json.detalhes : (Array.isArray(json.data) ? json.data : null));
+          if (lista) {
+            buildDetalhesIndexes(lista);
+            return true;
+          }
+        } catch (err) {
+          // Tenta a próxima URL
+        }
+      }
+      return false;
+    }
+
+    function getDetalhesPedidoInfo(pedidoId, nfVal, marketplaceCanonical = '') {
+      const pedKeyMp = normalizePedidoForDetalhes(pedidoId, marketplaceCanonical);
+      const pedKeyRaw = normalizePedidoLookupKey(pedidoId);
+      const nfKey = normalizePedidoLookupKey(nfVal);
+      const found = (pedKeyMp && detalhesByPedidoMap[pedKeyMp]) || (pedKeyRaw && detalhesByPedidoMap[pedKeyRaw]) || (nfKey && detalhesByNfMap[nfKey]) || null;
+
+      return {
+        id: found ? cleanVal(found.id) : '',
+        idnotafiscal: found ? cleanVal(found.idnotafiscal) : ''
+      };
+    }
+
+    function findOctadeskTicketByPedido(pedidoId) {
+      const targetKey = normalizePedidoLookupKey(pedidoId);
+      if (!targetKey) return null;
+
+      let bestMatch = null;
+      for (const t of (rawDataOctadeskTodosTickets || [])) {
+        const numTicket = cleanVal(t.numero);
+        if (!numTicket) continue;
+        const tPedKey = normalizePedidoLookupKey(t.pedido);
+        const tAssuntoKey = normalizePedidoLookupKey(t.assunto_completo || t.titulo || '');
+        if (
+          (tPedKey && tPedKey === targetKey) ||
+          (targetKey.length >= 6 && tAssuntoKey && tAssuntoKey.includes(targetKey))
+        ) {
+          if (!bestMatch || Number(numTicket) > Number(cleanVal(bestMatch.numero))) {
+            bestMatch = t;
+          }
+        }
+      }
+      return bestMatch;
+    }
+
+    function getCompradorHtml(compradorName, pedidoId) {
+      const nomeExibido = escapeHtmlText(compradorName || '-');
+      const ticket = findOctadeskTicketByPedido(pedidoId);
+      if (!ticket || !cleanVal(ticket.numero)) {
+        return `<strong>${nomeExibido}</strong>`;
+      }
+      const numTicket = cleanVal(ticket.numero);
+      const grupoInfo = ticket.grupo ? ` (${ticket.grupo})` : '';
+      const tooltip = `Abrir ticket #${numTicket} no OctaDesk${grupoInfo}`;
+      return `<a href="https://app.octadesk.com/ticket/edit/${encodeURIComponent(numTicket)}" target="_blank" rel="noopener noreferrer" class="comprador-ticket-link" title="${escapeHtmlAttr(tooltip)}">
+        <span class="octa-squid-badge" aria-hidden="true">🦑</span>
+        <span>${nomeExibido}</span>
+      </a>`;
+    }
+
+    function getPedidoLinkHtml(pedidoId, mpCanonical) {
+      if (!pedidoId) return '<span>-</span>';
+      const safePed = escapeHtmlText(pedidoId);
+      const encodedPed = encodeURIComponent(pedidoId);
+
+      if (mpCanonical === 'MERCADO LIVRE') {
+        const url = `https://vendedores.mercadolivre.com.br/vendas/${encodedPed}/detalhe`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} no Mercado Livre">
+          <img src="${ML_LOGO_URL}" class="ml-logo-img" alt="ML">
+          <span>${safePed}</span>
+        </a>`;
+      }
+      if (mpCanonical === 'AMAZON') {
+        const url = `https://sellercentral.amazon.com/orders-v3/order/${encodedPed}`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="order-link-box" title="Abrir pedido ${escapeHtmlAttr(pedidoId)} na Amazon">
+          <img src="${AMAZON_LOGO_URL}" class="amazon-logo-img" alt="Amazon">
+          <span>${safePed}</span>
+        </a>`;
+      }
+      if (mpCanonical === 'VIA') {
+        return `<span class="order-link-box" title="Pedido VIA (Casas Bahia): ${escapeHtmlAttr(pedidoId)}">
+          <img src="${VIA_LOGO_URL}" class="mp-logo-img" alt="VIA">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      if (mpCanonical === 'SHOPEE') {
+        return `<span class="order-link-box" title="Pedido Shopee: ${escapeHtmlAttr(pedidoId)}">
+          <img src="${SHOPEE_LOGO_URL}" class="mp-logo-img" alt="Shopee">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      if (mpCanonical === 'MAGAZINE LUIZA') {
+        return `<span class="order-link-box" title="Pedido Magazine Luiza: ${escapeHtmlAttr(pedidoId)}">
+          <img src="${MAGALU_LOGO_URL}" class="mp-logo-img" alt="Magazine Luiza">
+          <span>${safePed}</span>
+        </span>`;
+      }
+      return `<span class="order-link-box"><span>${safePed}</span></span>`;
+    }
+
+    function getRastreioLinkUrl(transportadora) {
+      const transpNorm = normalizeText(transportadora);
+      if (!transpNorm) return '';
+
+      if (transpNorm.includes('ALFA')) return 'https://areadocliente.alfatransportes.com.br/';
+      if (transpNorm.includes('TRILOG')) return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('TOTAL')) return 'https://totalconecta.totalexpress.com.br/';
+      if (transpNorm.includes('BRASIL WEB')) return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('MMA')) return 'https://ssw.inf.br/2/rastreamento';
+      if (transpNorm.includes('TECMAR')) return 'https://smonet.tecmartransportes.com.br/smonet/#/notas-fiscais';
+      if (transpNorm.includes('ATUAL')) return 'https://cliente.atualcargas.com.br/inicio';
+      if (transpNorm.includes('RIO EXPRESS')) return 'https://ssw.inf.br/2/rastreamento';
+      return '';
+    }
+
+    function copyTextToClipboard(text, btnElem) {
+      if (!text || text === '-') return;
+      const markCopied = () => {
+        if (!btnElem) return;
+        const origHtml = btnElem.innerHTML;
+        btnElem.classList.add('copied');
+        btnElem.innerHTML = '✓ Copiado';
+        setTimeout(() => {
+          btnElem.classList.remove('copied');
+          btnElem.innerHTML = origHtml;
+        }, 1400);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+          fallbackCopyText(text);
+          markCopied();
+        });
+      } else {
+        fallbackCopyText(text);
+        markCopied();
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function toggleMaisInfoRow(rowDomId, btnElem) {
+      const row = document.getElementById(rowDomId);
+      if (!row) return;
+      const isOpen = row.classList.toggle('open');
+      if (btnElem) {
+        btnElem.classList.toggle('open', isOpen);
+        btnElem.title = isOpen ? 'Ocultar mais informações' : 'Mais informações';
+      }
+    }
+
+    function buildCdMaisInfoExpandRowHtml(rowDomId, item) {
+      const info = getDetalhesPedidoInfo(item.pedido, item.nf, item.marketplace);
+
+      const vBtnHtml = info.id
+        ? `<a href="https://erp.olist.com/vendas#edit/${encodeURIComponent(info.id)}" target="_blank" rel="noopener noreferrer" class="olist-shortcut-btn olist-shortcut-v" title="Abrir venda #${escapeHtmlAttr(info.id)} no Olist ERP">V</a>`
+        : `<span class="olist-shortcut-btn olist-shortcut-disabled" title="ID da venda não encontrado na planilha Detalhes">V</span>`;
+
+      const nfBtnHtml = info.idnotafiscal
+        ? `<a href="https://erp.olist.com/notas_fiscais#edit/${encodeURIComponent(info.idnotafiscal)}" target="_blank" rel="noopener noreferrer" class="olist-shortcut-btn olist-shortcut-nf" title="Abrir Nota Fiscal #${escapeHtmlAttr(info.idnotafiscal)} no Olist ERP">NF</a>`
+        : `<span class="olist-shortcut-btn olist-shortcut-disabled" title="ID da Nota Fiscal não encontrado na planilha Detalhes">NF</span>`;
+
+      const dataStatusFmt = item.data_status ? escapeHtmlText(item.data_status) : 'Não informado';
+      const detalhesTxt = item.detalhes ? escapeHtmlText(item.detalhes) : 'Sem detalhes informados';
+
+      return `<tr id="${escapeHtmlAttr(rowDomId)}" class="details-expand-row">
+        <td colspan="5">
+          <div class="details-expand-box">
+            ${vBtnHtml}
+            ${nfBtnHtml}
+            <div class="details-info-item">
+              <span class="details-info-label">Data do Status:</span>
+              <strong>${dataStatusFmt}</strong>
+            </div>
+            <div class="details-info-item" style="flex: 1; min-width: 240px;">
+              <span class="details-info-label">Detalhes:</span>
+              <span>${detalhesTxt}</span>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+
+    function switchTabCdMp(mpCanonical, btn) {
+      activeCdMpTab = mpCanonical;
+      document.querySelectorAll('#cd-mp-tabs .tab-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      populateCdDynamicFilters();
+      renderCancelamentosDevolucoesTable();
+    }
+
+    function switchSubTabCdStatus(statusKey, btn) {
+      activeCdStatusTab = statusKey;
+      document.querySelectorAll('#cd-status-tabs .sub-tab-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      populateCdDynamicFilters();
+      renderCancelamentosDevolucoesTable();
+    }
+
+    function populateCdDynamicFilters() {
+      const sitSelect = document.getElementById('filter-situacao-tiny-cd');
+      const transpSelect = document.getElementById('filter-transp-cd');
+      if (!sitSelect || !transpSelect) return;
+
+      const prevSit = sitSelect.value;
+      const prevTransp = transpSelect.value;
+
+      let baseList = [...rawDataCancelamentosDevolucoes];
+      if (activeCdMpTab !== 'TODOS') {
+        baseList = baseList.filter(i => i.marketplace === activeCdMpTab);
+      }
+      if (activeCdStatusTab !== 'TODOS') {
+        baseList = baseList.filter(i => i.status_tipo === activeCdStatusTab);
+      }
+
+      const sitSet = new Set();
+      const transpSet = new Set();
+
+      baseList.forEach(item => {
+        if (item.situacao_tiny) sitSet.add(item.situacao_tiny);
+        if (item.transportadora) transpSet.add(item.transportadora);
+      });
+
+      sitSelect.innerHTML = '<option value="TODAS">Todas as Situações Tiny</option>';
+      Array.from(sitSet).sort().forEach(s => {
+        sitSelect.innerHTML += `<option value="${escapeHtmlAttr(s)}">${escapeHtmlText(s)}</option>`;
+      });
+      sitSelect.value = Array.from(sitSet).includes(prevSit) ? prevSit : 'TODAS';
+
+      transpSelect.innerHTML = '<option value="TODAS">Todas as Transportadoras</option>';
+      Array.from(transpSet).sort().forEach(t => {
+        transpSelect.innerHTML += `<option value="${escapeHtmlAttr(t)}">${escapeHtmlText(t)}</option>`;
+      });
+      transpSelect.value = Array.from(transpSet).includes(prevTransp) ? prevTransp : 'TODAS';
+    }
+
+    function atualizarContadoresCancelamentosDevolucoes() {
+      const all = rawDataCancelamentosDevolucoes || [];
+      const totalCancelados = all.filter(i => i.status_tipo === 'CANCELADO').length;
+      const totalDevolucoes = all.filter(i => i.status_tipo === 'DEVOLUCAO').length;
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      };
+
+      setTxt('cd-total-geral', all.length);
+      setTxt('cd-total-cancelados', totalCancelados);
+      setTxt('cd-total-devolucoes', totalDevolucoes);
+
+      const countsMp = { ml: 0, amz: 0, shopee: 0, magalu: 0, via: 0 };
+      all.forEach(item => {
+        if (item.marketplace === 'MERCADO LIVRE') countsMp.ml++;
+        else if (item.marketplace === 'AMAZON') countsMp.amz++;
+        else if (item.marketplace === 'SHOPEE') countsMp.shopee++;
+        else if (item.marketplace === 'MAGAZINE LUIZA') countsMp.magalu++;
+        else if (item.marketplace === 'VIA') countsMp.via++;
+      });
+
+      setTxt('count-tab-cd-todos', all.length);
+      setTxt('count-tab-cd-ml', countsMp.ml);
+      setTxt('count-tab-cd-amz', countsMp.amz);
+      setTxt('count-tab-cd-shopee', countsMp.shopee);
+      setTxt('count-tab-cd-magalu', countsMp.magalu);
+      setTxt('count-tab-cd-via', countsMp.via);
+
+      const mpFiltered = activeCdMpTab === 'TODOS'
+        ? all
+        : all.filter(i => i.marketplace === activeCdMpTab);
+
+      const mpLabels = {
+        'TODOS': 'Total (Todos os Canais)',
+        'MERCADO LIVRE': 'Total (Mercado Livre)',
+        'AMAZON': 'Total (Amazon)',
+        'SHOPEE': 'Total (Shopee)',
+        'MAGAZINE LUIZA': 'Total (Magazine Luiza)',
+        'VIA': 'Total (VIA)'
+      };
+
+      setTxt('cd-mp-card-label', mpLabels[activeCdMpTab] || 'Total Selecionado');
+      setTxt('cd-total-aba', mpFiltered.length);
+
+      setTxt('count-subtab-cd-todos', mpFiltered.length);
+      setTxt('count-subtab-cd-cancelado', mpFiltered.filter(i => i.status_tipo === 'CANCELADO').length);
+      setTxt('count-subtab-cd-devolucao', mpFiltered.filter(i => i.status_tipo === 'DEVOLUCAO').length);
+    }
+
+    function renderCancelamentosDevolucoesTable() {
+      const tbody = document.querySelector('#tabela-cancelamentos-devolucoes tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      atualizarContadoresCancelamentosDevolucoes();
+
+      const query = normalizeText(document.getElementById('search-cd')?.value || '');
+      const sitTinyFilter = document.getElementById('filter-situacao-tiny-cd')?.value || 'TODAS';
+      const transpFilter = document.getElementById('filter-transp-cd')?.value || 'TODAS';
+
+      let filtered = [...rawDataCancelamentosDevolucoes];
+
+      if (activeCdMpTab !== 'TODOS') {
+        filtered = filtered.filter(i => i.marketplace === activeCdMpTab);
+      }
+      if (activeCdStatusTab !== 'TODOS') {
+        filtered = filtered.filter(i => i.status_tipo === activeCdStatusTab);
+      }
+      if (sitTinyFilter !== 'TODAS') {
+        filtered = filtered.filter(i => (i.situacao_tiny || '') === sitTinyFilter);
+      }
+      if (transpFilter !== 'TODAS') {
+        filtered = filtered.filter(i => (i.transportadora || '') === transpFilter);
+      }
+
+      if (query) {
+        filtered = filtered.filter(item => {
+          const allText = [
+            item.pedido,
+            item.comprador,
+            item.nf,
+            item.transportadora,
+            item.situacao_tiny,
+            item.status_raw,
+            item.detalhes,
+            item.data_status
+          ].join(' ');
+          return normalizeText(allText).includes(query);
+        });
+      }
+
+      filtered.sort((a, b) => {
+        const tA = parseDateToTimestamp(a.data_status);
+        const tB = parseDateToTimestamp(b.data_status);
+        if (tA === null && tB === null) return 0;
+        if (tA === null) return 1;
+        if (tB === null) return -1;
+        return tB - tA;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8;">Nenhum pedido cancelado ou em devolução encontrado para os filtros selecionados.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((item, idx) => {
+        const pedidoId = cleanVal(item.pedido);
+        const nfVal = cleanVal(item.nf);
+        const safeNfAttr = escapeHtmlAttr(nfVal);
+        const detailsRowId = `cd-details-${idx}`;
+
+        const maisInfoBtnHtml = `<button type="button" class="btn-mais-info-toggle" title="Mais informações" onclick="toggleMaisInfoRow('${detailsRowId}', this)"><span class="arrow-icon">▼</span></button>`;
+
+        const statusBadgeHtml = item.status_tipo === 'CANCELADO'
+          ? `<span class="status-pill-cancelado">Cancelado</span>`
+          : `<span class="status-pill-devolucao">Devolução</span>`;
+
+        const pedidoCellHtml = `<div style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px;">
+          ${getPedidoLinkHtml(pedidoId, item.marketplace)}
+          ${maisInfoBtnHtml}
+          ${statusBadgeHtml}
+        </div>`;
+
+        const compradorCellHtml = getCompradorHtml(item.comprador, pedidoId);
+
+        const nfCellHtml = nfVal
+          ? `<button type="button" class="badge-count nf-copy-badge" onclick="copyTextToClipboard('${safeNfAttr}', this)" title="Clique para copiar a NF ${safeNfAttr}">📋 ${escapeHtmlText(nfVal)}</button>`
+          : '<span class="no-comments">-</span>';
+
+        const transpDisplay = item.transportadora || '-';
+        const rastreioUrl = getRastreioLinkUrl(item.transportadora);
+        const transpCellHtml = rastreioUrl
+          ? `<a href="${rastreioUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir rastreamento na ${escapeHtmlAttr(transpDisplay)} (NF: ${safeNfAttr})">${escapeHtmlText(transpDisplay)} ↗</a>`
+          : `<span>${escapeHtmlText(transpDisplay)}</span>`;
+
+        const situacaoTinyCellHtml = item.situacao_tiny
+          ? `<span class="situacao-tiny-pill">${escapeHtmlText(item.situacao_tiny)}</span>`
+          : '<span class="no-comments">-</span>';
+
+        tbody.innerHTML += `<tr>
+          <td>${pedidoCellHtml}</td>
+          <td>${compradorCellHtml}</td>
+          <td>${nfCellHtml}</td>
+          <td>${transpCellHtml}</td>
+          <td>${situacaoTinyCellHtml}</td>
+        </tr>
+        ${buildCdMaisInfoExpandRowHtml(detailsRowId, item)}`;
+      });
+    }
+
+    async function initCancelamentosDevolucoes() {
+      const tbody = document.querySelector('#tabela-cancelamentos-devolucoes tbody');
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Carregando registros de Cancelamentos e Devoluções...</td></tr>';
+      }
+
+      const bust = '&t=' + new Date().getTime();
+      const fetchTextSafe = (url) =>
+        fetch(url + bust, { cache: 'no-store' })
+          .then(r => (r.ok ? r.text() : null))
+          .catch(() => null);
+
+      const [notionTratsTxt, octaTxt] = await Promise.all([
+        fetchTextSafe(SHEET_CSV_URLS.NOTION_TRATS),
+        fetchTextSafe(SHEET_CSV_URLS.OCTADESK),
+        fetchDetalhesPlanilha()
+      ]);
+
+      rawDataCancelamentosDevolucoes = notionTratsTxt
+        ? parseCancelamentosDevolucoesCsv(notionTratsTxt)
+        : [];
+      rawDataOctadeskTodosTickets = octaTxt
+        ? parseOctadeskCsvLive(octaTxt)
+        : [];
+
+      populateCdDynamicFilters();
+      renderCancelamentosDevolucoesTable();
+    }
+
+    initCancelamentosDevolucoes();
+  </script>
+</body>
+</html>
