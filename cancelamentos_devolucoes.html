@@ -432,6 +432,7 @@
     let rawDataOctadeskTodosTickets = [];
     let detalhesByPedidoMap = {};
     let detalhesByNfMap = {};
+    let statusTinyByPedidoMap = {};
 
     let activeCdMpTab = 'TODOS';
     let activeCdStatusTab = 'TODOS';
@@ -762,6 +763,47 @@
       });
     }
 
+    function buildStatusTinyIndex(statusObj) {
+      statusTinyByPedidoMap = {};
+      if (!statusObj || typeof statusObj !== 'object') return;
+
+      Object.keys(statusObj).forEach(rawKey => {
+        const sitVal = cleanVal(statusObj[rawKey]);
+        if (!sitVal) return;
+        const normKey = normalizePedidoLookupKey(rawKey);
+        const normKeyNoLu = normalizePedidoLookupKey(String(rawKey).replace(/^LU-/i, ''));
+        if (normKey) statusTinyByPedidoMap[normKey] = sitVal;
+        if (normKeyNoLu && !statusTinyByPedidoMap[normKeyNoLu]) {
+          statusTinyByPedidoMap[normKeyNoLu] = sitVal;
+        }
+      });
+    }
+
+    function getSituacaoTinyFromStatusSheet(item) {
+      const pedidoId = cleanVal(item && item.pedido);
+      const mpCanonical = item ? item.marketplace : '';
+
+      const keyMp = normalizePedidoForDetalhes(pedidoId, mpCanonical);
+      const keyRaw = normalizePedidoLookupKey(pedidoId);
+      const keyNoLu = normalizePedidoLookupKey(pedidoId.replace(/^LU-/i, ''));
+
+      let viaSemUltimos2 = '';
+      if (pedidoId && (normalizeText(mpCanonical) === 'VIA' || normalizeText(mpCanonical).includes('CASAS BAHIA'))) {
+        const rawClean = normalizePedidoLookupKey(pedidoId);
+        if (rawClean.length > 2) {
+          viaSemUltimos2 = rawClean.slice(0, -2);
+        }
+      }
+
+      return (
+        (keyMp && statusTinyByPedidoMap[keyMp]) ||
+        (keyRaw && statusTinyByPedidoMap[keyRaw]) ||
+        (keyNoLu && statusTinyByPedidoMap[keyNoLu]) ||
+        (viaSemUltimos2 && statusTinyByPedidoMap[viaSemUltimos2]) ||
+        ''
+      );
+    }
+
     async function fetchDetalhesPlanilha() {
       const urlsToTry = [];
       if (DETALHES_SCRIPT_URL && !DETALHES_SCRIPT_URL.includes('COLE_AQUI')) {
@@ -785,6 +827,9 @@
             : (Array.isArray(json.detalhes) ? json.detalhes : (Array.isArray(json.data) ? json.data : null));
           if (lista) {
             buildDetalhesIndexes(lista);
+            if (json && json.status_tiny) {
+              buildStatusTinyIndex(json.status_tiny);
+            }
             return true;
           }
         } catch (err) {
@@ -1011,7 +1056,8 @@
       const transpSet = new Set();
 
       baseList.forEach(item => {
-        if (item.situacao_tiny) sitSet.add(item.situacao_tiny);
+        const sitTiny = getSituacaoTinyFromStatusSheet(item);
+        if (sitTiny) sitSet.add(sitTiny);
         if (item.transportadora) transpSet.add(item.transportadora);
       });
 
@@ -1099,7 +1145,7 @@
         filtered = filtered.filter(i => i.status_tipo === activeCdStatusTab);
       }
       if (sitTinyFilter !== 'TODAS') {
-        filtered = filtered.filter(i => (i.situacao_tiny || '') === sitTinyFilter);
+        filtered = filtered.filter(i => getSituacaoTinyFromStatusSheet(i) === sitTinyFilter);
       }
       if (transpFilter !== 'TODAS') {
         filtered = filtered.filter(i => (i.transportadora || '') === transpFilter);
@@ -1112,6 +1158,7 @@
             item.comprador,
             item.nf,
             item.transportadora,
+            getSituacaoTinyFromStatusSheet(item),
             item.situacao_tiny,
             item.status_raw,
             item.detalhes,
@@ -1165,8 +1212,9 @@
           ? `<a href="${rastreioUrl}" target="_blank" rel="noopener noreferrer" class="transp-external-link" title="Abrir rastreamento na ${escapeHtmlAttr(transpDisplay)} (NF: ${safeNfAttr})">${escapeHtmlText(transpDisplay)} ↗</a>`
           : `<span>${escapeHtmlText(transpDisplay)}</span>`;
 
-        const situacaoTinyCellHtml = item.situacao_tiny
-          ? `<span class="situacao-tiny-pill">${escapeHtmlText(item.situacao_tiny)}</span>`
+        const situacaoTinyResolvida = getSituacaoTinyFromStatusSheet(item);
+        const situacaoTinyCellHtml = situacaoTinyResolvida
+          ? `<span class="situacao-tiny-pill">${escapeHtmlText(situacaoTinyResolvida)}</span>`
           : '<span class="no-comments">-</span>';
 
         tbody.innerHTML += `<tr>
