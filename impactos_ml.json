@@ -21476,6 +21476,40 @@
       "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
+    },
+    {
+      "pedido": "2000019812633162",
+      "comprador": "Rosiane da Silva",
+      "transportadora": "Atual Cargas",
+      "nf": "221243",
+      "descricao": "ENTREGA PREJUDICADA PELO HORARIO EM 11/12/26 18:33H",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "2000019843613684",
+      "comprador": "Aline Regina Zanetti da Silva",
+      "transportadora": "Alfa Transportes",
+      "nf": "222359",
+      "descricao": "A TRANSP PRECISA DE MAIS INFO PARA CONTINUAR COM A ENTREGA",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
     }
   ],
   "notion_trats_atrasos": []
