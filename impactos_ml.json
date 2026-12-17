@@ -1049,6 +1049,41 @@
         "taxa_resposta_shopee": "98,58%",
         "nota_shopee": "4,88%"
       }
+    },
+    {
+      "data": "17/12/2026",
+      "valores": {
+        "reclamacoes_ml": 1.2,
+        "mediacoes_ml": 0.38,
+        "vendas_canceladas_ml": 0.23,
+        "envios_incorretos_ml": 0.59,
+        "pedidos_problema_amz": 0.85,
+        "problemas_envios_amz": 0.39,
+        "agilidade_magalu": 98.0,
+        "cancelamentos_magalu": 4.7,
+        "avaliacao_magalu": 3.7,
+        "reclamacoes_via": 7.4,
+        "cancelamentos_via": 3.7,
+        "nao_cumprimento_shopee": 1.03,
+        "taxa_resposta_shopee": 98.61,
+        "nota_shopee": 4.88
+      },
+      "raw": {
+        "reclamacoes_ml": "1,20%",
+        "mediacoes_ml": "0,38%",
+        "vendas_canceladas_ml": "0,23%",
+        "envios_incorretos_ml": "0,59%",
+        "pedidos_problema_amz": "0,85%",
+        "problemas_envios_amz": "0,39%",
+        "agilidade_magalu": "98,00%",
+        "cancelamentos_magalu": "4,70%",
+        "avaliacao_magalu": "3,7",
+        "reclamacoes_via": "7,40%",
+        "cancelamentos_via": "3,70%",
+        "nao_cumprimento_shopee": "1,03%",
+        "taxa_resposta_shopee": "98,61%",
+        "nota_shopee": "4,88%"
+      }
     }
   ],
   "ml": [
@@ -5634,19 +5669,19 @@
     },
     {
       "pedido": "702-7122647-4881017",
-      "data_solicitacao": "10/12/2026",
+      "data_solicitacao": "16/12/2026",
       "data_reivindicacao": "10/12/2026",
       "sku": "TI1562",
       "marca": "MUELLER",
       "produto": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
       "motivo": "O Pacote Não Chegou",
       "transportadora": "Brasil Web",
-      "impacto": "Impacto Removido",
+      "impacto": "Concedido",
       "valor": "Com o Comprador",
       "reembolso": "R$ 1.463,00",
       "comentario": "Gostaria de Saber o Porquê do Atraso da Mercadoria",
       "is_valido": true,
-      "is_afetando": false
+      "is_afetando": true
     },
     {
       "pedido": "701-9577427-9165065",
@@ -5698,19 +5733,19 @@
     },
     {
       "pedido": "701-8422745-9193044",
-      "data_solicitacao": "15/12/2026",
+      "data_solicitacao": "16/12/2026",
       "data_reivindicacao": "08/12/2026",
       "sku": "TI1552",
       "marca": "MUELLER",
       "produto": "Tanquinho de Lavar Roupa Mueller Big 20,1kg Sistema de Drenagem-127v",
       "motivo": "O Pacote Não Chegou",
       "transportadora": "Trilog",
-      "impacto": "Impacto Removido",
+      "impacto": "Em Análise",
       "valor": "Com o Comprador",
       "reembolso": "R$ 778,19",
       "comentario": "Gostaria de Saber se o Produto Está Perto de Ser Entregue",
       "is_valido": true,
-      "is_afetando": false
+      "is_afetando": true
     },
     {
       "pedido": "702-5852585-1638661",
@@ -5805,6 +5840,22 @@
       "valor": "Com o Comprador",
       "reembolso": "R$ 1.359,15",
       "comentario": "Está Faltando o Pacote Inteiro ou Recebi o Pacote Vazio",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "701-4423840-9160216",
+      "data_solicitacao": "17/12/2026",
+      "data_reivindicacao": "17/12/2026",
+      "sku": "SS002",
+      "marca": "SSOUND",
+      "produto": "Mini System SS-002 SSOUND 330W CD/MP3 Bluetooth Radio - Bivolt",
+      "motivo": "Produto Danificado ou Defeituoso",
+      "transportadora": "Total Frenet",
+      "impacto": "Concedido",
+      "valor": "Com o Comprador",
+      "reembolso": "R$ 1.063,71",
+      "comentario": "Produto Não Funciona, Vendedor Não Atende Telefone nem Responde Mensagens",
       "is_valido": true,
       "is_afetando": true
     }
@@ -10898,9 +10949,283 @@
       "comentario": "Amassado na Tampa do Fogão",
       "is_valido": true,
       "is_afetando": true
+    },
+    {
+      "pedido": "528185637",
+      "protocolo": "261216-007082",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Reclamação sobre atraso",
+      "transportadora": "Rio Express Cargas",
+      "sku": "TI1529",
+      "marca": "MUELLER",
+      "produto": "Maquina De Lavar Mueller Energy Ciclo Rapido 8kg Branco-127v 127v Branco",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "524013084",
+      "protocolo": "261216-006409",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Volume duplicado",
+      "transportadora": "Trilog",
+      "sku": "TI1609",
+      "marca": "ITATIAIA",
+      "produto": "Fogao a Gas Itatiaia Electra Glass Plus 4 Bocas Mesa de Vidro - Bivolt",
+      "comentario": "Produto Avariado",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "528216755",
+      "protocolo": "261216-004350",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Reclamação sobre atraso",
+      "transportadora": "Rio Express Cargas",
+      "sku": "TI1571",
+      "marca": "MUELLER",
+      "produto": "Fogao a Gas Mueller MFI5BC 5 Bocas Preto Fosco Mesa Esmaltado - Bivolt",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "528222725",
+      "protocolo": "261216-003510",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Reclamação sobre atraso",
+      "transportadora": "Rio Express Cargas",
+      "sku": "TI287",
+      "marca": "OUTROS",
+      "produto": "Microfone Com Fio Knup KP-M0011, Cabo 3 Metros *",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "528113294",
+      "protocolo": "261216-001988",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Ocorrência entregador",
+      "transportadora": "Rio Express Cargas",
+      "sku": "TI1514",
+      "marca": "MUELLER",
+      "produto": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox com Timer-Bivolt",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "527631716",
+      "protocolo": "261216-001352",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Reclamação sobre atraso",
+      "transportadora": "Alfa Transportes",
+      "sku": "TI1607",
+      "marca": "DAKO",
+      "produto": "Fogao a Gas Dako Supreme Glass 5 Bocas Titanium Timer Digital-Bivolt",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "527677820",
+      "protocolo": "261215-008801",
+      "data": "16/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Não Se Aplica",
+      "motivo": "Ocorrência entregador",
+      "transportadora": "Total Frenet",
+      "sku": "TI1695",
+      "marca": "PULSE",
+      "produto": "Caixa de Som Torre Pulse SP518 Double 10 TWS Bluetooth-2000W",
+      "comentario": "Atraso Na Entrega",
+      "is_valido": true,
+      "is_afetando": true
+    },
+    {
+      "pedido": "527957307",
+      "protocolo": "261209-005103",
+      "data": "09/12/2026",
+      "tempo_impacto": "Válido",
+      "status_impacto": "Criar",
+      "motivo": "Desconhece entrega",
+      "transportadora": "Rio Express Cargas",
+      "sku": "TI1789",
+      "marca": "MIDEA",
+      "produto": "Cooktop de Inducao Midea 1 Boca Portatil Painel Digital Preto - 220v",
+      "comentario": "Protocolo Aberto pela Sanbox para Comunicação sobre um Pedido de Cancelamento\nComprador solicitou Cancelamento pois Cadastrou Endereço de Entrega Errado",
+      "is_valido": true,
+      "is_afetando": true
     }
   ],
   "octadesk_devolucao": [
+    {
+      "numero": "99918986",
+      "pedido": "702-8278135-2962654",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-8278135-2962654 João Antônio Polli",
+      "titulo": "2962654 João Antônio Polli",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "228427"
+    },
+    {
+      "numero": "99918983",
+      "pedido": "2000019729133410",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "assunto_completo": "2000019729133410 | Pamela Gabriele da Silva Pargas",
+      "titulo": "Pamela Gabriele da Silva Pargas",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "2196685"
+    },
+    {
+      "numero": "99918982",
+      "pedido": "261129K59N1W61",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261129K59N1W61 - Ana Maria de Marins Rocha de Souza",
+      "titulo": "Ana Maria de Marins Rocha de Souza",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "222626"
+    },
+    {
+      "numero": "99918981",
+      "pedido": "701-4423840-9160216",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4423840-9160216-  Clevison de Olivia Rodrigues - A-Z",
+      "titulo": "Z",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Total Express",
+      "rastreio": "4822234725"
+    },
+    {
+      "numero": "99918980",
+      "pedido": "261209E19SG3KR",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261209E19SG3KR - Keila Peira dos Santos",
+      "titulo": "Keila Peira dos Santos",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "225903"
+    },
+    {
+      "numero": "99918979",
+      "pedido": "701-4406888-8972207",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4406888-8972207-Regina Célia Cabral Fernandes- Recusa",
+      "titulo": "Recusa",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "MMA",
+      "rastreio": "0"
+    },
+    {
+      "numero": "99918977",
+      "pedido": "5428",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Loja Sanbox",
+      "marketplace": "OUTROS",
+      "assunto_completo": "5428 - Evandro Ramos",
+      "titulo": "Evandro Ramos",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Correios",
+      "rastreio": "4822186173"
+    },
+    {
+      "numero": "99918976",
+      "pedido": "261129HQ9JAPXF",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261129HQ9JAPXF - Anderson Gomes Ulbano",
+      "titulo": "Anderson Gomes Ulbano",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Alfa Transportes",
+      "rastreio": "228414"
+    },
+    {
+      "numero": "99918975",
+      "pedido": "261208CPJGTXA8",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "assunto_completo": "261208CPJGTXA8 - Ciclea Mendes",
+      "titulo": "Ciclea Mendes",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "225860"
+    },
+    {
+      "numero": "99918974",
+      "pedido": "702-0237405-4821873",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-0237405-4821873-Eloiza Helena Del Freo Sousa- Arrependimento",
+      "titulo": "Arrependimento",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "228408"
+    },
+    {
+      "numero": "99918973",
+      "pedido": "702-4422879-2359432",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-4422879-2359432- Ruthe Genethe Coutinho Monteiro",
+      "titulo": "Ruthe Genethe Coutinho Monteiro",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "0"
+    },
     {
       "numero": "99918971",
       "pedido": "701-9635135-2633027",
@@ -10984,20 +11309,6 @@
       "data_solicitacao": "14/12/2026",
       "transportadora": "Trilog",
       "rastreio": "214433"
-    },
-    {
-      "numero": "99918960",
-      "pedido": "702-7699321-8190602",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-7699321-8190602 Joiciane Camila",
-      "titulo": "8190602 Joiciane Camila",
-      "data_criacao": "16/12/2026",
-      "ultima_atualizacao": "16/12/2026",
-      "data_solicitacao": "16/12/2026",
-      "transportadora": "Alfa Transportes",
-      "rastreio": "228246"
     },
     {
       "numero": "99918958",
@@ -11826,20 +12137,6 @@
       "rastreio": "0"
     },
     {
-      "numero": "99918875",
-      "pedido": "528474971",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Casas Bahia/Via Varejo",
-      "marketplace": "VIA",
-      "assunto_completo": "528474971 - Jennifer Barbosa Do Nascimento",
-      "titulo": "Jennifer Barbosa Do Nascimento",
-      "data_criacao": "11/12/2026",
-      "ultima_atualizacao": "15/12/2026",
-      "data_solicitacao": "11/12/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "225667"
-    },
-    {
       "numero": "99918869",
       "pedido": "701-8033692-7670654",
       "grupo": "Solicitação de Devolução",
@@ -11952,20 +12249,6 @@
       "rastreio": "224734"
     },
     {
-      "numero": "99918848",
-      "pedido": "702-5290346-7985015",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "assunto_completo": "702-5290346-7985015 - orogerinho",
-      "titulo": "orogerinho",
-      "data_criacao": "09/12/2026",
-      "ultima_atualizacao": "14/12/2026",
-      "data_solicitacao": "09/12/2026",
-      "transportadora": "Brasil Web",
-      "rastreio": "225977"
-    },
-    {
       "numero": "99918847",
       "pedido": "702-1643711-7897013",
       "grupo": "Solicitação de Devolução",
@@ -11988,7 +12271,7 @@
       "assunto_completo": "2000019868840646 | Pedro Paulo Gomes da Silva",
       "titulo": "Pedro Paulo Gomes da Silva",
       "data_criacao": "09/12/2026",
-      "ultima_atualizacao": "09/12/2026",
+      "ultima_atualizacao": "17/12/2026",
       "data_solicitacao": "09/12/2026",
       "transportadora": "Brasil Web",
       "rastreio": "225963"
@@ -12738,17 +13021,17 @@
   ],
   "octadesk_sac": [
     {
-      "numero": "99918957",
-      "pedido": "261118JXSTF5RR",
+      "numero": "99918978",
+      "pedido": "261202SA3KAGP8",
       "grupo": "Atendimento SAC",
       "loja_raw": "Shopee",
       "marketplace": "SHOPEE",
-      "assunto_completo": "261118JXSTF5RR - Nubia Cristina de Souza",
-      "titulo": "Nubia Cristina de Souza",
-      "data_criacao": "16/12/2026",
-      "ultima_atualizacao": "16/12/2026",
+      "assunto_completo": "261202SA3KAGP8 - Rhafael Cândido Pontes Siqueira",
+      "titulo": "Rhafael Cândido Pontes Siqueira",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
       "data_solicitacao": "",
-      "transportadora": "Brasil Web",
+      "transportadora": "Total Express",
       "rastreio": ""
     },
     {
@@ -12852,18 +13135,18 @@
   ],
   "octadesk_envio_produto": [
     {
-      "numero": "99918954",
-      "pedido": "701-8886264-9012201",
+      "numero": "99918984",
+      "pedido": "702-6234910-7694626",
       "grupo": "Envio de Produto",
       "loja_raw": "Amazon",
       "marketplace": "AMAZON",
-      "assunto_completo": "701-8886264-9012201-Albano",
-      "titulo": "Albano",
-      "data_criacao": "16/12/2026",
-      "ultima_atualizacao": "16/12/2026",
-      "data_solicitacao": "",
-      "transportadora": "Brasil Web",
-      "rastreio": "0"
+      "assunto_completo": "702-6234910-7694626 - Erik Fernando Machado Rodrigues",
+      "titulo": "Erik Fernando Machado Rodrigues",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Rio Express",
+      "rastreio": "228428"
     },
     {
       "numero": "99918945",
@@ -13098,10 +13381,10 @@
       "assunto_completo": "701-0862302-7569064 | Ana maria mesquita paiva",
       "titulo": "Ana maria mesquita paiva",
       "data_criacao": "24/11/2026",
-      "ultima_atualizacao": "16/12/2026",
+      "ultima_atualizacao": "17/12/2026",
       "data_solicitacao": "16/12/2026",
       "transportadora": "Rio Express",
-      "rastreio": "228215"
+      "rastreio": "228215 - 228404(troca)"
     },
     {
       "numero": "99918567",
@@ -13133,6 +13416,134 @@
     }
   ],
   "octadesk_todos_tickets": [
+    {
+      "numero": "99918988",
+      "pedido": "2000019759308512",
+      "grupo": "Monitoramento Devolução",
+      "assunto_completo": "2000019759308512 | Ana Carolina Do Prado Araujo",
+      "titulo": "Ana Carolina Do Prado Araujo",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918987",
+      "pedido": "2000019853405032",
+      "grupo": "Entrada Sanbox",
+      "assunto_completo": "2000019853405032 | Fatima Inacia de Souza",
+      "titulo": "Fatima Inacia de Souza",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918986",
+      "pedido": "702-8278135-2962654",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-8278135-2962654 João Antônio Polli",
+      "titulo": "2962654 João Antônio Polli",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918985",
+      "pedido": "2000019976669884",
+      "grupo": "Entrada Sanbox",
+      "assunto_completo": "2000019976669884 |  Reinaldo Dos Santos Martins",
+      "titulo": "Reinaldo Dos Santos Martins",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918984",
+      "pedido": "702-6234910-7694626",
+      "grupo": "Envio de Produto",
+      "assunto_completo": "702-6234910-7694626 - Erik Fernando Machado Rodrigues",
+      "titulo": "Erik Fernando Machado Rodrigues",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918983",
+      "pedido": "2000019729133410",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "2000019729133410 | Pamela Gabriele da Silva Pargas",
+      "titulo": "Pamela Gabriele da Silva Pargas",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918982",
+      "pedido": "261129K59N1W61",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261129K59N1W61 - Ana Maria de Marins Rocha de Souza",
+      "titulo": "Ana Maria de Marins Rocha de Souza",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918981",
+      "pedido": "701-4423840-9160216",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "701-4423840-9160216-  Clevison de Olivia Rodrigues - A-Z",
+      "titulo": "Z",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918980",
+      "pedido": "261209E19SG3KR",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261209E19SG3KR - Keila Peira dos Santos",
+      "titulo": "Keila Peira dos Santos",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918979",
+      "pedido": "701-4406888-8972207",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "701-4406888-8972207-Regina Célia Cabral Fernandes- Recusa",
+      "titulo": "Recusa",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918978",
+      "pedido": "261202SA3KAGP8",
+      "grupo": "Atendimento SAC",
+      "assunto_completo": "261202SA3KAGP8 - Rhafael Cândido Pontes Siqueira",
+      "titulo": "Rhafael Cândido Pontes Siqueira",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918977",
+      "pedido": "5428",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "5428 - Evandro Ramos",
+      "titulo": "Evandro Ramos",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918976",
+      "pedido": "261129HQ9JAPXF",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261129HQ9JAPXF - Anderson Gomes Ulbano",
+      "titulo": "Anderson Gomes Ulbano",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918975",
+      "pedido": "261208CPJGTXA8",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "261208CPJGTXA8 - Ciclea Mendes",
+      "titulo": "Ciclea Mendes",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918974",
+      "pedido": "702-0237405-4821873",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-0237405-4821873-Eloiza Helena Del Freo Sousa- Arrependimento",
+      "titulo": "Arrependimento",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99918973",
+      "pedido": "702-4422879-2359432",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-4422879-2359432- Ruthe Genethe Coutinho Monteiro",
+      "titulo": "Ruthe Genethe Coutinho Monteiro",
+      "data_criacao": "17/12/2026"
+    },
     {
       "numero": "99918972",
       "pedido": "701-2814727-9585012",
@@ -13214,14 +13625,6 @@
       "data_criacao": "16/12/2026"
     },
     {
-      "numero": "99918960",
-      "pedido": "702-7699321-8190602",
-      "grupo": "Solicitação de Devolução",
-      "assunto_completo": "702-7699321-8190602 Joiciane Camila",
-      "titulo": "8190602 Joiciane Camila",
-      "data_criacao": "16/12/2026"
-    },
-    {
       "numero": "99918959",
       "pedido": "261129H4Y7STTJ",
       "grupo": "Financeiro (Estorno)",
@@ -13240,7 +13643,7 @@
     {
       "numero": "99918957",
       "pedido": "261118JXSTF5RR",
-      "grupo": "Atendimento SAC",
+      "grupo": "Reembolso Parcial (Financeiro)",
       "assunto_completo": "261118JXSTF5RR - Nubia Cristina de Souza",
       "titulo": "Nubia Cristina de Souza",
       "data_criacao": "16/12/2026"
@@ -13264,17 +13667,9 @@
     {
       "numero": "99918954",
       "pedido": "701-8886264-9012201",
-      "grupo": "Envio de Produto",
+      "grupo": "Débitos Transportadoras",
       "assunto_completo": "701-8886264-9012201-Albano",
       "titulo": "Albano",
-      "data_criacao": "16/12/2026"
-    },
-    {
-      "numero": "99918953",
-      "pedido": "2000015918964315",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "2000015918964315 | Rui Martinho da Silva",
-      "titulo": "Rui Martinho da Silva",
       "data_criacao": "16/12/2026"
     },
     {
@@ -13880,7 +14275,7 @@
     {
       "numero": "99918875",
       "pedido": "528474971",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "528474971 - Jennifer Barbosa Do Nascimento",
       "titulo": "Jennifer Barbosa Do Nascimento",
       "data_criacao": "11/12/2026"
@@ -14080,7 +14475,7 @@
     {
       "numero": "99918848",
       "pedido": "702-5290346-7985015",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Monitoramento Devolução",
       "assunto_completo": "702-5290346-7985015 - orogerinho",
       "titulo": "orogerinho",
       "data_criacao": "09/12/2026"
@@ -14283,14 +14678,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "702-2071077-8310649-Karen Simoes Monteiro",
       "titulo": "Karen Simoes Monteiro",
-      "data_criacao": "08/12/2026"
-    },
-    {
-      "numero": "99918821",
-      "pedido": "261120QDVDA9HV",
-      "grupo": "Acareação",
-      "assunto_completo": "261120QDVDA9HV - Marilene Amorim Alves",
-      "titulo": "Marilene Amorim Alves",
       "data_criacao": "08/12/2026"
     },
     {
@@ -14774,14 +15161,6 @@
       "data_criacao": "03/12/2026"
     },
     {
-      "numero": "99918741",
-      "pedido": "701-0123703-0074614",
-      "grupo": "Financeiro (Cancelamento indevido)",
-      "assunto_completo": "701-0123703-0074614 - Daiane oliveira",
-      "titulo": "Daiane oliveira",
-      "data_criacao": "03/12/2026"
-    },
-    {
       "numero": "99918739",
       "pedido": "2000019251846078",
       "grupo": "Monitoramento Devolução",
@@ -14958,14 +15337,6 @@
       "data_criacao": "02/12/2026"
     },
     {
-      "numero": "99918709",
-      "pedido": "2000019814406164",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "2000019814406164 | David Willian Machado Paes",
-      "titulo": "David Willian Machado Paes",
-      "data_criacao": "02/12/2026"
-    },
-    {
       "numero": "99918708",
       "pedido": "701-3784912-6246603",
       "grupo": "Atendimento SAC",
@@ -15123,14 +15494,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "LU-1584770110875821 - Quézia da Silva Oliveira",
       "titulo": "Quézia da Silva Oliveira",
-      "data_criacao": "30/11/2026"
-    },
-    {
-      "numero": "99918681",
-      "pedido": "701-1980888-2630645",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-1980888-2630645 - Lais",
-      "titulo": "Lais",
       "data_criacao": "30/11/2026"
     },
     {
@@ -15331,14 +15694,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "702-5850854-5185020 | Eveline Veloso de Araújo",
       "titulo": "Eveline Veloso de Araújo",
-      "data_criacao": "27/11/2026"
-    },
-    {
-      "numero": "99918636",
-      "pedido": "701-4373103-7565049",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-4373103-7565049 | Carmen Amim Fernandez",
-      "titulo": "Carmen Amim Fernandez",
       "data_criacao": "27/11/2026"
     },
     {
@@ -15558,14 +15913,6 @@
       "data_criacao": "25/11/2026"
     },
     {
-      "numero": "99918594",
-      "pedido": "701-3942171-8647405",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-3942171-8647405 - Valeska",
-      "titulo": "Valeska",
-      "data_criacao": "25/11/2026"
-    },
-    {
       "numero": "99918593",
       "pedido": "2000019595395114",
       "grupo": "Monitoramento Devolução",
@@ -15622,35 +15969,11 @@
       "data_criacao": "24/11/2026"
     },
     {
-      "numero": "99918584",
-      "pedido": "26111135V6CYWA",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "26111135V6CYWA - Sarah Pereira",
-      "titulo": "Sarah Pereira",
-      "data_criacao": "24/11/2026"
-    },
-    {
-      "numero": "99918583",
-      "pedido": "701-2024479-3678609",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-2024479-3678609 - NAYARA TEIXEIRA DOS SANTOS",
-      "titulo": "NAYARA TEIXEIRA DOS SANTOS",
-      "data_criacao": "24/11/2026"
-    },
-    {
       "numero": "99918581",
       "pedido": "701-6172683-9131401",
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "701-6172683-9131401 - Miguel Ribeiro dos Santos Filho",
       "titulo": "Miguel Ribeiro dos Santos Filho",
-      "data_criacao": "24/11/2026"
-    },
-    {
-      "numero": "99918579",
-      "pedido": "701-3508634-0601842",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "701-3508634-0601842 - BRUNA",
-      "titulo": "BRUNA",
       "data_criacao": "24/11/2026"
     },
     {
@@ -15790,14 +16113,6 @@
       "data_criacao": "23/11/2026"
     },
     {
-      "numero": "99918550",
-      "pedido": "2611111WSCDYE1",
-      "grupo": "Monitoramento Devolução",
-      "assunto_completo": "2611111WSCDYE1 - Letissandra Orsso Tluszc",
-      "titulo": "Letissandra Orsso Tluszc",
-      "data_criacao": "23/11/2026"
-    },
-    {
       "numero": "99918549",
       "pedido": "LU-1583770110471399",
       "grupo": "Débitos Transportadoras",
@@ -15843,14 +16158,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "52653529701 - Elisa Regina Lírio Pessanha",
       "titulo": "Elisa Regina Lírio Pessanha",
-      "data_criacao": "19/11/2026"
-    },
-    {
-      "numero": "99918532",
-      "pedido": "702-9517310-9433048",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "702-9517310-9433048/Carlos Eduardo de Almeida Santos",
-      "titulo": "9433048/Carlos Eduardo de Almeida Santos",
       "data_criacao": "19/11/2026"
     },
     {
@@ -15918,14 +16225,6 @@
       "data_criacao": "18/11/2026"
     },
     {
-      "numero": "99918513",
-      "pedido": "2000019265741438",
-      "grupo": "Monitoramento Devolução",
-      "assunto_completo": "2000019265741438 | Marcio Alves Do Prado",
-      "titulo": "Marcio Alves Do Prado",
-      "data_criacao": "18/11/2026"
-    },
-    {
       "numero": "99918511",
       "pedido": "701-7201893-7765066",
       "grupo": "Monitoramento Devolução",
@@ -15982,14 +16281,6 @@
       "data_criacao": "18/11/2026"
     },
     {
-      "numero": "99918501",
-      "pedido": "701-9568103-4881820",
-      "grupo": "Monitoramento Devolução",
-      "assunto_completo": "701-9568103-4881820-Tatyane Stefani",
-      "titulo": "Tatyane Stefani",
-      "data_criacao": "18/11/2026"
-    },
-    {
       "numero": "99918497",
       "pedido": "LU-1584870110956367",
       "grupo": "Monitoramento Devolução",
@@ -16038,14 +16329,6 @@
       "data_criacao": "17/11/2026"
     },
     {
-      "numero": "99918488",
-      "pedido": "2611125DY5BVR0",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "2611125DY5BVR0 - Rosimar Ferreira dos Santos",
-      "titulo": "Rosimar Ferreira dos Santos",
-      "data_criacao": "17/11/2026"
-    },
-    {
       "numero": "99918485",
       "pedido": "702-6094069-5170631",
       "grupo": "Solicitação de Devolução",
@@ -16064,7 +16347,7 @@
     {
       "numero": "99918481",
       "pedido": "LU-1581870109336025",
-      "grupo": "Monitoramento Devolução",
+      "grupo": "Financeiro (Estorno)",
       "assunto_completo": "LU-1581870109336025-Micheli Oenning",
       "titulo": "Micheli Oenning",
       "data_criacao": "16/11/2026"
@@ -16174,14 +16457,6 @@
       "data_criacao": "11/11/2026"
     },
     {
-      "numero": "99918427",
-      "pedido": "261103A3436DAC",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "261103A3436DAC - Ana Carla Florindo da Silva",
-      "titulo": "Ana Carla Florindo da Silva",
-      "data_criacao": "11/11/2026"
-    },
-    {
       "numero": "99918426",
       "pedido": "701-4397768-2206666",
       "grupo": "Débitos Transportadoras",
@@ -16267,14 +16542,6 @@
       "grupo": "Monitoramento Devolução",
       "assunto_completo": "261006VMRXSYN3 - Isabelle Uchôas",
       "titulo": "Isabelle Uchôas",
-      "data_criacao": "06/11/2026"
-    },
-    {
-      "numero": "99918370",
-      "pedido": "2000018703424068",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "2000018703424068 | ALINE M",
-      "titulo": "ALINE M",
       "data_criacao": "06/11/2026"
     },
     {
@@ -16619,14 +16886,6 @@
       "grupo": "Chamados Marketplaces",
       "assunto_completo": "2000018647459598 | Fernando Romanato",
       "titulo": "Fernando Romanato",
-      "data_criacao": "26/10/2026"
-    },
-    {
-      "numero": "99918220",
-      "pedido": "2000018940802794",
-      "grupo": "Financeiro (Estorno)",
-      "assunto_completo": "2000018940802794 | Joiciane Carmo Nascimento",
-      "titulo": "Joiciane Carmo Nascimento",
       "data_criacao": "26/10/2026"
     },
     {
@@ -20369,23 +20628,6 @@
       "id_email": ""
     },
     {
-      "pedido": "2611123UMHX7EN",
-      "comprador": "Vilma Ramona Montania Cabral",
-      "transportadora": "Total",
-      "nf": "216285",
-      "descricao": "API Total: NUMERO INDICADO NAO LOCALIZADO (03/12/2026, Campo Grande/MS)",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "ATENDIDO",
-      "acao": "ATENDIDO",
-      "classificacao_raw": "Contato ou Endereço",
-      "classificacao": "Contato ou Endereço",
-      "marketplace_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "527188094",
       "comprador": "Diana de Jesus Gama Maia Abreu",
       "transportadora": "Tecmar",
@@ -20403,23 +20645,6 @@
       "id_email": ""
     },
     {
-      "pedido": "261109SKDR7X7J",
-      "comprador": "Joseana Soares de Melo",
-      "transportadora": "Tecmar",
-      "nf": "214958",
-      "descricao": "AVARIAL PARCIAL",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "ATENDIDO",
-      "acao": "ATENDIDO",
-      "classificacao_raw": "Outros",
-      "classificacao": "Outros",
-      "marketplace_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "2000019765932936",
       "comprador": "Kamylla Diogenes Xavier",
       "transportadora": "Atual Cargas",
@@ -20431,6 +20656,23 @@
       "acao": "",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "2000019700291168",
+      "comprador": "De Alicea Fatima Moreira",
+      "transportadora": "Rio Express Cargas",
+      "nf": "219142",
+      "descricao": "LOCAL DE ENTREGA NAO LOCALIZADO EM 16/12/26 18:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Contato ou Endereço",
+      "classificacao": "Contato ou Endereço",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE",
       "data_mudanca": "",
@@ -20556,40 +20798,6 @@
       "id_email": ""
     },
     {
-      "pedido": "702-9076378-2778641",
-      "comprador": "Marcos Paulo Lopes Rios",
-      "transportadora": "Brasil Web Standard",
-      "nf": "222178",
-      "descricao": "PRIMEIRA TENTATIVA DE ENTREGA EM 04/12/26 07:57H (OPC 038). 1A TENTATIVA DE ENTREGA OCORREU EM 04/12/26.",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "ATENDIDO",
-      "acao": "ATENDIDO",
-      "classificacao_raw": "Outros",
-      "classificacao": "Outros",
-      "marketplace_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
-      "pedido": "701-0974185-0873807",
-      "comprador": "chiara silvestre de lima",
-      "transportadora": "Brasil Web Standard",
-      "nf": "219352",
-      "descricao": "LOCAL DE ENTREGA NAO LOCALIZADO (SSWMOBILE).",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Contato ou Endereço",
-      "classificacao": "Contato ou Endereço",
-      "marketplace_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "702-8684968-1188259",
       "comprador": "neryuri",
       "transportadora": "Tecmar",
@@ -20620,23 +20828,6 @@
       "classificacao": "Outros",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
-      "pedido": "2000019871290550",
-      "comprador": "Igor Nunes de Souza",
-      "transportadora": "Rio Express Cargas",
-      "nf": "222971",
-      "descricao": "AUSENTE EM 04/12/26 17:37H.",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "ATENDIDO",
-      "acao": "ATENDIDO",
-      "classificacao_raw": "Cliente Ausente",
-      "classificacao": "Cliente Ausente",
-      "marketplace_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
       "data_mudanca": "",
       "id_email": ""
     },
@@ -20760,23 +20951,6 @@
       "id_email": ""
     },
     {
-      "pedido": "2000019768741650",
-      "comprador": "Alecio Romulo de Jesus",
-      "transportadora": "Alfa Transportes",
-      "nf": "220165",
-      "descricao": "CARGA RECUSADA PELO DESTINATARIO (03/12/2026 22:21)",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Recusa do Cliente",
-      "classificacao": "Recusa do Cliente",
-      "marketplace_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "527631716",
       "comprador": "Sabrina Gollub Da Silva",
       "transportadora": "Alfa Transportes",
@@ -20816,23 +20990,6 @@
       "transportadora": "Atual Cargas",
       "nf": "223195",
       "descricao": "SSWBAR - Volume NR 026138423954 (01/01) descarregado sem estar manifestado",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Outros",
-      "classificacao": "Outros",
-      "marketplace_raw": "Amazon",
-      "marketplace": "AMAZON",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
-      "pedido": "702-9178524-5983433",
-      "comprador": "Eliska Sciasci Casarin",
-      "transportadora": "Atual Cargas",
-      "nf": "223113",
-      "descricao": "AUSENTE (SSWMOBILE).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "SAC",
@@ -21039,8 +21196,8 @@
       "descricao": "LOCAL DE ENTREGA NAO LOCALIZADO EM 08/12/26 18:00H (SMS).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Contato ou Endereço",
       "classificacao": "Contato ou Endereço",
       "marketplace_raw": "Amazon",
@@ -21168,23 +21325,6 @@
       "id_email": ""
     },
     {
-      "pedido": "2612042KXRDTY9",
-      "comprador": "Luzimara dos Santos Silva",
-      "transportadora": "Rio Express Cargas",
-      "nf": "224822",
-      "descricao": "",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "",
-      "classificacao": "Outros",
-      "marketplace_raw": "Shopee",
-      "marketplace": "SHOPEE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "2000016257675837",
       "comprador": "BERENICE MARTINS PEREIRA",
       "transportadora": "Atual Cargas",
@@ -21249,6 +21389,57 @@
       "classificacao": "Contato ou Endereço",
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-1044095-2461828",
+      "comprador": "mariana de siqueira",
+      "transportadora": "Rio Express Cargas",
+      "nf": "220781",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-7680659-4052260",
+      "comprador": "Rosimar Marfir Godinho",
+      "transportadora": "Rio Express Cargas",
+      "nf": "219217",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "702-9467725-6833806",
+      "comprador": "JONATAN WILIAM DA SILVA MANOEL",
+      "transportadora": "Rio Express Cargas",
+      "nf": "219215",
+      "descricao": "ENTREGA PREJUDICADA PELO HORARIO EM 16/12/26 18:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
     },
@@ -21396,8 +21587,8 @@
       "descricao": "RESPONSAVEL DE RECEBIMENTO AUSENTE (11/12/2026 11:23)",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Amazon",
@@ -21447,8 +21638,8 @@
       "descricao": "API Total: CLIENTE AUSENTE/ ESTABELECIMENTO FECHADO (11/12/2026, Serra/ES)",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Magalu",
@@ -21532,14 +21723,31 @@
       "descricao": "RESPONSAVEL DE RECEBIMENTO AUSENTE (14/12/2026 12:02)",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "ATENDIDO",
+      "acao": "ATENDIDO",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": "Respondido"
+    },
+    {
+      "pedido": "2000019813352742",
+      "comprador": "Tatianne de Jesus Rodrigues",
+      "transportadora": "Rio Express Cargas",
+      "nf": "221259",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
     },
     {
       "pedido": "701-7024244-3210618",
@@ -21593,15 +21801,15 @@
       "id_email": ""
     },
     {
-      "pedido": "702-5819820-0241844",
-      "comprador": "Janaina Melo",
-      "transportadora": "Brasil Web Standard",
-      "nf": "223117",
-      "descricao": "ENTREGA PREJUDICADA PELO HORARIO EM 11/12/26 18:00H.",
+      "pedido": "701-5441843-7158625",
+      "comprador": "Adriana Costa Amaral",
+      "transportadora": "Rio Express Cargas",
+      "nf": "223534",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
       "marketplace_raw": "Amazon",
@@ -21614,7 +21822,7 @@
       "comprador": "Steffany de Souza Silva",
       "transportadora": "Brasil Web Standard",
       "nf": "225669",
-      "descricao": "LOCAL DE ENTREGA FECHADO/AUSENTE EM 12/12/26 10:00H.",
+      "descricao": "LOCAL DE ENTREGA FECHADO/AUSENTE EM 16/12/26 10:00H.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "SAC",
@@ -21699,7 +21907,7 @@
       "comprador": "Cleuber Rosset",
       "transportadora": "Total",
       "nf": "225557",
-      "descricao": "API Total: DUAS OU MAIS VEZES AUSENTE/FECHADO (16/12/2026, Cascavel/PR)",
+      "descricao": "DUAS OU MAIS VEZES AUSENTE/FECHADO",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "SAC",
@@ -21848,6 +22056,23 @@
       "id_email": "Respondido"
     },
     {
+      "pedido": "701-8916984-4421049",
+      "comprador": "SrGhuz",
+      "transportadora": "Alfa Transportes",
+      "nf": "222150",
+      "descricao": "ENTREGA PREJUDICADA POR HORARIO FALTA DE TEMPO HABIL",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
       "pedido": "2000016304838383",
       "comprador": "Elenir Aparecida Soares Milare",
       "transportadora": "Brasil Web Standard",
@@ -21861,6 +22086,40 @@
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-5778583-9616208",
+      "comprador": "Victoria",
+      "transportadora": "Brasil Web Standard",
+      "nf": "223198",
+      "descricao": "PRIMEIRA TENTATIVA DE ENTREGA EM 16/12/26 22:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "SAC",
+      "acao": "SAC",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": "Respondido"
+    },
+    {
+      "pedido": "702-0501626-6349036",
+      "comprador": "Marcia Tardin",
+      "transportadora": "Rio Express Cargas",
+      "nf": "223515",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
     },
@@ -22297,8 +22556,8 @@
       "descricao": "MOTORISTA FICOU PRESO EM OUTRA ENTREGA. EM 15/12/26 17:00H (OPC 038).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Outros",
       "classificacao": "Outros",
       "marketplace_raw": "Amazon",
@@ -22433,8 +22692,8 @@
       "descricao": "DESTINATARIO AUSENTE/ LOCAL FECHADO.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Mercado Livre",
@@ -22460,25 +22719,8 @@
       "id_email": ""
     },
     {
-      "pedido": "2000020084711112",
-      "comprador": "Paulo Sergio Gomes Falkoski",
-      "transportadora": "Alfa Transportes",
-      "nf": "225752",
-      "descricao": "CARGA RECUSADA PELO DESTINATARIO (16/12/2026 15:05)",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Recusa do Cliente",
-      "classificacao": "Recusa do Cliente",
-      "marketplace_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "1593770116137581",
-      "comprador": "",
+      "comprador": "THAYS SOUZA SILVA",
       "transportadora": "Alfa Transportes",
       "nf": "226222",
       "descricao": "DESTINATARIO NAO LOCALIZADO NO ENDERECO DE DESTINO (16/12/2026 16:51)",
@@ -22495,14 +22737,14 @@
     },
     {
       "pedido": "701-0162268-1411412",
-      "comprador": "",
+      "comprador": "Edilaine",
       "transportadora": "Brasil Web Standard",
       "nf": "226182",
       "descricao": "LOCAL DE ENTREGA FECHADO/AUSENTE EM 13/12/26 10:11H.",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Amazon",
@@ -22512,14 +22754,14 @@
     },
     {
       "pedido": "701-0419774-6305065",
-      "comprador": "",
+      "comprador": "Sandro Jose Menezes",
       "transportadora": "Brasil Web Standard",
       "nf": "226620",
       "descricao": "LOCAL DE ENTREGA NAO LOCALIZADO EM 15/12/26 17:00H (SMS).",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Contato ou Endereço",
       "classificacao": "Contato ou Endereço",
       "marketplace_raw": "Amazon",
@@ -22529,14 +22771,14 @@
     },
     {
       "pedido": "1593870116214717",
-      "comprador": "",
+      "comprador": "lucimara pereira",
       "transportadora": "Total",
       "nf": "226309",
       "descricao": "API Total: DUAS OU MAIS VEZES AUSENTE/FECHADO (15/12/2026, Piracicaba/SP)",
       "status_raw": "Problema",
       "status": "PROBLEMA",
-      "acao_raw": "",
-      "acao": "",
+      "acao_raw": "SAC",
+      "acao": "SAC",
       "classificacao_raw": "Cliente Ausente",
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Magalu",
@@ -22549,7 +22791,7 @@
       "comprador": "Azzurra Apart Hotel Ltda - Elisete do Prado",
       "transportadora": "Atual Cargas",
       "nf": "225874",
-      "descricao": "DARE/TVI/TVF EMITIDO SEFAZ DESTINO - PENDENTE",
+      "descricao": "TAD TO 2026265670 reemitido no dia 17/12/26. Valor R$188,79. Responsavel 32268964000101 .",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "",
@@ -22566,7 +22808,7 @@
       "comprador": "Luis Fernando Ikeda Norcia",
       "transportadora": "Atual Cargas",
       "nf": "225015",
-      "descricao": "DARE/TVI/TVF EMITIDO SEFAZ DESTINO - PENDENTE",
+      "descricao": "TAD TO 2026265670 reemitido no dia 17/12/26. Valor R$182,19. Responsavel 32268964000101 .",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "",
@@ -22575,6 +22817,91 @@
       "classificacao": "Outros",
       "marketplace_raw": "Magalu",
       "marketplace": "MAGAZINE LUIZA",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "2000019894980286",
+      "comprador": "Jose Roberto Dias Rocha",
+      "transportadora": "Atual Cargas",
+      "nf": "223686",
+      "descricao": "SSWBAR - Volume NR 026138517780 (01/01) descarregado sem estar manifestado",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "SAC",
+      "acao": "SAC",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "261209E6KQBH4A",
+      "comprador": "Ephraim Hyppolite",
+      "transportadora": "Alfa Transportes",
+      "nf": "225929",
+      "descricao": "ENTREGA PREJUDICADA POR HORARIO FALTA DE TEMPO HABIL",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "702-6662715-8713045",
+      "comprador": "Thayna Andrade",
+      "transportadora": "Rio Express Cargas",
+      "nf": "223876",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-6829201-1206608",
+      "comprador": "Greziane Goncalves dos Santos",
+      "transportadora": "Rio Express Cargas",
+      "nf": "223497",
+      "descricao": "HORARIO EM 16/12/26 19:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "2000020045913432",
+      "comprador": "RESIDENCIAL VILLA DORO",
+      "transportadora": "Atual Cargas",
+      "nf": "225399",
+      "descricao": "FALTA NUMERO DO APARTAMENTO, E CONTATO ATIVO",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Contato ou Endereço",
+      "classificacao": "Contato ou Endereço",
+      "marketplace_raw": "Mercado Livre",
+      "marketplace": "MERCADO LIVRE",
       "data_mudanca": "",
       "id_email": ""
     }
