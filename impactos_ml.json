@@ -11073,6 +11073,48 @@
   ],
   "octadesk_devolucao": [
     {
+      "numero": "99919009",
+      "pedido": "702-2909979-9065834",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-2909979-9065834 | TIAGO MESSIAS",
+      "titulo": "TIAGO MESSIAS",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Trilog",
+      "rastreio": "228462"
+    },
+    {
+      "numero": "99919007",
+      "pedido": "702-0996508-0283406",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-0996508-0283406 Nicolly Gaudencio",
+      "titulo": "0283406 Nicolly Gaudencio",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "228461"
+    },
+    {
+      "numero": "99919006",
+      "pedido": "701-4432364-8781060",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-4432364-8781060 Leonardo de Azevedo Comitre",
+      "titulo": "8781060 Leonardo de Azevedo Comitre",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "17/12/2026",
+      "transportadora": "Brasil Web",
+      "rastreio": "228460"
+    },
+    {
       "numero": "99919003",
       "pedido": "702-8369748-5769016",
       "grupo": "Solicitação de Devolução",
@@ -11096,7 +11138,7 @@
       "titulo": "claudia Cristina Machado monteiro",
       "data_criacao": "17/12/2026",
       "ultima_atualizacao": "17/12/2026",
-      "data_solicitacao": "17/12/2023",
+      "data_solicitacao": "17/12/2026",
       "transportadora": "Alfa Transportes",
       "rastreio": "0"
     },
@@ -11183,20 +11225,6 @@
       "data_solicitacao": "17/12/2026",
       "transportadora": "Mercado Envios",
       "rastreio": "0"
-    },
-    {
-      "numero": "99918992",
-      "pedido": "LU-1589370113273702",
-      "grupo": "Solicitação de Devolução",
-      "loja_raw": "Magalu",
-      "marketplace": "MAGAZINE LUIZA",
-      "assunto_completo": "LU-1589370113273702 - Wilton Moreira Duarte dacosta",
-      "titulo": "Wilton Moreira Duarte dacosta",
-      "data_criacao": "17/12/2026",
-      "ultima_atualizacao": "17/12/2026",
-      "data_solicitacao": "17/12/2026",
-      "transportadora": "Correios",
-      "rastreio": "4822424337"
     },
     {
       "numero": "99918991",
@@ -13303,6 +13331,20 @@
   ],
   "octadesk_envio_produto": [
     {
+      "numero": "99919008",
+      "pedido": "701-7482052-7875464",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-7482052-7875464 Rosilene Portella",
+      "titulo": "7875464 Rosilene Portella",
+      "data_criacao": "17/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Rio Express",
+      "rastreio": "221148"
+    },
+    {
       "numero": "99918984",
       "pedido": "702-6234910-7694626",
       "grupo": "Envio de Produto",
@@ -13315,6 +13357,20 @@
       "data_solicitacao": "17/12/2026",
       "transportadora": "Rio Express",
       "rastreio": "228428"
+    },
+    {
+      "numero": "99918954",
+      "pedido": "701-8886264-9012201",
+      "grupo": "Envio de Produto",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "701-8886264-9012201-Albano",
+      "titulo": "Albano",
+      "data_criacao": "16/12/2026",
+      "ultima_atualizacao": "17/12/2026",
+      "data_solicitacao": "",
+      "transportadora": "Brasil Web",
+      "rastreio": "228405"
     },
     {
       "numero": "99918945",
@@ -13585,6 +13641,38 @@
   ],
   "octadesk_todos_tickets": [
     {
+      "numero": "99919009",
+      "pedido": "702-2909979-9065834",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-2909979-9065834 | TIAGO MESSIAS",
+      "titulo": "TIAGO MESSIAS",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99919008",
+      "pedido": "701-7482052-7875464",
+      "grupo": "Envio de Produto",
+      "assunto_completo": "701-7482052-7875464 Rosilene Portella",
+      "titulo": "7875464 Rosilene Portella",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99919007",
+      "pedido": "702-0996508-0283406",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-0996508-0283406 Nicolly Gaudencio",
+      "titulo": "0283406 Nicolly Gaudencio",
+      "data_criacao": "17/12/2026"
+    },
+    {
+      "numero": "99919006",
+      "pedido": "701-4432364-8781060",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "701-4432364-8781060 Leonardo de Azevedo Comitre",
+      "titulo": "8781060 Leonardo de Azevedo Comitre",
+      "data_criacao": "17/12/2026"
+    },
+    {
       "numero": "99919005",
       "pedido": "5458",
       "grupo": "Atendimento SAC",
@@ -13691,7 +13779,7 @@
     {
       "numero": "99918992",
       "pedido": "LU-1589370113273702",
-      "grupo": "Solicitação de Devolução",
+      "grupo": "Reembolso Parcial (Financeiro)",
       "assunto_completo": "LU-1589370113273702 - Wilton Moreira Duarte dacosta",
       "titulo": "Wilton Moreira Duarte dacosta",
       "data_criacao": "17/12/2026"
@@ -13971,7 +14059,7 @@
     {
       "numero": "99918954",
       "pedido": "701-8886264-9012201",
-      "grupo": "Débitos Transportadoras",
+      "grupo": "Envio de Produto",
       "assunto_completo": "701-8886264-9012201-Albano",
       "titulo": "Albano",
       "data_criacao": "16/12/2026"
@@ -23240,6 +23328,23 @@
       "classificacao": "Cliente Ausente",
       "marketplace_raw": "Mercado Livre",
       "marketplace": "MERCADO LIVRE",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "261208CK0WG812",
+      "comprador": "Maria da Conceicao Barbosa Teixeira",
+      "transportadora": "Total",
+      "nf": "225801",
+      "descricao": "CLIENTE AUSENTE/ESTABELECIMENTO FECHADO",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Cliente Ausente",
+      "classificacao": "Cliente Ausente",
+      "marketplace_raw": "Shopee",
+      "marketplace": "SHOPEE",
       "data_mudanca": "",
       "id_email": ""
     }
