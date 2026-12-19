@@ -21892,7 +21892,7 @@
       "comprador": "Elisangela Silva",
       "transportadora": "Total",
       "nf": "225055",
-      "descricao": "API Total: DESTINATARIO DESCONHECIDO (14/12/2026, NITEROI/RJ)",
+      "descricao": "ENDERECO DESTINATARIO NAO LOCALIZADO",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "SAC",
