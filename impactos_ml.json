@@ -22803,7 +22803,7 @@
       "marketplace_raw": "Via Varejo",
       "marketplace": "VIA",
       "data_mudanca": "",
-      "id_email": ""
+      "id_email": "Respondido"
     },
     {
       "pedido": "2612040U7TMMTR",
@@ -23228,7 +23228,7 @@
       "marketplace_raw": "Amazon",
       "marketplace": "AMAZON",
       "data_mudanca": "",
-      "id_email": ""
+      "id_email": "Respondido"
     },
     {
       "pedido": "2000020144691364",
@@ -23525,6 +23525,23 @@
       "transportadora": "Alfa Transportes",
       "nf": "228160",
       "descricao": "RESPONSAVEL DE RECEBIMENTO AUSENTE (18/12/2026 20:09)",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Cliente Ausente",
+      "classificacao": "Cliente Ausente",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
+      "pedido": "701-7929813-2957803",
+      "comprador": "Jorge Luiz Ferreira Dias",
+      "transportadora": "Total",
+      "nf": "227361",
+      "descricao": "API Total: CLIENTE AUSENTE/ESTABELECIMENTO FECHADO (19/12/2026, ARARUAMA/RJ)",
       "status_raw": "Problema",
       "status": "PROBLEMA",
       "acao_raw": "",
