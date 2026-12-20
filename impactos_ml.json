@@ -10380,7 +10380,7 @@
       "pedido": "526774145",
       "protocolo": "261119-004078",
       "data": "19/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Retirado",
       "motivo": "Reclamação sobre atraso",
       "transportadora": "Total Frenet",
@@ -10388,14 +10388,14 @@
       "marca": "MUELLER",
       "produto": "Secadora de Roupa Mueller Sun 8kg com Timer Ar Quente 6 Cabides-127v",
       "comentario": "Pedido Entregue dentro do Prazo",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
       "pedido": "526557763",
       "protocolo": "261119-001244",
       "data": "19/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Retirado",
       "motivo": "Divergente vs Recebido",
       "transportadora": "Total Frenet",
@@ -10403,7 +10403,7 @@
       "marca": "PULSE",
       "produto": "Caixa de Som Pulse Storm 2 SP514 10\"pol Bleutooth Led Radio FM TWs -1500w",
       "comentario": "Comprador Solicitando Informações sobre Bateria Interna do Produto",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
