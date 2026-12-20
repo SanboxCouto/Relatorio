@@ -23450,6 +23450,23 @@
       "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
+    },
+    {
+      "pedido": "701-9810693-9136206",
+      "comprador": "Richard Masson",
+      "transportadora": "Brasil Web Standard",
+      "nf": "227432",
+      "descricao": "PRIMEIRA TENTATIVA DE ENTREGA (SSWMOBILE).",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
     }
   ],
   "notion_trats_atrasos": []
