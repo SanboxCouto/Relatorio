@@ -23786,6 +23786,23 @@
       "marketplace": "AMAZON",
       "data_mudanca": "",
       "id_email": ""
+    },
+    {
+      "pedido": "701-8979757-7828264",
+      "comprador": "Eder",
+      "transportadora": "Total",
+      "nf": "228391",
+      "descricao": "API Total: CLIENTE AUSENTE/ESTABELECIMENTO FECHADO (20/12/2026, Rio de Janeiro/RJ)",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Cliente Ausente",
+      "classificacao": "Cliente Ausente",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
     }
   ],
   "notion_trats_atrasos": []
