@@ -11087,7 +11087,7 @@
       "pedido": "527046141",
       "protocolo": "261123-007154",
       "data": "23/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Não Se Aplica",
       "motivo": "Peça/Acessório faltante ou com problema",
       "transportadora": "Alfa Transportes",
@@ -11095,14 +11095,14 @@
       "marca": "MUELLER",
       "produto": "Fogao a Gas Mueller MFI5BC 5 Bocas Preto Fosco Mesa Esmaltado - Bivolt",
       "comentario": "Produto Amassado",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "526656041",
       "protocolo": "261123-006344",
       "data": "23/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Retirado",
       "motivo": "Divergente vs Recebido",
       "transportadora": "Trilog",
@@ -11110,14 +11110,14 @@
       "marca": "MUELLER",
       "produto": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
       "comentario": "Fogão Não Tem Timer",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
       "pedido": "526390716",
       "protocolo": "261123-001957",
       "data": "23/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Não Se Aplica",
       "motivo": "Reclamação sobre atraso",
       "transportadora": "Brasil Web",
@@ -11125,8 +11125,8 @@
       "marca": "MUELLER",
       "produto": "Fogao a Gas Mueller MFI5BC 5 Bocas Preto Fosco Mesa Esmaltado - Bivolt",
       "comentario": "Atraso de Entrega",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "527057267",
@@ -12015,6 +12015,20 @@
     }
   ],
   "octadesk_devolucao": [
+    {
+      "numero": "99919166",
+      "pedido": "702-4049549-2462611",
+      "grupo": "Solicitação de Devolução",
+      "loja_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "assunto_completo": "702-4049549-2462611 - Solange Maria De Mattos",
+      "titulo": "Solange Maria De Mattos",
+      "data_criacao": "23/12/2026",
+      "ultima_atualizacao": "23/12/2026",
+      "data_solicitacao": "23/12/2026",
+      "transportadora": "Total Express",
+      "rastreio": "229498"
+    },
     {
       "numero": "99919165",
       "pedido": "2000019829690832",
@@ -15059,6 +15073,14 @@
     }
   ],
   "octadesk_todos_tickets": [
+    {
+      "numero": "99919166",
+      "pedido": "702-4049549-2462611",
+      "grupo": "Solicitação de Devolução",
+      "assunto_completo": "702-4049549-2462611 - Solange Maria De Mattos",
+      "titulo": "Solange Maria De Mattos",
+      "data_criacao": "23/12/2026"
+    },
     {
       "numero": "99919165",
       "pedido": "2000019829690832",
