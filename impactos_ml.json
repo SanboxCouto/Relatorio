@@ -26085,6 +26085,23 @@
       "id_email": ""
     },
     {
+      "pedido": "701-5234839-2788249",
+      "comprador": "Franco",
+      "transportadora": "Total",
+      "nf": "227827",
+      "descricao": "CLIENTE AUSENTE/ESTABELECIMENTO FECHADO",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "ATRASO COBRADO",
+      "acao": "ATRASO COBRADO",
+      "classificacao_raw": "Cliente Ausente",
+      "classificacao": "Cliente Ausente",
+      "marketplace_raw": "Amazon",
+      "marketplace": "AMAZON",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
       "pedido": "528636076",
       "comprador": "Wesley richard Leoncina",
       "transportadora": "Alfa Transportes",
