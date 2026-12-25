@@ -24776,23 +24776,6 @@
       "id_email": ""
     },
     {
-      "pedido": "2000020046271578",
-      "comprador": "Raphael Brasil Mauricio Freire",
-      "transportadora": "Rio Express Cargas",
-      "nf": "225402",
-      "descricao": "AUSENTE EM 21/12/26 15:00H.",
-      "status_raw": "Problema",
-      "status": "PROBLEMA",
-      "acao_raw": "SAC",
-      "acao": "SAC",
-      "classificacao_raw": "Cliente Ausente",
-      "classificacao": "Cliente Ausente",
-      "marketplace_raw": "Mercado Livre",
-      "marketplace": "MERCADO LIVRE",
-      "data_mudanca": "",
-      "id_email": ""
-    },
-    {
       "pedido": "2000019826222882",
       "comprador": "Maria Renata Tenorio Cavalcante Pereira",
       "transportadora": "Atual Cargas",
