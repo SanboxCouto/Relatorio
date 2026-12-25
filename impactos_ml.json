@@ -3561,10 +3561,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "30/10/2026",
       "comentario": "Amassado na Lateral Esquerda",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -11306,7 +11306,7 @@
       "pedido": "526435069",
       "protocolo": "261124-001419",
       "data": "24/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Retirado",
       "motivo": "Ocorrência entregador",
       "transportadora": "Total Frenet",
@@ -11314,7 +11314,7 @@
       "marca": "MUELLER",
       "produto": "Secadora de Roupa Mueller Sun 8kg com Timer Ar Quente 6 Cabides-127v",
       "comentario": "Comprador Solicitou Informações Acerca da Entrega",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
