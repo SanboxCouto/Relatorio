@@ -25269,6 +25269,23 @@
       "id_email": ""
     },
     {
+      "pedido": "1592770115636848",
+      "comprador": "Nathalia Grandin",
+      "transportadora": "Rio Express Cargas",
+      "nf": "225029",
+      "descricao": "PRIMEIRA TENTATIVA DE ENTREGA EM 24/12/26 18:00H.",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "Atraso Cobrado",
+      "acao": "Atraso Cobrado",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Magalu",
+      "marketplace": "MAGAZINE LUIZA",
+      "data_mudanca": "",
+      "id_email": ""
+    },
+    {
       "pedido": "701-5959698-6021848",
       "comprador": "Diane da Penha Volkers Rodrigues",
       "transportadora": "Brasil Web Standard",
