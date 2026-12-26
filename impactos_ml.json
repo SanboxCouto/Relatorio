@@ -3576,11 +3576,11 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Revisão Recusada",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "30/10/2026",
       "comentario": "Amassado na Lateral",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "2000015719846461",
@@ -3591,10 +3591,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "03/11/2026",
       "comentario": "Pés de Apoio Tortos",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3606,10 +3606,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "03/11/2026",
       "comentario": "Amassado na Lateral",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3621,10 +3621,10 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "06/11/2026",
       "comentario": "Produto Não Joga a Água Fora",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3636,10 +3636,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "13/11/2026",
       "comentario": "Amassado na Mesa Superior do Fogão",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -5346,10 +5346,10 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "23/11/2026",
       "comentario": "Reclamação com Impacto já Removido",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
