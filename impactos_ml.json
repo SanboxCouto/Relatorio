@@ -3651,10 +3651,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "04/11/2026",
       "comentario": "Vidro da Porta Completamente Quebrado",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3666,10 +3666,10 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "09/11/2026",
       "comentario": "Há um Vão na Porta do Forno apenas de um Lado",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -11276,7 +11276,7 @@
       "pedido": "526535297",
       "protocolo": "261126-000341",
       "data": "26/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Não Se Aplica",
       "motivo": "Desconhece entrega",
       "transportadora": "Rio Express Cargas",
@@ -11284,14 +11284,14 @@
       "marca": "MUELLER",
       "produto": "Tanquinho de Lavar Roupa Mueller 10kg Preto com superesfregador -127v",
       "comentario": "Entrega Suspensa",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "526625585",
       "protocolo": "261125-008337",
       "data": "26/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Não Se Aplica",
       "motivo": "Peça/Acessório faltante ou com problema",
       "transportadora": "Total Frenet",
@@ -11299,8 +11299,8 @@
       "marca": "SSOUND",
       "produto": "Caixa de Som Ssound Vegas 2 Portatil Preto LED Bluetooth TWS - 700w",
       "comentario": "LED Queimou após Primeiro Uso",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "526435069",
