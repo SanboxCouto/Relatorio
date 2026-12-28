@@ -3681,10 +3681,10 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Brasil Web",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "04/11/2026",
       "comentario": "Forno Não Funciona",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3696,11 +3696,11 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Revisão Recusada",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "05/11/2026",
       "comentario": "Vazamento de Óleo",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "2000019232947528",
@@ -11261,7 +11261,7 @@
       "pedido": "527083122",
       "protocolo": "261127-007165",
       "data": "27/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Não Se Aplica",
       "motivo": "Reclamação sobre atraso",
       "transportadora": "Rio Express Cargas",
@@ -11269,8 +11269,8 @@
       "marca": "MUELLER",
       "produto": "Tanquinho de Lavar Roupa Mueller 10kg Branco com superesfregador -127v",
       "comentario": "Atraso de Entrega",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "526535297",
