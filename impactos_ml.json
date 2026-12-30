@@ -8008,7 +8008,7 @@
       "pedido": "701-7446334-5867452",
       "data": "30/10/2026",
       "data_acao": "12/11/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "situacao": "Chamado Aberto",
       "estrelas": "★☆☆☆☆",
       "comentario": "Recebi o produto em 15/10, instale no sábado 17/10. Testamos tudo r observamos que o acendedor eletrico do forno nao funciona. Ja mandei ja relatei anteriormente o ocorrido no chat, porém nao obtive retorno. Estamos utilizando o fogão normalmente, porém, sem acendedor do forno.",
@@ -8018,8 +8018,8 @@
       "produto": "Fogao a Gas Dako Magister Inox Style 4 Bocas Mesa Inox - Bivolt",
       "transportadora": "Trilog",
       "numero_chamado": "23241811051",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "701-4037477-4280230",
