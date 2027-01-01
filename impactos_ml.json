@@ -3856,10 +3856,10 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "07/11/2026",
       "comentario": "Vazamento de Óleo",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3871,11 +3871,11 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Mercado Envios Places",
       "status": "Não Solicitada",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "07/11/2026",
       "comentario": "Peça Solta e Barulho Exacerbado",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "2000019283748650",
@@ -3886,10 +3886,10 @@
       "motivo": "Produto Avariado",
       "transportadora": "Mercado Envios Places",
       "status": "Impacto Removido",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "17/11/2026",
       "comentario": "Diversas avarias diferentes",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
@@ -3901,11 +3901,11 @@
       "motivo": "Defeito no Produto",
       "transportadora": "Alfa Transportes",
       "status": "Não Solicitada",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "data_pedido": "18/11/2026",
       "comentario": "Não Está Gelando",
-      "is_valido": true,
-      "is_afetando": true
+      "is_valido": false,
+      "is_afetando": false
     },
     {
       "pedido": "2000015826984473",
@@ -12797,7 +12797,7 @@
       "pedido": "528021406",
       "protocolo": "261201-006023",
       "data": "01/12/2026",
-      "tempo_impacto": "Válido",
+      "tempo_impacto": "Expirado",
       "status_impacto": "Retirado",
       "motivo": "Ocorrência entregador",
       "transportadora": "Total Frenet",
@@ -12805,7 +12805,7 @@
       "marca": "MUELLER",
       "produto": "Cooktop a Gas Mueller 5 bocas Tripla Chama Mesa de Vidro - Bivolt",
       "comentario": "Comprador questionando Falha em Entrega",
-      "is_valido": true,
+      "is_valido": false,
       "is_afetando": false
     },
     {
