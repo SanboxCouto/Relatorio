@@ -29666,6 +29666,23 @@
       "marketplace": "VIA",
       "data_mudanca": "",
       "id_email": ""
+    },
+    {
+      "pedido": "261209DF3QB19D",
+      "comprador": "Creuza Borges de Araujo",
+      "transportadora": "Total",
+      "nf": "225805",
+      "descricao": "AREA RESTRITA DE ACESSO - - ITH",
+      "status_raw": "Problema",
+      "status": "PROBLEMA",
+      "acao_raw": "",
+      "acao": "",
+      "classificacao_raw": "Outros",
+      "classificacao": "Outros",
+      "marketplace_raw": "Shopee",
+      "marketplace": "SHOPEE",
+      "data_mudanca": "",
+      "id_email": ""
     }
   ],
   "notion_trats_atrasos": []
